@@ -21,6 +21,8 @@
   header .hb { font-family: Georgia, serif; letter-spacing: 0.34em; font-size: 12px; color: var(--oro); text-transform: uppercase; margin-top: 4px; }
   header .lema { font-family: Georgia, serif; font-style: italic; color: #d9c79f; font-size: 15px; margin-top: 8px; }
   /* Tres botones con ícono: vinos, reservas y Club */
+  header .pet { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; padding: 5px 14px 5px 10px; border-radius: 999px; background: rgba(184,134,43,.16); border: 1px solid rgba(184,134,43,.6); color: var(--papel); font-size: 13.5px; font-weight: 600; }
+  header .pet svg { width: 18px; height: 18px; color: var(--oro); display: inline-block; margin: 0; }
   header .acc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px auto 0; max-width: 420px; }
   header .acc a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; color: var(--papel); text-decoration: none; border: 1px solid rgba(246,240,228,.4); border-radius: 12px; padding: 9px 4px 8px; font-size: 13.5px; line-height: 1.2; font-weight: 600; }
   header .acc a svg { width: 24px; height: 24px; display: block; }
@@ -344,6 +346,19 @@
   .menudia .mdx img, .menudia .mdx .ft { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; }
   .menudia .mdx span { display: block; font-size: 13px; line-height: 1.3; margin-top: 5px; }
   .menudia .mdn { font-size: 12px; color: var(--gris); padding-top: 7px; }
+  /* Subcategorías desplegables (29/11): una abierta a la vez dentro de cada categoría */
+  .emp:empty { display: none; }
+  details.sdesp { margin-top: 10px; border: 1.5px solid var(--linea); border-radius: 12px; background: #fffaf0; }
+  details.sdesp > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; margin: 0; padding: 12px 14px; }
+  details.sdesp > summary::-webkit-details-marker { display: none; }
+  details.sdesp > summary::after { content: "▾"; color: var(--oro); font-size: 15px; letter-spacing: 0; }
+  details.sdesp[open] > summary::after { content: "▴"; }
+  details.sdesp[open] > summary { border-bottom: 1px dotted #cdbd9f; }
+  details.sdesp .sdc { padding: 0 10px 10px; }
+  /* Foto completa sobre fondo difuminado (la jarra de limonada) */
+  .ft.entera { position: relative; }
+  .ft.entera i { position: absolute; inset: -12px; background-size: cover; background-position: center; filter: blur(14px) brightness(1.08) saturate(1.1); opacity: .9; }
+  .ft.entera img { position: relative; object-fit: contain; }
   .menudia .opc { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding-top: 8px; }
   @media (min-width: 600px) { .menudia .opc { grid-template-columns: repeat(4, 1fr); } }
   .it, .emp .e[data-pd] { cursor: pointer; }
@@ -356,6 +371,7 @@
   .emp .e .pe .cp { display: inline-block; margin: 0 5px; }
   .emp .e .pe .cp i { font-style: normal; font-family: "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--oro); margin-right: 4px; }
   .tip { text-align: center; font-size: 13px; font-style: italic; color: var(--gris); margin: 20px 0 -6px; }
+  .tip.arriba { margin: 4px 0 8px; }
   .hoja .im.pl { height: 300px; }
   .hoja .im.pl .vacia { flex: 1; display: flex; align-items: center; justify-content: center; background: var(--verde); }
   .hoja h3 .stc { font-family: "Segoe UI", sans-serif; vertical-align: 6px; }
@@ -406,6 +422,8 @@
   <h1>LA SERENA</h1>
   <div class="hb">Horno de barro</div>
   <div class="lema">La cabaña junto al río</div>
+  <!-- Pet friendly (29/11, Marcos: muchos lo preguntan) -->
+  <div class="pet"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="10" cy="5.8" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="5.8" rx="2.2" ry="2.8"/><ellipse cx="18.4" cy="10" rx="2.2" ry="2.8"/><path d="M12.2 11c-2.6 0-5.8 3.6-5.8 6.3 0 1.8 1.4 2.7 3 2.7 1.1 0 1.8-.5 2.8-.5s1.7.5 2.8.5c1.6 0 3-.9 3-2.7 0-2.7-3.2-6.3-5.8-6.3z"/></svg>Somos pet friendly · tu mascota es bienvenida</div>
   <div class="acc">
     <a class="oro" href="vinos/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v4.5l1.6 2.6c.3.5.4 1 .4 1.5V21a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10.6c0-.5.1-1 .4-1.5L10 6.5z"/><path d="M8 13h8v5H8z"/></svg>Carta de vinos</a>
     <a href="https://wa.me/5491153349375?text=%C2%A1Hola!%20Quiero%20reservar%20una%20mesa."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 16.4v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.6 4.7 2 2 0 0 1 4.6 2.5h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.6 10.3a16 16 0 0 0 5.1 5.1l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Reservas</a>
@@ -420,7 +438,8 @@
 <footer>
   <div class="sl">¡Gracias por venir!</div>
   <span class="stc" style="margin:0">*</span> Sin TACC en sus ingredientes. En nuestra cocina se trabaja con harinas, por eso no podemos asegurar que no haya contaminación cruzada.<br>
-  <span style="color:var(--oro)">★</span> Los preferidos de la casa.<br><br>
+  <span style="color:var(--oro)">★</span> Los preferidos de la casa.<br>
+  🐾 Somos pet friendly: tu mascota es bienvenida en toda la cabaña y le damos un bowlcito con agua.<br><br>
   Martes a domingo de 10 a 01 h · cocina hasta las 00:30<br>Lunes cerrado, salvo feriados<br>
   Av. Victorica 708, Tigre · <a href="https://instagram.com/laserenadelrio">@laserenadelrio</a><br>
   Reservas y takeaway: <a href="https://wa.me/5491153349375">+54 9 11 5334-9375</a>
@@ -452,6 +471,8 @@
     c.productos.forEach(function (p) { var k = norm(p.nombre); P[k] = { p: p, cat: c.nombre }; });
   });
   function foto(k) { var x = P[norm(k)]; return x && x.p.foto; }
+  // Foto completa, sin recortar, sobre un fondo difuminado de la misma foto (para fotos verticales como la jarra).
+  function marcoEntera(src) { return '<div class="ft entera"><i style="background-image:url(\'' + esc(src) + '\')"></i><img loading="lazy" alt="" src="' + esc(src) + '"></div>'; }
   function marcoFoto(src, clase) { return src ? '<div class="ft ' + (clase || "") + '"><img loading="lazy" alt="" src="' + esc(src) + '"></div>' : '<div class="ft vacia ' + (clase || "") + '">' + CABANA + '</div>'; }
   function plata(lista) {
     var u = lista.filter(function (n) { return n > 0; });
@@ -478,6 +499,7 @@
       pres.push({ lab: it[0], k: k, x: x, v: v, col: j });
     });
     if (!pres.length) return null;
+    if (f.solo1) pres = pres.slice(0, 1);
     var nombre = f.t || pres.map(function (i) { return i.lab; }).join(f.sep || " · ");
     // Las variedades se leen como opciones: "a, b o c" (cada una es un producto distinto).
     var labs = pres.map(function (i) { return i.lab; });
@@ -488,7 +510,7 @@
     // foto: un producto de Fudo o una foto propia (fotos/...), para los que no tienen foto en Fudo.
     var fx = f.foto && (/\.(jpe?g|png|webp)$/i.test(f.foto) ? f.foto : foto(f.foto));
     if (fx) fotos.unshift(fx);
-    var r = { nombre: nombre, desc: desc, src: fotos[0], star: f.star, n: pres.length, lista: f.lista,
+    var r = { entera: f.entera, nombre: nombre, desc: desc, src: fotos[0], star: f.star, n: pres.length, lista: f.lista,
       stc: pres.some(function (i) { return sinTacc(norm(i.x.cat), i.k); }), pr: plata(pres.map(function (i) { return i.x.p.precio; })) };
     if (f.cols && cols) r.celdas = cols.map(function (c, j) { var i = pres.filter(function (q) { return q.col === j; })[0]; return { n: c, pr: i && i.x.p.precio > 0 ? i.x.p.precio : 0 }; });
     r.fi = ficha({ sinGuarn: !!f.sinGuarnicion, t: f.tf || nombre, d: desc, largo: f.largo || (pres.length === 1 && !f.d ? descFudo(pres[0].v.desc) : ""), cat: cat, conf: conf, stc: r.stc, star: f.star, foto: fotos[0], pr: r.pr,
@@ -507,7 +529,7 @@
     var r = datosFila(f, cat, conf, cols);
     if (!r) return "";
     var pr = r.celdas ? r.celdas.filter(function (c) { return c.pr; }).map(function (c) { return '<span class="cp"><i>' + esc(c.n) + '</i>' + precio(c.pr) + '</span>'; }).join("") : r.pr;
-    return '<div class="e' + (r.star ? ' star' : '') + '" data-pd="' + r.fi + '" role="button" tabindex="0" data-b="' + esc(sinAcento((r.nombre + " " + r.desc + " " + cat).toLowerCase())) + '">' + marcoFoto(r.src) +
+    return '<div class="e' + (r.star ? ' star' : '') + '" data-pd="' + r.fi + '" role="button" tabindex="0" data-b="' + esc(sinAcento((r.nombre + " " + r.desc + " " + cat).toLowerCase())) + '">' + (r.entera && r.src ? marcoEntera(r.src) : marcoFoto(r.src)) +
       '<div class="n"><span>' + esc(r.nombre) + (r.stc ? '<span class="stc">*</span>' : '') + (r.lista && r.n > 1 ? '<small>' + r.n + ' variedades</small>' : '') + '</span></div><div class="pe">' + pr + '</div></div>';
   }
   function item(nombre, desc, pr, src, stc, star, cat, clasePrecio, fi) {
@@ -533,6 +555,9 @@
     html += '<section id="' + id + '" class="pleg' + (especial ? ' noBusca' : '') + '"><h2 role="button" tabindex="0" aria-expanded="false"><span class="tt"><span class="ci" aria-hidden="true">' + icono(titulo) + '</span>' + titulo + '</span>' + (nota ? '<small>' + nota + '</small>' : '') + '</h2>' +
       '<div class="cuerpo">' + cuerpo + '</div></section>';
   }
+
+  // La ayuda va arriba de todo, antes de Se viene (29/11, Marcos).
+  html += '<p class="tip arriba noBusca">Tocá una categoría para abrirla, y cualquier plato o bebida para ver la foto grande y todos los detalles.</p>';
 
   // 1. Lo que se viene
   var evs = EVENTOS.filter(function (e) { return e.mostrar <= HOY && HOY <= e.hasta; }).sort(function (a, b) { return a.dia < b.dia ? -1 : 1; });
@@ -595,7 +620,7 @@
         hh.b = (hh.b || "happy hour ") + sinAcento(((c.t || v.nombre) + " " + (c.s || "")).toLowerCase()) + " ";
         return;
       }
-      var pf = c.estilo === "cash" ? '<div class="pf">10%</div>' : fs.length ? '<div class="pf' + (fs.length > 1 ? ' dos' : '') + '">' + fs.map(function (s) { return '<img loading="lazy" alt="" src="' + esc(s) + '">'; }).join("") + '</div>' : '<div class="pf vacia">' + CABANA + '</div>';
+      var pf = c.img ? '<div class="pf"><img loading="lazy" alt="" src="' + esc(c.img) + '"></div>' : c.estilo === "cash" ? '<div class="pf">10%</div>' : fs.length ? '<div class="pf' + (fs.length > 1 ? ' dos' : '') + '">' + fs.map(function (s) { return '<img loading="lazy" alt="" src="' + esc(s) + '">'; }).join("") + '</div>' : '<div class="pf vacia">' + CABANA + '</div>';
       var s = c.s !== undefined ? c.s : corto(p.desc || "");
       var b = esc(sinAcento((v.nombre + " " + (c.t || "") + " " + s + " promo").toLowerCase()));
       var menu = k === "MENU DEL DIA" && typeof MENU_DIA !== "undefined" && MENU_DIA.length;
@@ -627,7 +652,6 @@
     seccion("promos", "Promos", h, "para aprovechar");
   }
 
-  html += '<p class="tip noBusca">Tocá una categoría para abrirla, y cualquier plato o bebida para ver la foto grande y todos los detalles.</p>';
 
   // 4. La carta, categoría por categoría
   var hechas = {};
@@ -683,8 +707,17 @@
     // mosaico: 1 dibuja las filas como baldosas con foto (de a dos por renglón en el celu).
     var cols = null, dibujar = conf.mosaico ? baldosa : fila;
     // mosaico: 3 = baldosas chicas, de a tres, como las pizzas y las empanadas (Cosas saladas, 29/11).
-    if (conf.mosaico) h += '<div class="emp mos' + (conf.mosaico === 3 ? '' : ' mos2') + '">';
+    var grilla = conf.mosaico ? '<div class="emp mos' + (conf.mosaico === 3 ? '' : ' mos2') + '">' : '', enDesp = false;
+    function cerrarDesp() { if (!enDesp) return; h += (grilla ? '</div>' : '') + '</div></details>' + grilla; enDesp = false; }
+    h += grilla;
     (conf.filas || []).forEach(function (f) {
+      // Subcategoría desplegable (29/11): un recuadro que se abre al tocarlo, con sus platos adentro, hasta el próximo sub.
+      if (f.sub && f.desp) {
+        cerrarDesp(); cols = null;
+        h += (grilla ? '</div>' : '') + '<details class="sdesp"><summary class="sub">' + esc(f.sub) + '</summary><div class="sdc">' + grilla;
+        enDesp = true; return;
+      }
+      if (f.sub) cerrarDesp();
       if (f.cols && f.cols.length) {
         cols = f.cols;
         if (!conf.mosaico) h += '<div class="colh sub"><span class="sub">' + esc(f.sub || "") + '</span>' + f.cols.map(function (c) { return '<b>' + esc(c) + '</b>'; }).join("") + '</div>';
@@ -713,6 +746,7 @@
       }
       h += dibujar(f, nom, conf, f.cols ? cols : null);
     });
+    cerrarDesp();
     // Productos nuevos de Fudo que no están en carta.js: aparecen al final, con su texto de Fudo.
     if (!conf.soloFilas) c.productos.forEach(function (p) {
       var k = norm(p.nombre), v = producto(c.nombre, p);
@@ -832,10 +866,23 @@
         el.style.display = ok ? "" : "none"; if (ok) alguno = true;
       });
       s.querySelectorAll(".sub").forEach(function (el) { el.style.display = q ? "none" : ""; });
+      // Al buscar se abren las subcategorías desplegables (para ver lo que se encontró); al borrar, se vuelven a cerrar.
+      s.querySelectorAll("details.sdesp").forEach(function (d) { d.open = !!q; });
       s.style.display = alguno ? "" : "none"; if (alguno) hay = true;
     });
     document.getElementById("vacio").style.display = hay ? "none" : "block";
   });
+
+  // Regla general (29/11, Marcos): dentro de una categoría, al desplegar una subcategoría o una promo, las demás se cierran.
+  // Lo que se tocó queda quieto en la pantalla aunque se cierre algo de más arriba.
+  document.getElementById("carta").addEventListener("toggle", function (e) {
+    var d = e.target;
+    if (!d.open || !d.matches || !d.matches("details.desp, details.sdesp") || document.body.classList.contains("buscando")) return;
+    var antes = d.getBoundingClientRect().top;
+    d.closest("section").querySelectorAll("details.desp[open], details.sdesp[open]").forEach(function (x) { if (x !== d) x.open = false; });
+    var dif = d.getBoundingClientRect().top - antes;
+    if (Math.abs(dif) > 1) window.scrollTo({ top: window.scrollY + dif, behavior: "instant" });
+  }, true);
 
   // Puntitos del carrusel de eventos.
   var evc = document.getElementById("evs");
