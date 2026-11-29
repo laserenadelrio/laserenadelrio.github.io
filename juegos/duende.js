@@ -89,7 +89,16 @@
     function tic() { var s = Math.round((Date.now() - t0) / 1000) + penal; c.querySelector(".rl").textContent = Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
     function poner() {
       var foto = fotos[ronda], E = ESCONDITES[foto];
-      c.querySelector(".rd").textContent = "Foto " + (ronda + 1) + " de " + RONDAS;
+      // 29/11 (Marcos): Lucky se veía un instante en el lugar nuevo antes de que cambiara la foto. Ahora la capa de Lucky
+      // queda oculta (y no se puede tocar) hasta que la foto nueva terminó de cargar y está pintada.
+      fin = true; cap.style.visibility = "hidden";
+      var esta = ronda;
+      img.onload = img.onerror = function () {
+        if (esta !== ronda) return;
+        (img.decode ? img.decode().catch(function () {}) : Promise.resolve()).then(function () {
+          requestAnimationFrame(function () { if (esta !== ronda) return; cap.style.visibility = ""; fin = false; c.querySelector(".rd").textContent = "Foto " + (ronda + 1) + " de " + RONDAS; });
+        });
+      };
       img.src = "juegos/fotos/" + foto + ".jpg";
       cap.innerHTML = foto === "fachada" ? '<span class="cr">Foto: @sebastian_penna</span>' : "";
       lugar = E.lugares[Math.floor(Math.random() * E.lugares.length)];
@@ -111,7 +120,7 @@
         du.classList.add("ok"); fin = true;
         msg.textContent = "¡Ahí estaba, " + lugar.t + "! 🍀";
         setTimeout(function () {
-          ronda++; fin = false;
+          ronda++;
           if (ronda < RONDAS) { poner(); return; }
           fin = true; clearInterval(reloj); tic();
           msg.innerHTML = "¡Encontraste a Lucky en las " + RONDAS + " fotos! Tiempo: <b>" + c.querySelector(".rl").textContent + "</b> 🎉";
