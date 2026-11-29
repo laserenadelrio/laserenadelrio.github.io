@@ -1,4 +1,7 @@
-// "De tetera en tetera": el juego de la oca de La Serena (pedido de Marcos, 26/11/2026; versión 2 del mismo día).
+// "El Juego de la Tetera" (antes "De tetera en tetera"; nombre nuevo del 29/11): el juego de la oca de La Serena
+// (pedido de Marcos, 26/11/2026; versión 2 del mismo día).
+// 29/11: las casillas de personajes (Vitico, El rancho, Checho, Caipi, ¡Casaló!) cuentan cada vez una situación distinta
+// (lista "v" de cada casilla; el efecto de la casilla es siempre el mismo). Para sumar situaciones, agregar textos a "v".
 // Más corto (30 casillas) y cada casilla hace algo. Tablero en zigzag, de abajo hacia arriba, como una escalera.
 // Idea tomada del PEXA: juntar tréboles 🍀 (un recurso) que te salvan de las casillas malas.
 // Cómo se juega: cada uno tira el dado y avanza. Al caer, aparece la tarjeta de la casilla con lo que pasa.
@@ -34,7 +37,12 @@
     ["Checho te cuidó el auto toda la tarde.", 2],
     ["Caipi, la Jefa, se escapó al deck y saliste a buscarla.", "turno"],
     ["Caipi se robó una medialuna de una mesa. Caos total.", -2],
-    ["Caipi inspeccionó la cocina y dio el visto bueno.", "tira"]
+    ["Caipi inspeccionó la cocina y dio el visto bueno.", "tira"],
+    // "Rompé con cuidado": lo que dice Marcos cada vez que se rompe algo (29/11).
+    ["Se te resbaló una pila de platos. Desde la caja se escucha: «¡Rompé con cuidado!»", -2],
+    ["Se cayó una copa en el deck y todo el salón grita a coro: «¡Rompé con cuidado!»", -1],
+    ["Se rompió un vaso, nadie se cortó y alguien gritó «¡Rompé con cuidado!». Todos se ríen y a seguir.", 1],
+    ["Cruzaste el salón con la bandeja llena de copas y no se rompió nada. Ni hizo falta el «¡Rompé con cuidado!».", 2]
   ];
   // Las 30 casillas. ef: "tetera" (salta a la próxima y tira), número (avanza o retrocede), {a: casilla} (va a esa casilla),
   // "tira", "turno", "trebol", "hist", "chacal". malo: 1 = un trébol te salva.
@@ -43,14 +51,32 @@
     { ic: "⭐", t: "Historia", ef: "hist" },
     { ic: "🍀", t: "Trébol", d: "Encontraste un trébol en el cantero de la vereda.", ef: "trebol" },
     { ic: "🫖", t: "Tetera", ef: "tetera" },
-    { ic: "🎸", t: "Vitico", d: "Pasó Vitico a saludar y armó una zapada en el deck.", ef: "tira" },
-    { ic: "📦", t: "El rancho", d: "Te mandaron al rancho a buscar la yerba y no volvés más.", ef: "turno", malo: 1 },
+    { ic: "🎸", t: "Vitico", d: "Pasó Vitico a saludar y armó una zapada en el deck.", ef: "tira", v: [
+      "Pasó Vitico a saludar y armó una zapada en el deck.",
+      "Vitico trajo la guitarra y el deck entero terminó cantando.",
+      "Vitico pidió lo de siempre y te dedicó un tema.",
+      "Vitico se sentó en la barra a contarte cómo nació su último tema.",
+      "Vitico pasó por la vereda, saludó con la guitarra en la espalda y siguió viaje.",
+      "Vitico se quedó afinando al lado de la tetera y la gente se fue juntando."] },
+    { ic: "📦", t: "El rancho", d: "Te mandaron al rancho a buscar la yerba y no volvés más.", ef: "turno", malo: 1, v: [
+      "Te mandaron al rancho a buscar la yerba y no volvés más.",
+      "Fuiste al rancho por servilletas y te pusiste a ordenar los estantes.",
+      "Entraste al rancho por una lata de tomate y aparece de todo menos el tomate.",
+      "En el rancho se quemó la lamparita: buscás la harina a tientas.",
+      "Fuiste al rancho a contar el stock y perdiste la cuenta. A empezar de nuevo.",
+      "Se trabó la puerta del rancho con vos adentro. Hasta que alguien te escuche…"] },
     { ic: "⭐", t: "Historia", ef: "hist" },
     { ic: "⛵", t: "Lancha", d: "Te subís a la lancha colectiva: de muelle a muelle y tiro porque me lleva la corriente.", ef: { a: 17, tira: 1 } },
     { ic: "🫖", t: "Tetera", ef: "tetera" },
     { ic: "🍕", t: "Pizza libre", d: "Miércoles de PIZZA LIBRE: comés rápido y seguís viaje.", ef: 2 },
     { ic: "⭐", t: "Historia", ef: "hist" },
-    { ic: "🚲", t: "Checho", d: "Pasó Checho con su bicicleta a dejar cambio. ¡Buen augurio!", ef: "trebol" },
+    { ic: "🚲", t: "Checho", d: "Pasó Checho con su bicicleta a dejar cambio. ¡Buen augurio!", ef: "trebol", v: [
+      "Pasó Checho con su bicicleta a dejar cambio. ¡Buen augurio!",
+      "Checho pasó a usar el baño y dejó monedas para la caja. ¡Buen augurio!",
+      "No había cambio en la caja y justo cayó Checho en bici. Salvados.",
+      "Checho te cuidó el auto toda la tarde y te deseó suerte.",
+      "Checho saludó a todo el salón desde la vereda, tocando el timbre de la bici.",
+      "Checho te avisó que se largaba a llover justo a tiempo para entrar los almohadones."] },
     { ic: "🌊", t: "Crecida", d: "El agua tapó la costanera y hay que dar la vuelta.", ef: { a: 10 }, malo: 1 },
     { ic: "⭐", t: "Historia", ef: "hist" },
     { ic: "🫖", t: "Tetera", ef: "tetera" },
@@ -64,9 +90,21 @@
     { ic: "⭐", t: "Historia", ef: "hist" },
     { ic: "🌧️", t: "Sudestada", d: "Se largó la sudestada y te volaron las servilletas.", ef: { a: 14 }, malo: 1 },
     { ic: "🍀", t: "Trébol", d: "Un trébol más para la colección.", ef: "trebol" },
-    { ic: "🐶", t: "Caipi", d: "Llegó Caipi, la Jefa del negocio, y desordenó todo.", ef: "caipi" },
+    { ic: "🐶", t: "Caipi", d: "Llegó Caipi, la Jefa del negocio, y desordenó todo.", ef: "caipi", v: [
+      "Llegó Caipi, la Jefa del negocio, y desordenó todo.",
+      "Caipi persiguió a una paloma por todo el deck y desparramó las sillas.",
+      "Caipi se acostó en la puerta de la cocina y no deja pasar a nadie… salvo a vos.",
+      "Caipi se robó una medialuna de una mesa. ¡Todos a buscarla!",
+      "Caipi le ladró a la lancha colectiva y frenó a todo el mundo en el muelle.",
+      "Caipi se subió a una silla a controlar el servicio. Todos se cuadran ante la Jefa."] },
     { ic: "🫖", t: "Tetera", d: "La última tetera, la gigante de la vereda.", ef: "tira" },
-    { ic: "🤦", t: "¡Casaló!", d: "Pediste 40 kg de rúcula para un lunes cerrado. ¡Casaló!", ef: { a: 23 }, malo: 1 },
+    { ic: "🤦", t: "¡Casaló!", d: "Pediste 40 kg de rúcula para un lunes cerrado. ¡Casaló!", ef: { a: 23 }, malo: 1, v: [
+      "Pediste 40 kg de rúcula para un lunes cerrado. ¡Casaló!",
+      "Prendiste el horno de barro a las 8 de la mañana para la pizza de la noche. ¡Casaló!",
+      "Guardaste la muzzarella en el freezer una hora antes de la pizza libre. ¡Casaló!",
+      "Pusiste el cartel de cerrado un sábado a la noche. ¡Casaló!",
+      "Mandaste una mesa de 20 al deck con la sudestada encima. ¡Casaló!",
+      "Le pusiste sal al café en vez de azúcar. ¡Casaló!"] },
     { ic: "⭐", t: "Historia", ef: "hist" },
     { ic: "🍕", t: "¡Llegada!", d: "¡La pizza sale del horno!" }
   ];
@@ -87,6 +125,12 @@
     return '<svg viewBox="0 0 40 40" width="52" height="52" aria-label="Dado: ' + nn + '"><rect x="2" y="2" width="36" height="36" rx="8" fill="#fbf6ea" stroke="#1f3a2b" stroke-width="2.6"/>' +
       PIPS[nn].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="3.7" fill="#1f3a2b"/>'; }).join("") + '</svg>';
   }
+  // Una situación distinta cada vez (sin repetir la última de esa casilla).
+  function variante(q) {
+    if (!q.v || !q.v.length) return q.d || "";
+    var i; do { i = Math.floor(Math.random() * q.v.length); } while (q.v.length > 1 && i === q.u);
+    q.u = i; return q.v[i];
+  }
   function efTexto(ef) {
     if (ef === "tira") return "Tirás de nuevo."; if (ef === "turno") return "Perdés un turno."; if (ef === "trebol") return "Ganás un trébol 🍀.";
     if (typeof ef === "number") return ef > 0 ? "Avanzás " + ef + "." : "Retrocedés " + (-ef) + ".";
@@ -96,7 +140,7 @@
 
   function oca(c) {
     var n = 2, bot = false, pos, espera, treb, turno, fin, ocupado = false;
-    c.innerHTML = '<div class="jg oc"><h3>De tetera en tetera</h3><div class="bj">El juego de la oca de La Serena. Tirá el dado, avanzá y mirá qué te toca en cada casilla. Gana el primero que llega a la pizza 🍕 de la 30.</div>' +
+    c.innerHTML = '<div class="jg oc"><h3>El Juego de la Tetera</h3><div class="bj">El juego de la oca de La Serena. Tirá el dado, avanzá y mirá qué te toca en cada casilla. Gana el primero que llega a la pizza 🍕 de la 30.</div>' +
       '<div class="modos"><button type="button" data-n="1">Contra la casa</button><button type="button" data-n="2" class="on">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button></div>' +
       U.cartelHTML() + '<div class="jug"></div>' +
       '<div class="otb"><svg class="sd" viewBox="0 0 600 500" preserveAspectRatio="none"></svg><div class="tb"></div><svg class="fl" viewBox="0 0 600 500" preserveAspectRatio="none"></svg>' +
@@ -152,7 +196,7 @@
           ' <small>· casilla ' + p + '</small> <b>' + (treb[j] ? "🍀".repeat(treb[j]) : "") + '</b>' + (espera[j] ? ' <i>⏸</i>' : '') + '</span>';
       }).join("");
       var fi = '<span class="fi">' + FICHAS[turno][0] + '</span>';
-      U.turnoCartel(c, fi + (bot ? (turno === 0 ? "Te toca a vos" : "Tira la casa…") : "Le toca a " + FICHAS[turno][1].toLowerCase()), fin ? "nada" : ["", "barro", "oro", ""][turno]);
+      U.turnoCartel(c, fi + (bot ? (turno === 0 ? "Te toca a vos" : "Tira la casa…") : "Le toca a " + FICHAS[turno][1].toLowerCase()), fin ? "nada" : ["", "barro", "oro", "rio"][turno]);
       dm.classList.toggle("on", !fin && !ocupado && !(bot && turno === 1));
     }
     function nueva() {
@@ -246,7 +290,7 @@
         msg.innerHTML += " 🍕 ¡La pizza sale del horno!"; f.classList.add("on"); if (!(bot && j === 1)) U.festejo();
         return;
       }
-      var ef = q.ef, titulo = q.t, texto = q.d || "";
+      var ef = q.ef, titulo = q.t, texto = variante(q);
       if (ef === "hist") {
         var h = HISTORIAS[Math.floor(Math.random() * HISTORIAS.length)];
         ef = h[1]; titulo = "Historias de La Serena"; texto = h[0];
