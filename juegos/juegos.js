@@ -38,16 +38,32 @@
     "@keyframes pone { from { transform: scale(.3); opacity: 0; } }",
     "@keyframes late { 50% { transform: scale(1.22); } }",
     /* Cartel de turno: bien visible, cambia de color según a quién le toca */
-    ".tbw { margin-top: 12px; min-height: 44px; }",
-    ".turnob { display: inline-flex; align-items: center; gap: 9px; padding: 7px 16px 7px 8px; border-radius: 999px; font-size: 16px; font-weight: 700; background: var(--verde); color: var(--papel); box-shadow: 0 3px 10px rgba(31,58,43,.25); }",
-    ".turnob.oro { background: var(--oro); color: #1d2e22; }",
-    ".turnob.barro { background: var(--barro); }",
-    ".turnob.rio { background: #4a7a8c; }",
+    ".tbw { margin-top: 12px; min-height: 52px; }",
+    ".turnob { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; padding: 8px 20px 8px 8px; border-radius: 999px; font-size: 18px; font-weight: 700; background: linear-gradient(180deg, #2f5a40, var(--verde)); color: var(--papel); box-shadow: 0 4px 0 rgba(0,0,0,.18), 0 6px 16px rgba(31,58,43,.3); border: 2px solid rgba(255,250,240,.55); }",
+    ".turnob.oro { background: linear-gradient(180deg, #d9a640, var(--oro)); color: #1d2e22; }",
+    ".turnob.barro { background: linear-gradient(180deg, #c06a3e, var(--barro)); }",
+    ".turnob.rio { background: linear-gradient(180deg, #5f93a6, #4a7a8c); }",
     ".turnob.nada { visibility: hidden; }",
-    ".turnob .fi { width: 30px; height: 30px; border-radius: 50%; background: #fffaf0; display: flex; align-items: center; justify-content: center; flex: none; font-family: Bahnschrift, sans-serif; color: var(--verde); }",
-    ".turnob .fi svg { width: 22px; height: 22px; }",
-    ".turnob.cambia { animation: cambia .4s ease-out; }",
+    ".turnob .fi { width: 36px; height: 36px; border-radius: 50%; background: #fffaf0; display: flex; align-items: center; justify-content: center; flex: none; font-family: Bahnschrift, sans-serif; color: var(--verde); font-size: 18px; box-shadow: inset 0 0 0 2px rgba(31,58,43,.15); }",
+    ".turnob .fi svg { width: 26px; height: 26px; }",
+    // Un brillo que cruza el cartel cuando cambia el turno.
+    ".turnob::after { content: ''; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(90deg, transparent, rgba(255,255,255,.45), transparent); transform: skewX(-20deg); opacity: 0; }",
+    ".turnob.cambia { animation: cambia .45s ease-out; }",
+    ".turnob.cambia::after { animation: brillo .9s ease-out .2s; }",
     "@keyframes cambia { 0% { transform: scale(.7); opacity: .3; } 70% { transform: scale(1.08); } }",
+    "@keyframes brillo { 0% { left: -60%; opacity: 1; } 100% { left: 130%; opacity: 1; } }",
+    // El fondo del juego toma el color de quien juega.
+    ".jg { border-radius: 18px; transition: background-color .45s, box-shadow .45s; }",
+    ".jg.tc-v { background-color: rgba(35,64,46,.10); box-shadow: inset 0 6px 0 var(--verde); }",
+    ".jg.tc-oro { background-color: rgba(184,134,43,.22); box-shadow: inset 0 6px 0 var(--oro); }",
+    ".jg.tc-barro { background-color: rgba(168,80,42,.16); box-shadow: inset 0 6px 0 var(--barro); }",
+    ".jg.tc-rio { background-color: rgba(74,122,140,.18); box-shadow: inset 0 6px 0 #4a7a8c; }",
+    // Al cambiar el turno, el cartel aparece un momento en grande en el medio de la pantalla.
+    ".tflash { position: fixed; left: 0; right: 0; top: 42%; z-index: 31; display: flex; justify-content: center; pointer-events: none; animation: tflash 1.25s ease-in-out forwards; }",
+    ".tflash .turnob { font-size: 24px; padding: 12px 28px 12px 12px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }",
+    ".tflash .turnob .fi { width: 48px; height: 48px; font-size: 24px; }",
+    ".tflash .turnob .fi svg { width: 34px; height: 34px; }",
+    "@keyframes tflash { 0% { transform: scale(.3); opacity: 0; } 20% { transform: scale(1.1); opacity: 1; } 30% { transform: scale(1); } 75% { transform: scale(1); opacity: 1; } 100% { transform: translateY(-40px) scale(.9); opacity: 0; } }",
     /* Festejo al ganar: papelitos y tréboles que caen */
     ".confeti { position: fixed; inset: 0; pointer-events: none; z-index: 30; overflow: hidden; }",
     ".confeti i { position: absolute; top: -40px; display: block; animation: cae linear forwards; }",
@@ -148,12 +164,22 @@
   }
 
   // Cartel de turno: el texto, el ícono y el color de quien juega. Se anima solo cuando cambia el turno.
+  // 29/11 (Marcos): además, el fondo del juego toma el color de quien juega y, al cambiar el turno, el cartel aparece
+  // un momento en grande en el medio de la pantalla.
   function turnoCartel(el, html, clase) {
     var b = el.querySelector(".turnob"), nuevo = clase + "|" + html;
     if (b.getAttribute("data-k") === nuevo) return;
     b.setAttribute("data-k", nuevo);
     b.className = "turnob " + clase; b.innerHTML = html;
-    if (clase !== "nada") { void b.offsetWidth; b.classList.add("cambia"); }
+    var jg = el.querySelector(".jg") || el;
+    ["tc-v", "tc-oro", "tc-barro", "tc-rio"].forEach(function (k) { jg.classList.remove(k); });
+    if (clase === "nada") return;
+    jg.classList.add("tc-" + (clase || "v"));
+    void b.offsetWidth; b.classList.add("cambia");
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var v = document.querySelector(".tflash"); if (v) v.remove();
+    var fl = document.createElement("div"); fl.className = "tflash"; fl.innerHTML = '<div class="turnob ' + clase + '">' + html + '</div>';
+    document.body.appendChild(fl); setTimeout(function () { fl.remove(); }, 1300);
   }
   function cartelHTML() { return '<div class="tbw"><div class="turnob nada"></div></div>'; }
   // Festejo: papelitos dorados, verdes y crema, y algunos tréboles, que caen por la pantalla.
@@ -669,7 +695,7 @@
       if (!APARTE[id]) return tateti(cont);
       if (JUEGOS.extra[id]) return JUEGOS.extra[id](cont);
       var s = document.createElement("script");
-      s.src = "juegos/" + id + ".js?v=3";
+      s.src = "juegos/" + id + ".js?v=4";
       s.onload = function () { if (JUEGOS.extra[id] && document.body.contains(cont)) { JUEGOS.extra[id](cont); if (JUEGOS.alAbrir) JUEGOS.alAbrir(id, cont); } };
       s.onerror = function () { cont.innerHTML = '<div class="jg" style="padding:40px 16px">No se pudo cargar el juego. Probá de nuevo.</div>'; };
       document.head.appendChild(s);
