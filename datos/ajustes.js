@@ -3,7 +3,7 @@
 
 // Nombres de categorías más lindos (la clave es el nombre en Fudo, en mayúsculas).
 var CATEGORIAS = {
-  "PIZZA": "Pizzas",
+  "PIZZA": "Pizzas y calzones",
   "PASTAS CASERAS": "Pastas caseras",
   "COSAS SALADAS": "Cosas saladas",
   "CERVEZA": "Cervezas",
@@ -24,14 +24,18 @@ var AJUSTES = {
   "FOND DE CAVE MALBEC": { nota: "Trapiche · Mendoza" },
   "DON DAVID MALBEC": { nota: "El Esteco · Cafayate, Salta" },
   "TRAPICHE MEDALLA MALBEC 2023": { nota: "Mendoza" },
-  "ALARIS DULCE COSECHA": { nota: "Trapiche · Mendoza" }
+  "ALARIS DULCE COSECHA": { nota: "Trapiche · Mendoza" },
+  // Tostados XL: discontinuados (Marcos, 29/11). Quedan los árabes; el XL completo es ahora el Sándwich XL (en carta.js).
+  "TOSTADO XL DE QUESO Y TOMATE": { ocultar: true },
+  "TOSTADO XL DE JAMON Y QUESO": { ocultar: true },
+  "TOSTADO XL CAPRESSE": { ocultar: true }
   // Ejemplos: "ALGO": { ocultar: true }   ·   "UN VINO": { grupo: "Tintos" }
 };
 
-// Sin TACC en sus ingredientes (criterio del dueño, 27/10): todos los Principales,
+// Sin TACC en sus ingredientes (criterio del dueño, 27/10): todos los Principales salvo los sándwiches (29/11),
 // las Ensaladas salvo la Caesar, y el Brownie.
 function sinTacc(categoria, nombre) {
-  if (/^PRINCIPALES$/.test(categoria)) return true;
+  if (/^PRINCIPALES$/.test(categoria)) return !/SANDWICH|SÁNDWICH/.test(nombre);
   if (/^ENSALADAS$/.test(categoria)) return !/CAESAR|CESAR/.test(nombre);
   return /BROWNIE/.test(nombre);
 }
