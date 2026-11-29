@@ -344,6 +344,8 @@
   .menudia .mdx img, .menudia .mdx .ft { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; display: block; }
   .menudia .mdx span { display: block; font-size: 13px; line-height: 1.3; margin-top: 5px; }
   .menudia .mdn { font-size: 12px; color: var(--gris); padding-top: 7px; }
+  .menudia .opc { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding-top: 8px; }
+  @media (min-width: 600px) { .menudia .opc { grid-template-columns: repeat(4, 1fr); } }
   .it, .emp .e[data-pd] { cursor: pointer; }
   .emp.mos2 { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   @media (min-width: 600px) { .emp.mos2 { grid-template-columns: repeat(3, 1fr); } }
@@ -483,7 +485,9 @@
     var desc = [f.lista ? listaTxt : "", f.d || ""].filter(Boolean).join(" · ");
     if (f.lista) desc = cap(desc);
     var fotos = pres.map(function (i) { return i.x.p.foto; }).filter(Boolean);
-    if (f.foto && foto(f.foto)) fotos.unshift(foto(f.foto));
+    // foto: un producto de Fudo o una foto propia (fotos/...), para los que no tienen foto en Fudo.
+    var fx = f.foto && (/\.(jpe?g|png|webp)$/i.test(f.foto) ? f.foto : foto(f.foto));
+    if (fx) fotos.unshift(fx);
     var r = { nombre: nombre, desc: desc, src: fotos[0], star: f.star, n: pres.length, lista: f.lista,
       stc: pres.some(function (i) { return sinTacc(norm(i.x.cat), i.k); }), pr: plata(pres.map(function (i) { return i.x.p.precio; })) };
     if (f.cols && cols) r.celdas = cols.map(function (c, j) { var i = pres.filter(function (q) { return q.col === j; })[0]; return { n: c, pr: i && i.x.p.precio > 0 ? i.x.p.precio : 0 }; });
@@ -595,9 +599,16 @@
       var s = c.s !== undefined ? c.s : corto(p.desc || "");
       var b = esc(sinAcento((v.nombre + " " + (c.t || "") + " " + s + " promo").toLowerCase()));
       var menu = k === "MENU DEL DIA" && typeof MENU_DIA !== "undefined" && MENU_DIA.length;
-      var tarjeta = '<div class="promo ' + (c.estilo || "") + '"' + (menu ? '' : ' data-b="' + b + '"') + '>' + pf + '<div class="tx">' + (c.tag ? '<span class="tag">' + c.tag + '</span>' : '') +
+      var opc = !menu && c.opciones && c.opciones.length;
+      var tarjeta = '<div class="promo ' + (c.estilo || "") + '"' + (menu || opc ? '' : ' data-b="' + b + '"') + '>' + pf + '<div class="tx">' + (c.tag ? '<span class="tag">' + c.tag + '</span>' : '') +
         '<div class="t">' + (c.t || esc(v.nombre)) + '</div>' + (s ? '<div class="s">' + esc(s) + '</div>' : '') +
-        (menu ? '<span class="ver">Ver qué hay cada día</span>' : '') + (p.precio ? '<div class="p">' + precio(p.precio) + '</div>' : '') + '</div></div>';
+        (menu ? '<span class="ver">Ver qué hay cada día</span>' : opc ? '<span class="ver">' + esc(c.ver || "Ver las opciones") + '</span>' : '') + (p.precio ? '<div class="p">' + precio(p.precio) + '</div>' : '') + '</div></div>';
+      if (opc) {
+        // Promos con opciones (la promo café, 29/11): se despliegan con una foto por opción.
+        tarjeta = '<details class="desp" data-b="' + b + ' ' + esc(sinAcento(c.opciones.map(function (o) { return o[0]; }).join(" ").toLowerCase())) + '"><summary>' + tarjeta + '</summary><div class="menudia"><div class="opc">' +
+          c.opciones.map(function (o) { var f = /\.(jpe?g|png|webp)$/i.test(o[1] || "") ? o[1] : foto(o[1] || ""); return '<div class="mdx">' + (f ? '<img loading="lazy" alt="" src="' + esc(f) + '">' : '<div class="ft vacia">' + CABANA + '</div>') + '<span>' + esc(o[0]) + '</span></div>'; }).join("") +
+          '</div>' + (c.nota ? '<div class="mdn">' + esc(c.nota) + '</div>' : '') + '</div></details>';
+      }
       if (menu) {
         // El menú del día se despliega al tocarlo, con los platos de cada día; hoy queda marcado.
         var hoyDia = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"][d0.getDay()];
@@ -671,7 +682,8 @@
     if (conf.guarnicion) h += '<div class="guarn"><b>Guarnición a elección</b><span>' + esc(GUARNICIONES) + '. Si no nos decís, sale con papas fritas.' + (conf.guarnicionNota ? ' ' + esc(conf.guarnicionNota) : '') + '</span></div>';
     // mosaico: 1 dibuja las filas como baldosas con foto (de a dos por renglón en el celu).
     var cols = null, dibujar = conf.mosaico ? baldosa : fila;
-    if (conf.mosaico) h += '<div class="emp mos mos2">';
+    // mosaico: 3 = baldosas chicas, de a tres, como las pizzas y las empanadas (Cosas saladas, 29/11).
+    if (conf.mosaico) h += '<div class="emp mos' + (conf.mosaico === 3 ? '' : ' mos2') + '">';
     (conf.filas || []).forEach(function (f) {
       if (f.cols && f.cols.length) {
         cols = f.cols;
@@ -781,7 +793,7 @@
     // Segunda tanda (26/11, pedido de Marcos)
     { id: "colorear", t: "Colorear", s: "Dibujos de La Serena para pintar.", ch: ["🎨 chicos", "💾 guardalo"] },
     { id: "rompe", t: "Rompecabezas", s: "Fotos de la cabaña y de la carta.", ch: ["🧩 chicos", "🧠 grandes"] },
-    { id: "oca", t: "De tetera en tetera", s: "El juego de la oca de La Serena.", ch: ["👥 2 a 4", "🎲 dado"] },
+    { id: "oca", t: "El Juego de la Tetera", s: "El juego de la oca de La Serena.", ch: ["👥 2 a 4", "🎲 dado"] },
     { id: "duende", t: "¿Dónde está Lucky?", s: "Encontrá al duende de la cabaña.", ch: ["👤 1 o más", "⏱️ reloj"] }
   ];
   var REGLAS = [["truco", "Truco"], ["chinchon", "Chinchón"], ["podrida", "Podrida"], ["carioca", "Carioca"], ["generala", "Generala"], ["desconfio", "Desconfío"]];
@@ -1038,7 +1050,7 @@
     }
     if (window.JUEGOS) return dibujarJuego();
     var s = document.createElement("script");
-    s.src = "juegos/juegos.js?v=3"; s.onload = dibujarJuego;
+    s.src = "juegos/juegos.js?v=4"; s.onload = dibujarJuego;
     s.onerror = function () { var c = document.getElementById("juego"); if (c) c.innerHTML = '<div class="jg" style="padding:40px 16px;text-align:center">No se pudo cargar el juego. Probá de nuevo.</div>'; };
     document.head.appendChild(s);
   }
