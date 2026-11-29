@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400">
+  <!-- Imagen de la promo "10% off pagando en efectivo" (29/11/2026). Verde inglés, dorado y crema. -->
+  <defs>
+    <radialGradient id="fondo" cx="50%" cy="38%" r="75%">
+      <stop offset="0" stop-color="#2f5a40"/>
+      <stop offset="1" stop-color="#1a3224"/>
+    </radialGradient>
+    <linearGradient id="billete" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f6f0e4"/>
+      <stop offset="1" stop-color="#e3d6b8"/>
+    </linearGradient>
+    <radialGradient id="moneda" cx="40%" cy="35%" r="70%">
+      <stop offset="0" stop-color="#f3d27a"/>
+      <stop offset=".55" stop-color="#d4a442"/>
+      <stop offset="1" stop-color="#9c6f1f"/>
+    </radialGradient>
+    <filter id="sombra" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000" flood-opacity=".35"/>
+    </filter>
+    <g id="bill">
+      <rect x="-120" y="-62" width="240" height="124" rx="10" fill="url(#billete)" stroke="#23402e" stroke-width="4"/>
+      <rect x="-108" y="-50" width="216" height="100" rx="6" fill="none" stroke="#b8862b" stroke-width="2.5" stroke-dasharray="2 5"/>
+      <circle cx="0" cy="0" r="30" fill="none" stroke="#23402e" stroke-width="3"/>
+      <path d="M-17 13 L0 -16 L17 13" fill="none" stroke="#23402e" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+      <rect x="-5" y="0" width="10" height="9" fill="none" stroke="#23402e" stroke-width="2.6"/>
+      <text x="-92" y="-24" font-family="Bahnschrift, 'Segoe UI', sans-serif" font-weight="700" font-size="22" fill="#23402e">$</text>
+      <text x="80" y="42" font-family="Bahnschrift, 'Segoe UI', sans-serif" font-weight="700" font-size="22" fill="#23402e">$</text>
+      <path d="M-100 28 h40 M60 -36 h40" stroke="#b8862b" stroke-width="3" stroke-linecap="round"/>
+    </g>
+  </defs>
+
+  <rect width="400" height="400" fill="url(#fondo)"/>
+  <circle cx="200" cy="200" r="182" fill="none" stroke="#b8862b" stroke-width="2" opacity=".55"/>
+  <circle cx="200" cy="200" r="172" fill="none" stroke="#b8862b" stroke-width="1" stroke-dasharray="1 7" opacity=".7"/>
+
+  <!-- Billetes en abanico -->
+  <g filter="url(#sombra)">
+    <use href="#bill" transform="translate(176 168) rotate(-22)"/>
+    <use href="#bill" transform="translate(196 160) rotate(-8)"/>
+    <use href="#bill" transform="translate(214 168) rotate(7)"/>
+  </g>
+
+  <!-- Moneda dorada con el descuento -->
+  <g filter="url(#sombra)">
+    <circle cx="262" cy="268" r="96" fill="url(#moneda)" stroke="#7a5414" stroke-width="4"/>
+    <circle cx="262" cy="268" r="82" fill="none" stroke="#fff3c9" stroke-width="2.5" opacity=".7"/>
+    <circle cx="262" cy="268" r="76" fill="none" stroke="#7a5414" stroke-width="1.5" stroke-dasharray="2 5" opacity=".7"/>
+    <text x="262" y="284" text-anchor="middle" font-family="Bahnschrift, 'Segoe UI', sans-serif" font-weight="700" font-size="66" fill="#1f3a2b" letter-spacing="-2">10%</text>
+    <text x="262" y="318" text-anchor="middle" font-family="Bahnschrift, 'Segoe UI', sans-serif" font-weight="700" font-size="25" fill="#1f3a2b" letter-spacing="6">OFF</text>
+  </g>
+
+  <!-- Destellos -->
+  <g fill="#f3d27a">
+    <path d="M70 300 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5z"/>
+    <path d="M330 70 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z"/>
+    <path d="M112 352 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z" opacity=".8"/>
+  </g>
+</svg>
