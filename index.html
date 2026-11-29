@@ -21,8 +21,12 @@
   header .hb { font-family: Georgia, serif; letter-spacing: 0.34em; font-size: 12px; color: var(--oro); text-transform: uppercase; margin-top: 4px; }
   header .lema { font-family: Georgia, serif; font-style: italic; color: #d9c79f; font-size: 15px; margin-top: 8px; }
   /* Tres botones con ícono: vinos, reservas y Club */
-  header .pet { display: inline-flex; align-items: center; gap: 7px; margin-top: 12px; padding: 5px 14px 5px 10px; border-radius: 999px; background: rgba(184,134,43,.16); border: 1px solid rgba(184,134,43,.6); color: var(--papel); font-size: 13.5px; font-weight: 600; }
-  header .pet svg { width: 18px; height: 18px; color: var(--oro); display: inline-block; margin: 0; }
+  header .acc a.pf svg { color: var(--oro); }
+  /* Hoja Pet friendly */
+  .hoja .petg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 14px; }
+  .hoja .petg figure { margin: 0; border-radius: 12px; overflow: hidden; background: #ece2cd; position: relative; }
+  .hoja .petg img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .hoja .petg figcaption { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(31,58,43,.82); color: var(--papel); font-size: 12px; padding: 4px 6px; text-align: center; }
   header .acc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px auto 0; max-width: 420px; }
   header .acc a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; color: var(--papel); text-decoration: none; border: 1px solid rgba(246,240,228,.4); border-radius: 12px; padding: 9px 4px 8px; font-size: 13.5px; line-height: 1.2; font-weight: 600; }
   header .acc a svg { width: 24px; height: 24px; display: block; }
@@ -50,6 +54,28 @@
   /* Ícono de cada categoría, a la izquierda del título */
   h2 .tt { display: inline-flex; align-items: center; white-space: nowrap; flex: none; }
   h2 .ci { font-size: 19px; letter-spacing: 0; margin-right: 10px; line-height: 1; font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; }
+  /* Los emojis de las categorías bailan despacito, cada uno a su tiempo (29/11, Marcos) */
+  h2 .ci { display: inline-block; transform-origin: 50% 85%; animation: baila 3.6s ease-in-out infinite; }
+  section:nth-of-type(3n+1) h2 .ci { animation-delay: -1.2s; }
+  section:nth-of-type(3n+2) h2 .ci { animation-delay: -2.4s; animation-duration: 4.2s; }
+  @keyframes baila { 0%, 100% { transform: rotate(0) translateY(0); } 25% { transform: rotate(-9deg) translateY(-1.5px); } 50% { transform: rotate(0) translateY(0); } 75% { transform: rotate(9deg) translateY(-1.5px); } }
+  /* Emoji de las subcategorías */
+  .sub .si { font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; letter-spacing: 0; margin-right: 7px; font-size: 14px; }
+  /* Bienvenida (29/11, Marcos): la cabaña se dibuja, aparece el nombre y la cortina sube. Una vez por visita; se saltea tocando. */
+  #bienvenida { position: fixed; inset: 0; z-index: 50; background: radial-gradient(circle at 50% 42%, #2f5a40, #1a3224 70%); display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--papel); text-align: center; cursor: pointer; animation: bvSube .7s cubic-bezier(.6,0,.3,1) 2.3s forwards; }
+  #bienvenida svg { width: 110px; height: 90px; }
+  #bienvenida svg path, #bienvenida svg rect { stroke-dasharray: 160; stroke-dashoffset: 160; animation: bvTraza 1s ease-out .15s forwards; }
+  #bienvenida svg rect { animation-delay: .8s; }
+  #bienvenida .bn { font-family: Georgia, serif; font-size: 34px; letter-spacing: .22em; margin-top: 10px; opacity: 0; animation: bvAparece .7s ease-out .9s forwards; }
+  #bienvenida .bh { font-family: Georgia, serif; font-size: 12px; letter-spacing: .34em; color: var(--oro); text-transform: uppercase; margin-top: 4px; opacity: 0; animation: bvAparece .7s ease-out 1.15s forwards; }
+  #bienvenida .bb { font-family: Georgia, serif; font-style: italic; color: #d9c79f; font-size: 17px; margin-top: 18px; opacity: 0; animation: bvAparece .7s ease-out 1.4s forwards; }
+  #bienvenida .bl { display: flex; gap: 14px; margin-top: 22px; }
+  #bienvenida .bl i { width: 9px; height: 9px; border-radius: 50%; background: #f3d27a; box-shadow: 0 0 10px 3px rgba(243,210,122,.55); opacity: 0; animation: bvLuz 1.2s ease-in-out forwards; }
+  @keyframes bvTraza { to { stroke-dashoffset: 0; } }
+  @keyframes bvAparece { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes bvLuz { 0% { opacity: 0; } 60% { opacity: 1; } 100% { opacity: .85; } }
+  @keyframes bvSube { to { transform: translateY(-100%); visibility: hidden; } }
+  @media (prefers-reduced-motion: reduce) { h2 .ci { animation: none; } #bienvenida { display: none; } }
   .sub { font-size: 11.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--oro); margin: 14px 0 0; }
 
   /* Filas de la carta: todas con el mismo recuadro de foto */
@@ -417,17 +443,33 @@
 </style>
 </head>
 <body>
+<script>
+  // Bienvenida animada: una vez por visita (no se repite al recargar), no con links directos (#...) y se saltea tocándola.
+  (function () {
+    try { if (location.hash || sessionStorage.getItem("bienvenida") || matchMedia("(prefers-reduced-motion: reduce)").matches) return; sessionStorage.setItem("bienvenida", "1"); } catch (e) { return; }
+    var d = document.createElement("div"); d.id = "bienvenida";
+    d.innerHTML = '<svg viewBox="0 0 64 52" aria-hidden="true"><path d="M4 48 L32 4 L60 48" fill="none" stroke="#b8862b" stroke-width="2.4" stroke-linejoin="round"/><rect x="27" y="24" width="10" height="13" fill="none" stroke="#f6f0e4" stroke-width="2"/></svg>' +
+      '<div class="bn">LA SERENA</div><div class="bh">Horno de barro</div><div class="bb">¡Bienvenidos a la cabaña junto al río!</div>' +
+      '<div class="bl">' + [0, 1, 2, 3, 4, 5, 6].map(function (i) { return '<i style="animation-delay:' + (1.3 + i * .09).toFixed(2) + 's"></i>'; }).join("") + '</div>';
+    document.body.appendChild(d);
+    function fuera() { if (d.parentNode) d.parentNode.removeChild(d); }
+    d.addEventListener("click", function () { d.style.animation = "bvSube .4s cubic-bezier(.6,0,.3,1) forwards"; setTimeout(fuera, 450); });
+    setTimeout(fuera, 3200);
+  })();
+</script>
 <header>
   <svg width="70" height="56" viewBox="0 0 64 52" aria-hidden="true"><path d="M4 48 L32 4 L60 48" fill="none" stroke="#b8862b" stroke-width="2.4" stroke-linejoin="round"/><rect x="27" y="24" width="10" height="13" fill="none" stroke="#f6f0e4" stroke-width="2"/><line x1="32" y1="24" x2="32" y2="37" stroke="#f6f0e4" stroke-width="2"/></svg>
   <h1>LA SERENA</h1>
   <div class="hb">Horno de barro</div>
   <div class="lema">La cabaña junto al río</div>
-  <!-- Pet friendly (29/11, Marcos: muchos lo preguntan) -->
-  <div class="pet"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="10" cy="5.8" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="5.8" rx="2.2" ry="2.8"/><ellipse cx="18.4" cy="10" rx="2.2" ry="2.8"/><path d="M12.2 11c-2.6 0-5.8 3.6-5.8 6.3 0 1.8 1.4 2.7 3 2.7 1.1 0 1.8-.5 2.8-.5s1.7.5 2.8.5c1.6 0 3-.9 3-2.7 0-2.7-3.2-6.3-5.8-6.3z"/></svg>Somos pet friendly · tu mascota es bienvenida</div>
+  <!-- Botones de arriba (29/11: se suman Pet friendly, que abre una hoja con detalles y fotos, el Canal de WhatsApp e Instagram) -->
   <div class="acc">
     <a class="oro" href="vinos/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v4.5l1.6 2.6c.3.5.4 1 .4 1.5V21a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10.6c0-.5.1-1 .4-1.5L10 6.5z"/><path d="M8 13h8v5H8z"/></svg>Carta de vinos</a>
     <a href="https://wa.me/5491153349375?text=%C2%A1Hola!%20Quiero%20reservar%20una%20mesa."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 16.4v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.6 4.7 2 2 0 0 1 4.6 2.5h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.6 10.3a16 16 0 0 0 5.1 5.1l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Reservas</a>
     <a class="soc" href="#club"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8.6" cy="8.6" r="3.9"/><circle cx="15.4" cy="8.6" r="3.9"/><circle cx="8.6" cy="15.4" r="3.9"/><circle cx="15.4" cy="15.4" r="3.9"/><path d="M13.2 13.2c2 2.6 3.6 5.6 4.3 8.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Club La Serena</a>
+    <a class="pf" href="#pet-friendly"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="10" cy="5.8" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="5.8" rx="2.2" ry="2.8"/><ellipse cx="18.4" cy="10" rx="2.2" ry="2.8"/><path d="M12.2 11c-2.6 0-5.8 3.6-5.8 6.3 0 1.8 1.4 2.7 3 2.7 1.1 0 1.8-.5 2.8-.5s1.7.5 2.8.5c1.6 0 3-.9 3-2.7 0-2.7-3.2-6.3-5.8-6.3z"/></svg>Pet friendly</a>
+    <a href="https://whatsapp.com/channel/0029Vb9djBYDjiOZkeMTCH1S" id="btnCanal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Canal de WhatsApp</a>
+    <a href="https://instagram.com/laserenadelrio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram</a>
   </div>
 </header>
 <div class="barra">
@@ -517,6 +559,8 @@
       vars: pres.length > 1 ? pres.map(function (i) { return { n: i.lab ? cap(i.lab) : cols ? cols[i.col] : i.v.nombre, pr: i.x.p.precio, foto: i.x.p.foto }; }) : [] });
     return r;
   }
+  // Título de subcategoría con su emoji (ic en carta.js, 29/11).
+  function subTxt(f) { return (f.ic ? '<span class="si" aria-hidden="true">' + f.ic + '</span>' : '') + esc(f.sub || ""); }
   function fila(f, cat, conf, cols) {
     var r = datosFila(f, cat, conf, cols);
     if (!r) return "";
@@ -573,7 +617,7 @@
     return e.cierre && HOY > e.cierre ? '<div class="s"><b>Inscripción cerrada. ¡Vení a alentar!</b></div>' : '<a class="btn" href="' + wa(e.wa) + '">' + esc(e.boton) + '</a>';
   }
   // Se viene: las noches fijas de la semana (una columna por día) y, abajo, las fechas especiales.
-  var h = '<div class="sub">Todas las semanas</div><div class="semana">';
+  var h = '<div class="sub"><span class="si">📆</span>Todas las semanas</div><div class="semana">';
   // mostrar/ocultar: desde y hasta cuándo aparece la columna (así una noche nueva reemplaza a otra antes de su estreno).
   function semanaVisible(s) { return (!s.mostrar || HOY >= s.mostrar) && (!s.ocultar || HOY < s.ocultar); }
   SEMANA.filter(semanaVisible).forEach(function (s) {
@@ -585,7 +629,7 @@
   });
   h += '</div>';
   if (evs.length) {
-    h += '<div class="sub">Fechas especiales</div><div class="eventos" id="evs">';
+    h += '<div class="sub"><span class="si">🎉</span>Fechas especiales</div><div class="eventos" id="evs">';
     evs.forEach(function (e) {
       var cerrado = e.cierre && HOY > e.cierre, fs = fotosEv(e);
       h += '<div class="ev" role="button" tabindex="0" data-ev="' + EVENTOS.indexOf(e) + '">' + (fs.length ? '<div class="im">' + fs.map(function (s) { return '<img loading="lazy" alt="" src="' + esc(s) + '">'; }).join("") + credEv(e) + '</div>' : '') +
@@ -714,17 +758,17 @@
       // Subcategoría desplegable (29/11): un recuadro que se abre al tocarlo, con sus platos adentro, hasta el próximo sub.
       if (f.sub && f.desp) {
         cerrarDesp(); cols = null;
-        h += (grilla ? '</div>' : '') + '<details class="sdesp"><summary class="sub">' + esc(f.sub) + '</summary><div class="sdc">' + grilla;
+        h += (grilla ? '</div>' : '') + '<details class="sdesp"' + (f.abierta ? ' open data-def="1"' : '') + '><summary class="sub">' + subTxt(f) + '</summary><div class="sdc">' + grilla;
         enDesp = true; return;
       }
       if (f.sub) cerrarDesp();
       if (f.cols && f.cols.length) {
         cols = f.cols;
-        if (!conf.mosaico) h += '<div class="colh sub"><span class="sub">' + esc(f.sub || "") + '</span>' + f.cols.map(function (c) { return '<b>' + esc(c) + '</b>'; }).join("") + '</div>';
-        else if (f.sub) h += '<div class="sub">' + esc(f.sub) + '</div>';
+        if (!conf.mosaico) h += '<div class="colh sub"><span class="sub">' + subTxt(f) + '</span>' + f.cols.map(function (c) { return '<b>' + esc(c) + '</b>'; }).join("") + '</div>';
+        else if (f.sub) h += '<div class="sub">' + subTxt(f) + '</div>';
         return;
       }
-      if (f.sub) { cols = null; h += '<div class="sub">' + esc(f.sub) + '</div>'; return; }
+      if (f.sub) { cols = null; h += '<div class="sub">' + subTxt(f) + '</div>'; return; }
       if (f.auto) {
         // Agrupa por precio los productos que empiezan con el prefijo (las pizzas, por ejemplo).
         var fuera = (f.fuera || []).map(norm), grupos = {}, orden = [];
@@ -867,7 +911,7 @@
       });
       s.querySelectorAll(".sub").forEach(function (el) { el.style.display = q ? "none" : ""; });
       // Al buscar se abren las subcategorías desplegables (para ver lo que se encontró); al borrar, se vuelven a cerrar.
-      s.querySelectorAll("details.sdesp").forEach(function (d) { d.open = !!q; });
+      s.querySelectorAll("details.sdesp").forEach(function (d) { d.open = !!q || d.hasAttribute("data-def"); });
       s.style.display = alguno ? "" : "none"; if (alguno) hay = true;
     });
     document.getElementById("vacio").style.display = hay ? "none" : "block";
@@ -1081,10 +1125,29 @@
     if (h === "calendario") { abrirCalendario(calPag); return; }
     if (/^juego-/.test(h)) { abrirJuego(h.slice(6)); return; }
     if (/^regla-/.test(h)) { abrirRegla(h.slice(6)); return; }
+    if (h === "pet-friendly") { abrirPet(); return; }
     for (var i = 0; i < EVENTOS.length; i++) if (idEv(EVENTOS[i]) === h) { abrirEvento(i, volverAlCal); return; }
     for (var i = 0; i < FICHAS.length; i++) if (FICHAS[i].id === h) { abrirPlato(i); return; }
     cerrarHoja();
   }
+  // Pet friendly (29/11, Marcos): la hoja con los detalles y fotos de la carpeta de Drive "FOTOS PET FRIENDLY" (fotos/pet/).
+  // Condiciones: bienvenidas en todos los sectores de la cabaña y un bowlcito con agua. Caipi es la Jack Russell de Marcos.
+  function abrirPet() {
+    var fotos = [["fotos/pet/caipi-deck.jpg", "Caipi, en el deck"], ["fotos/pet/caipi-silla.jpg", "Caipi, controlando el servicio"],
+      ["fotos/pet/bowl-deck.jpg", "Con su bowlcito de agua"], ["fotos/pet/westie.jpg", "Milo, uno más de la casa"]];
+    mostrarHoja('<div class="im"><img alt="" src="fotos/pet/caipi-silla.jpg"><img alt="" src="fotos/pet/westie.jpg"></div><div class="cu">' +
+      '<div class="top"><span class="tag">🐾 Pet friendly</span></div>' +
+      '<h3>Tu mascota es bienvenida</h3>' +
+      '<div class="s">En La Serena las mascotas son parte de la mesa. Vení con tu compañero de cuatro patas y disfrutá de la cabaña junto al río.</div>' +
+      '<ul><li><b>En todos los sectores</b> de la cabaña: no hace falta elegir mesa por tu mascota.</li>' +
+      '<li><b>Bowlcito con agua</b> para que se refresque mientras ustedes comen.</li>' +
+      '<li><b>Caipi</b>, la Jack Russell de la casa, es la Jefa: si la ves por el deck, saludala.</li></ul>' +
+      '<div class="petg">' + fotos.map(function (f) { return '<figure><img loading="lazy" alt="" src="' + f[0] + '"><figcaption>' + esc(f[1]) + '</figcaption></figure>'; }).join("") + '</div>' +
+      '<div class="acciones"><a class="btn" href="' + wa("¡Hola! Quiero reservar una mesa y voy con mi mascota") + '">Reservá tu mesa</a></div></div>', "pet-friendly");
+  }
+  document.querySelectorAll('a[href="#pet-friendly"]').forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); abrirPet(); }); });
+  if (typeof CANAL_WHATSAPP !== "undefined" && CANAL_WHATSAPP) document.getElementById("btnCanal").href = CANAL_WHATSAPP;
+
   // Juegos: la primera vez se descarga juegos/juegos.js y después se dibuja el juego en la hoja.
   function abrirJuego(id) {
     mostrarHoja('<div id="juego"><div class="jg" style="padding:40px 16px;text-align:center;color:var(--gris)">Cargando el juego…</div></div>', "juego-" + id);
@@ -1131,7 +1194,7 @@
   document.querySelectorAll("[data-rg]").forEach(function (b) {
     b.addEventListener("click", function () { abrirRegla(b.getAttribute("data-rg")); });
   });
-  if (/^#(evento-|plato-|juego-|regla-|calendario$)/.test(location.hash)) abrirDesdeHash();
+  if (/^#(evento-|plato-|juego-|regla-|calendario$|pet-friendly$)/.test(location.hash)) abrirDesdeHash();
 
   // Categorías desplegables: al abrir una se cierran las demás.
   // El título que se toca queda quieto en la pantalla (si se cierra otra categoría de más arriba, se compensa el corrimiento).
@@ -1161,7 +1224,7 @@
     if (!document.getElementById(id) || !document.getElementById(id).classList.contains("pleg")) return;
     a.addEventListener("click", function (e) { e.preventDefault(); history.replaceState(null, "", "#" + id); irASeccion(id); });
   });
-  if (location.hash && !/^#(evento-|plato-|juego-|calendario$)/.test(location.hash)) irASeccion(location.hash.slice(1));
+  if (location.hash && !/^#(evento-|plato-|juego-|regla-|calendario$|pet-friendly$)/.test(location.hash)) irASeccion(location.hash.slice(1));
 </script>
 </body>
 </html>
