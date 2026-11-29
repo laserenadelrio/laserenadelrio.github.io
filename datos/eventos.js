@@ -56,8 +56,8 @@ var EVENTOS = [
 ];
 
 // Para el calendario: lunes feriados en los que abrimos y días que cerramos (el franco después del feriado).
-var ABRIMOS = ["2026-11-09", "2026-11-23", "2026-12-07"];
-var CERRAMOS = ["2026-11-10", "2026-11-24", "2026-12-09"];
+var ABRIMOS = ["2026-11-09", "2026-11-23", "2026-12-07", "2026-12-28"];
+var CERRAMOS = ["2026-11-10", "2026-11-24", "2026-12-09", "2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"];
 
 // La semana fija: va en "Se viene", una columna por día. "desde": si todavía no arrancó, se muestra la fecha de estreno.
 // precios: [texto chico, precio] (sin "$").
