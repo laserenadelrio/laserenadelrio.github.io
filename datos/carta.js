@@ -4,6 +4,8 @@
 //   sep: separador de los textos (" · " si no se dice) · star: preferido de la casa · foto: producto del que se toma la foto
 //   cols: en una fila de títulos, los nombres de las columnas de precio (ej. Simple · Doble); en las filas de abajo, cols: 1
 //         pone cada producto en su columna, en el mismo orden
+//   solo1: de los productos de la fila, usa solo el primero que exista en Fudo (para nombres que pueden cambiar)
+//   entera: la foto se ve completa, sin recortar · en una fila { sub: "...", desp: 1 } la subcategoría es desplegable (hasta el próximo sub)
 //   tf: título de la ficha, si no alcanza con el de la fila (ej. "Milanesa napolitana") · largo: descripción completa para la ficha que se abre al tocar el producto (si no está, va "d" o el texto de Fudo)
 // En la categoría, mosaico: 1 la muestra en baldosas con foto en vez de renglones.
 // Al tocar una fila con varios productos, la ficha muestra cada uno con su foto y su precio (por ejemplo, la línea Coca-Cola).
@@ -24,7 +26,7 @@ var PROMOS = {
   "PROMO CERVEZA + FRITAS": { tag: "Para picar", t: "Papas fritas + 2 latas de Imperial", s: "Latas de 473 ml.", fotos: ["CERVEZA IMPERIAL LAGER 473ML"] },
   "PROMO CERVEZA + FRITAS CHEDDAR Y BACON": { tag: "Para picar", t: "Papas con cheddar y bacon + 2 latas de Imperial", s: "Latas de 473 ml.", fotos: ["PAPAS FRITAS CON CHEDDAR Y BACON", "CERVEZA IMPERIAL LAGER 473ML"] },
   "PROMO RABAS + PAPAS + CERVEZA": { tag: "Pican 3", t: "Rabas + papas fritas + Imperial de litro", s: "" },
-  "10% EN EFECTIVO": { estilo: "cash", t: "<b>10% off</b> pagando en efectivo", s: "En consumos desde $20.000. No acumulable con otras promos." }
+  "10% EN EFECTIVO": { estilo: "cash", t: "<b>10% off</b> pagando en efectivo", s: "En consumos desde $20.000. No acumulable con otras promos.", img: "fotos/promos/efectivo.svg" }
 };
 // Productos de la categoría Promos de Fudo que no van en Promos (la pizza libre está en "Se viene", con las noches fijas).
 var PROMOS_FUERA = ["PIZZA LIBRE"];
@@ -60,9 +62,8 @@ var CARTA = [
     { items: [["Pollo al champi", "POLLO AL CHAMPI CON PAPAS ESPANOLAS"]], d: "Con papas españolas", largo: "Pollo con salsa de champiñones. Sale con papas españolas." },
     { items: [["Pollo al verdeo", "POLLO AL VERDEO CON PAPAS ESPANOLAS"]], d: "Con papas españolas", largo: "Pollo con salsa de cebolla de verdeo. Sale con papas españolas." },
     { items: [["Chicken grill al limón", "CHICKEN GRILL AL LIMON"]], d: "Con calabazas asadas", largo: "Pechuga grillada al limón, con calabazas asadas." },
-    { items: [["Sugerencia del chef", "SUGERENCIA DEL CHEF"]], d: "Cada día algo distinto, consultá", largo: "Todos los días tenemos algo distinto. Preguntá qué hay hoy." },
-    { sub: "Al pan" },
     { items: [["Sándwich de cuadril completo", "SANDWICH DE CUADRIL COMPLETO"]], d: "Lechuga, tomate, jamón, queso y huevo", largo: "Sándwich de cuadril con lechuga, tomate, jamón, queso y huevo. Sale con papas fritas." },
+    { items: [["Sugerencia del chef", "SUGERENCIA DEL CHEF"]], d: "Cada día algo distinto, consultá", largo: "Todos los días tenemos algo distinto. Preguntá qué hay hoy." },
     { sub: "Risottos" },
     // Desde nov/2026 en Fudo cada risotto es un producto. Los nombres viejos (RISOTTO, RISOTTO ESPECIAL) quedan por si vuelven.
     { t: "Risotto", items: [["de pollo", "RISOTTO DE POLLO"], ["de calabaza", "RISOTTO DE CALABAZA"]], lista: 1 },
@@ -125,25 +126,27 @@ var CARTA = [
     { items: [["Nuggets kids", "NUGGETS KIDS"]], d: "6 nuggets con papas fritas", largo: "6 nuggets con papas fritas. Incluye una Cepita de 200 ml de manzana, naranja o multifruta." },
     { items: [["Fideos con tuco", "FIDEOS CON TUCO KIDS"]], largo: "Incluye una Cepita de 200 ml de manzana, naranja o multifruta." }
   ] },
-  // 29/11 (Marcos): tres subcategorías: café; mate, té y chocolate; frescos.
-  { fudo: "CAFETERIA", filas: [
-    { sub: "Café" },
+  // 29/11 (Marcos): tres subcategorías desplegables (desp: 1): café; mate, té y chocolate; frescos. Mismo formato que las pizzas.
+  { fudo: "CAFETERIA", mosaico: 3, filas: [
+    { sub: "Café", desp: 1 },
     { items: [["Café en pocillo", "CAFE EN POCILLO"]] },
     { items: [["Café en jarrito", "CAFE EN JARRITO"]] },
-    { items: [["Café con leche", "CAFE CON LECHE"], ["Café doble", "CAFE DOBLE"]] },
+    { items: [["Café con leche", "CAFE CON LECHE"]] },
+    { items: [["Café doble", "CAFE DOBLE"]] },
     { items: [["Capuccino", "CAPUCCINO"]] },
     { items: [["Café especial", "CAFE ESPECIAL"]], d: "Con dulce de leche", star: 1 },
     { items: [["Café irlandés", "CAFE IRLANDES"]], d: "Con una medida de whiskey" },
     { items: [["Café helado", "VASO DE CAFE HELADO"]], d: "Con una bocha de helado" },
     { items: [["Café para llevar grande", "CAFE PARA LLEVAR GRANDE"]] },
-    { sub: "Mate, té y chocolate" },
+    { sub: "Mate, té y chocolate", desp: 1 },
     { items: [["Mate cocido", "MATE COCIDO"]] },
     { items: [["Agua caliente pal mate", "AGUA CALIENTE PAL MATE"]] },
     { items: [["Yerba Primicia", "YERBA PRIMICIA"]], d: "El paquete. Si la comprás, el agua caliente va de regalo" },
-    { items: [["Té", "TE"], ["Té con leche", "TE CON LECHE"]], largo: "Preguntá por las variedades de té." },
+    { items: [["Té", "TE"]], largo: "Preguntá por las variedades de té." },
+    { items: [["Té con leche", "TE CON LECHE"]], largo: "Preguntá por las variedades de té." },
     { items: [["Nesquik", "CHOCOLATADA NESQUIK"]], d: "En taza" },
     { items: [["Submarino", "SUBMARINO"]] },
-    { sub: "Frescos" },
+    { sub: "Frescos", desp: 1 },
     { items: [["Exprimido de naranja", "EXPRIMIDO DE NARANJA"]] },
     { items: [["Licuado de banana", "LICUADO DE BANANA"]] },
     { items: [["Licuado de frutilla", "LICUADO DE FRUTILLA"]] },
@@ -158,11 +161,12 @@ var CARTA = [
     { items: [["Tostaditas", "TOSTADITAS"]], d: "Mermelada casera y queso crema", largo: "Tostaditas con mermelada casera de frutilla y queso crema." },
     { items: [["Huevos revueltos", "HUEVOS REVUELTOS"]], d: "Con tostadas y queso crema", largo: "4 huevos revueltos, con tostadas y queso crema." },
     { items: [["Avocado toast", "AVOCADO TOAST"]], d: "Huevos revueltos, tostadas, queso crema y palta", star: 1, largo: "4 huevos revueltos, con tostadas, queso crema y palta." },
-    { sub: "Tostados en pan árabe" },
+    { t: "Sándwich XL de jamón, queso, tomate y huevo", items: [["", "TOSTADO XL DE JAMON, QUESO, TOMATE Y HUEVO"]], d: "En pan ciabattiggia XL", largo: "Sándwich de jamón, queso, tomate y huevo, en pan ciabattiggia XL." },
+    // Desplegable con los tres tostados (29/11). El caprese en Fudo todavía figura como TOSTADO XL CAPRESSE (no hay árabe caprese).
+    { sub: "Tostados en pan árabe", desp: 1 },
     { t: "Queso y tomate", tf: "Tostado árabe de queso y tomate", items: [["", "TOSTADO ARABE DE QUESO Y TOMATE"]] },
     { t: "Jamón y queso", tf: "Tostado árabe de jamón y queso", items: [["", "TOSTADO ARABE DE JAMON Y QUESO"]] },
-    { sub: "Sándwich" },
-    { t: "Sándwich XL de jamón, queso, tomate y huevo", items: [["", "TOSTADO XL DE JAMON, QUESO, TOMATE Y HUEVO"]], d: "En pan ciabattiggia XL", largo: "Sándwich de jamón, queso, tomate y huevo, en pan ciabattiggia XL." }
+    { t: "Caprese", tf: "Tostado árabe caprese", items: [["", "TOSTADO ARABE CAPRESSE"], ["", "TOSTADO ARABE CAPRESE"], ["", "TOSTADO XL CAPRESSE"]], solo1: 1 }
   ] },
   { fudo: "COSAS DULCES Y POSTRES", mosaico: 1, filas: [
     { items: [["Pastelito", "PASTELITOS"]], d: "Membrillo o batata", largo: "Pastelitos caseros de membrillo o de batata." },
@@ -175,7 +179,8 @@ var CARTA = [
     { items: [["Bocha de helado", "BOCHA DE HELADO"]], d: "Crema americana" }
   ] },
   { fudo: "BEBIDAS", mosaico: 1, filas: [
-    { items: [["Jarra de limonada", "JARRA DE LIMONADA"]], d: "Con menta y jengibre", star: 1 },
+    // entera: 1 = la foto se ve completa (sin recortar), con un fondo difuminado de la misma foto (la jarra es vertical; 29/11).
+    { items: [["Jarra de limonada", "JARRA DE LIMONADA"]], d: "Con menta y jengibre", star: 1, entera: 1 },
     { items: [["Vaso de limonada", "VASO DE LIMONADA"]], d: "Con menta y jengibre" },
     { items: [["Vaso de naranjada", "VASO DE NARANJADA"]] },
     { items: [["Jungle juice", "JUNGLE JUICE"]], d: "Naranja, maracuyá, menta y almíbar", largo: "Jugo de naranja, pulpa de maracuyá, menta y almíbar." },
