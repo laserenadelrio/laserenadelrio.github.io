@@ -14,7 +14,10 @@ var PROMOS = {
   "PROMO PIZZA + HEINEKEN": { estilo: "destacada", tag: "Todas las noches · de 20 a 00 h", t: "Pizza + <b>Heineken de litro de regalo</b>",
     s: "Pizza muzzarella o napolitana al horno de barro, para compartir.", fotos: ["PIZZA MUZZARELLA", "CERVEZA HEINEKEN DE LITRO"] },
   "MENU DEL DIA": { estilo: "verde", tag: "Martes a viernes · hasta las 17 h", t: "Menú del día", s: "Un plato distinto cada día, con bebida y café o postre." },
-  "PROMO CAFE": { estilo: "verde", tag: "Promo café", t: "Café + 2 medialunas, budín, pastelito o tostaditas", s: "" },
+  // opciones: se despliega al tocar la tarjeta, con una foto por opción (de Fudo por nombre de producto, o propia en fotos/...).
+  "PROMO CAFE": { estilo: "verde", tag: "Promo café", t: "Café + 2 medialunas, budín, pastelito o tostaditas", s: "", ver: "Ver las cuatro opciones",
+    opciones: [["2 medialunas", "fotos/promo-cafe/medialunas.jpg"], ["Porción de budín", "BUDIN DEL DIA"], ["Pastelito casero", "PASTELITOS"], ["Tostaditas con queso crema y mermelada", "TOSTADITAS"]],
+    nota: "Tu café sale con una de las cuatro opciones." },
   // Las dos de happy hour (las que empiezan con "HAPPY HOUR") van juntas, una al lado de la otra.
   "HAPPY HOUR TRAGOS": { t: "2 tragos", s: "Fernet, Gin Tonic o Campari" },
   "HAPPY HOUR CERVEZA": { t: "2 latas de Imperial", s: "De 473 ml" },
@@ -45,18 +48,25 @@ var CARTA = [
     { items: [["Papas fritas", "PAPAS FRITAS PORCION"], ["con provenzal", "PAPAS FRITAS CON PROVENZAL"]] },
     { items: [["Panera extra", "PANERA EXTRA"]], d: "Con salsita del día", largo: "Por si te gustaron los pancitos de la recepción: hay más. Sale con la salsita del día." }
   ] },
-  { fudo: "PRINCIPALES", nota: "* Sin TACC en sus ingredientes", mosaico: 1, filas: [
-    { sub: "Del horno de barro" },
+  // 29/11 (Marcos): "Del horno de barro" y "Carnes y aves" van juntas; el sándwich de cuadril tiene TACC (va sin asterisco, ver sinTacc en ajustes.js).
+  { fudo: "PRINCIPALES", nota: "* Sin TACC en sus ingredientes, salvo el sándwich", mosaico: 1, filas: [
+    { sub: "Carnes y aves" },
     { items: [["Bondiola a la mostaza", "BONDIOLA A LA MOSTAZA"]], d: "Braseada a fuego lento, con batatas fritas", star: 1, largo: "Bondiola braseada a fuego lento en el horno de barro, con salsa de mostaza. Sale con batatas fritas." },
     { items: [["Tapa de nalga", "TAPA DE NALGA"]], d: "A fuego lento, con papas fritas y coleslaw", largo: "Tapa de nalga cocinada a fuego lento en el horno de barro. Sale con papas fritas y coleslaw." },
-    { sub: "Carnes y aves" },
+    { items: [["Barbecue ribs", "BARBECUE RIBS"]], d: "Con papas fritas y coleslaw", largo: "Salen con papas fritas y coleslaw." },
+    { items: [["Churrasquitos de cuadril", "CHURRASQUITOS DE CUADRIL"]], d: "Con papas fritas o ensalada mixta", largo: "Churrasquitos de cuadril. Guarnición a elección: papas fritas o ensalada mixta." },
     { items: [["Bife de chorizo", "BIFE DE CHORIZO"]], d: "Papas rústicas, ensalada y criolla", star: 1, largo: "Bife de chorizo con papas rústicas, ensalada y salsa criolla." },
     { items: [["Matambre a la pizza", "MATAMBRE A LA PIZZA"]], d: "Con papas fritas" },
     { items: [["Pollo al champi", "POLLO AL CHAMPI CON PAPAS ESPANOLAS"]], d: "Con papas españolas", largo: "Pollo con salsa de champiñones. Sale con papas españolas." },
     { items: [["Pollo al verdeo", "POLLO AL VERDEO CON PAPAS ESPANOLAS"]], d: "Con papas españolas", largo: "Pollo con salsa de cebolla de verdeo. Sale con papas españolas." },
     { items: [["Chicken grill al limón", "CHICKEN GRILL AL LIMON"]], d: "Con calabazas asadas", largo: "Pechuga grillada al limón, con calabazas asadas." },
     { items: [["Sugerencia del chef", "SUGERENCIA DEL CHEF"]], d: "Cada día algo distinto, consultá", largo: "Todos los días tenemos algo distinto. Preguntá qué hay hoy." },
+    { sub: "Al pan" },
+    { items: [["Sándwich de cuadril completo", "SANDWICH DE CUADRIL COMPLETO"]], d: "Lechuga, tomate, jamón, queso y huevo", largo: "Sándwich de cuadril con lechuga, tomate, jamón, queso y huevo. Sale con papas fritas." },
     { sub: "Risottos" },
+    // Desde nov/2026 en Fudo cada risotto es un producto. Los nombres viejos (RISOTTO, RISOTTO ESPECIAL) quedan por si vuelven.
+    { t: "Risotto", items: [["de pollo", "RISOTTO DE POLLO"], ["de calabaza", "RISOTTO DE CALABAZA"]], lista: 1 },
+    { items: [["Risotto cuatro quesos", "RISOTTO 4 QUESOS"]] },
     { items: [["Risotto de pollo o calabaza", "RISOTTO"]], largo: "A elección: de pollo o de calabaza." },
     { items: [["Risotto especial", "RISOTTO ESPECIAL"]], d: "Champi o cuatro quesos", largo: "A elección: de champiñones o de cuatro quesos." }
   ] },
@@ -115,7 +125,9 @@ var CARTA = [
     { items: [["Nuggets kids", "NUGGETS KIDS"]], d: "6 nuggets con papas fritas", largo: "6 nuggets con papas fritas. Incluye una Cepita de 200 ml de manzana, naranja o multifruta." },
     { items: [["Fideos con tuco", "FIDEOS CON TUCO KIDS"]], largo: "Incluye una Cepita de 200 ml de manzana, naranja o multifruta." }
   ] },
+  // 29/11 (Marcos): tres subcategorías: café; mate, té y chocolate; frescos.
   { fudo: "CAFETERIA", filas: [
+    { sub: "Café" },
     { items: [["Café en pocillo", "CAFE EN POCILLO"]] },
     { items: [["Café en jarrito", "CAFE EN JARRITO"]] },
     { items: [["Café con leche", "CAFE CON LECHE"], ["Café doble", "CAFE DOBLE"]] },
@@ -123,25 +135,34 @@ var CARTA = [
     { items: [["Café especial", "CAFE ESPECIAL"]], d: "Con dulce de leche", star: 1 },
     { items: [["Café irlandés", "CAFE IRLANDES"]], d: "Con una medida de whiskey" },
     { items: [["Café helado", "VASO DE CAFE HELADO"]], d: "Con una bocha de helado" },
+    { items: [["Café para llevar grande", "CAFE PARA LLEVAR GRANDE"]] },
+    { sub: "Mate, té y chocolate" },
     { items: [["Mate cocido", "MATE COCIDO"]] },
-    { items: [["Nesquik", "CHOCOLATADA NESQUIK"]], d: "En taza" },
-    { items: [["Té", "TE"], ["Té con leche", "TE CON LECHE"]], largo: "Preguntá por las variedades de té." },
-    { items: [["Submarino", "SUBMARINO"]] },
-    { items: [["Exprimido de naranja", "EXPRIMIDO DE NARANJA"]] },
-    { t: "Licuado", items: [["banana", "LICUADO DE BANANA"], ["frutilla", "LICUADO DE FRUTILLA"]], lista: 1 },
-    { t: "Licuado especial", items: [["frutilla con naranja", "LICUADO DE FRUTILLA CON JUGO DE NARANJA"], ["maracuyá con naranja", "LICUADO DE MARACUYA Y NARANJA"], ["frutos rojos", "LICUADO DE FRUTOS ROJOS"]], lista: 1, d: "Elegí un sabor: son tres licuados distintos" },
     { items: [["Agua caliente pal mate", "AGUA CALIENTE PAL MATE"]] },
-    { items: [["Yerba Primicia", "YERBA PRIMICIA"]], d: "El paquete. Si la comprás, el agua caliente va de regalo" }
+    { items: [["Yerba Primicia", "YERBA PRIMICIA"]], d: "El paquete. Si la comprás, el agua caliente va de regalo" },
+    { items: [["Té", "TE"], ["Té con leche", "TE CON LECHE"]], largo: "Preguntá por las variedades de té." },
+    { items: [["Nesquik", "CHOCOLATADA NESQUIK"]], d: "En taza" },
+    { items: [["Submarino", "SUBMARINO"]] },
+    { sub: "Frescos" },
+    { items: [["Exprimido de naranja", "EXPRIMIDO DE NARANJA"]] },
+    { items: [["Licuado de banana", "LICUADO DE BANANA"]] },
+    { items: [["Licuado de frutilla", "LICUADO DE FRUTILLA"]] },
+    { items: [["Licuado de ananá", "LICUADO DE ANANA"]] },
+    { t: "Licuado especial", items: [["frutilla con naranja", "LICUADO DE FRUTILLA CON JUGO DE NARANJA"], ["maracuyá con naranja", "LICUADO DE MARACUYA Y NARANJA"], ["frutos rojos", "LICUADO DE FRUTOS ROJOS"]], lista: 1, d: "Elegí un sabor: son tres licuados distintos" }
   ] },
-  { fudo: "COSAS SALADAS", mosaico: 1, filas: [
-    { items: [["Medialuna", "MEDIALUNA"], ["con jamón y queso", "MEDIALUNA CON JAMON Y QUESO"]] },
+  // 29/11 (Marcos): mismo formato que las pizzas y las empanadas (mosaico: 3, de a tres por renglón).
+  // Los tostados XL se discontinúan (ocultos en ajustes.js): quedan los árabes. El "Tostado XL completo" pasa a ser el Sándwich XL.
+  { fudo: "COSAS SALADAS", mosaico: 3, filas: [
+    { items: [["Medialuna", "MEDIALUNA"]], foto: "fotos/promo-cafe/medialunas.jpg" },
+    { items: [["Medialuna con jamón y queso", "MEDIALUNA CON JAMON Y QUESO"]] },
     { items: [["Tostaditas", "TOSTADITAS"]], d: "Mermelada casera y queso crema", largo: "Tostaditas con mermelada casera de frutilla y queso crema." },
     { items: [["Huevos revueltos", "HUEVOS REVUELTOS"]], d: "Con tostadas y queso crema", largo: "4 huevos revueltos, con tostadas y queso crema." },
     { items: [["Avocado toast", "AVOCADO TOAST"]], d: "Huevos revueltos, tostadas, queso crema y palta", star: 1, largo: "4 huevos revueltos, con tostadas, queso crema y palta." },
-    { sub: "Tostados: elegí pan ciabattiggia XL o pan árabe" },
-    { t: "Tostado de queso y tomate", items: [["Pan ciabattiggia XL", "TOSTADO XL DE QUESO Y TOMATE"], ["Pan árabe", "TOSTADO ARABE DE QUESO Y TOMATE"]] },
-    { t: "Tostado de jamón y queso", items: [["Pan ciabattiggia XL", "TOSTADO XL DE JAMON Y QUESO"], ["Pan árabe", "TOSTADO ARABE DE JAMON Y QUESO"]], foto: "TOSTADO ARABE DE JAMON Y QUESO" },
-    { t: "Tostado completo", items: [["", "TOSTADO XL DE JAMON, QUESO, TOMATE Y HUEVO"]], d: "Jamón, queso, tomate y huevo · solo en pan ciabattiggia XL" }
+    { sub: "Tostados en pan árabe" },
+    { t: "Queso y tomate", tf: "Tostado árabe de queso y tomate", items: [["", "TOSTADO ARABE DE QUESO Y TOMATE"]] },
+    { t: "Jamón y queso", tf: "Tostado árabe de jamón y queso", items: [["", "TOSTADO ARABE DE JAMON Y QUESO"]] },
+    { sub: "Sándwich" },
+    { t: "Sándwich XL de jamón, queso, tomate y huevo", items: [["", "TOSTADO XL DE JAMON, QUESO, TOMATE Y HUEVO"]], d: "En pan ciabattiggia XL", largo: "Sándwich de jamón, queso, tomate y huevo, en pan ciabattiggia XL." }
   ] },
   { fudo: "COSAS DULCES Y POSTRES", mosaico: 1, filas: [
     { items: [["Pastelito", "PASTELITOS"]], d: "Membrillo o batata", largo: "Pastelitos caseros de membrillo o de batata." },
