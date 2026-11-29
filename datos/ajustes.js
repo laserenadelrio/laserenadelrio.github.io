@@ -27,8 +27,8 @@ var AJUSTES = {
   "ALARIS DULCE COSECHA": { nota: "Trapiche · Mendoza" },
   // Tostados XL: discontinuados (Marcos, 29/11). Quedan los árabes; el XL completo es ahora el Sándwich XL (en carta.js).
   "TOSTADO XL DE QUESO Y TOMATE": { ocultar: true },
-  "TOSTADO XL DE JAMON Y QUESO": { ocultar: true },
-  "TOSTADO XL CAPRESSE": { ocultar: true }
+  "TOSTADO XL DE JAMON Y QUESO": { ocultar: true }
+  // TOSTADO XL CAPRESSE no se oculta: es el "Tostado árabe caprese" de la carta (29/11) hasta que se renombre en Fudo.
   // Ejemplos: "ALGO": { ocultar: true }   ·   "UN VINO": { grupo: "Tintos" }
 };
 
