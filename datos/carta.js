@@ -5,7 +5,7 @@
 //   cols: en una fila de títulos, los nombres de las columnas de precio (ej. Simple · Doble); en las filas de abajo, cols: 1
 //         pone cada producto en su columna, en el mismo orden
 //   solo1: de los productos de la fila, usa solo el primero que exista en Fudo (para nombres que pueden cambiar)
-//   entera: la foto se ve completa, sin recortar · en una fila { sub: "...", desp: 1 } la subcategoría es desplegable (hasta el próximo sub)
+//   entera: la foto se ve completa, sin recortar · en una fila { sub: "...", desp: 1 } la subcategoría es desplegable (hasta el próximo sub); abierta: 1 = arranca abierta; ic: emoji de la subcategoría
 //   tf: título de la ficha, si no alcanza con el de la fila (ej. "Milanesa napolitana") · largo: descripción completa para la ficha que se abre al tocar el producto (si no está, va "d" o el texto de Fudo)
 // En la categoría, mosaico: 1 la muestra en baldosas con foto en vez de renglones.
 // Al tocar una fila con varios productos, la ficha muestra cada uno con su foto y su precio (por ejemplo, la línea Coca-Cola).
@@ -52,7 +52,7 @@ var CARTA = [
   ] },
   // 29/11 (Marcos): "Del horno de barro" y "Carnes y aves" van juntas; el sándwich de cuadril tiene TACC (va sin asterisco, ver sinTacc en ajustes.js).
   { fudo: "PRINCIPALES", nota: "* Sin TACC en sus ingredientes, salvo el sándwich", mosaico: 1, filas: [
-    { sub: "Carnes y aves" },
+    { sub: "Carnes y aves", ic: "🥩" },
     { items: [["Bondiola a la mostaza", "BONDIOLA A LA MOSTAZA"]], d: "Braseada a fuego lento, con batatas fritas", star: 1, largo: "Bondiola braseada a fuego lento en el horno de barro, con salsa de mostaza. Sale con batatas fritas." },
     { items: [["Tapa de nalga", "TAPA DE NALGA"]], d: "A fuego lento, con papas fritas y coleslaw", largo: "Tapa de nalga cocinada a fuego lento en el horno de barro. Sale con papas fritas y coleslaw." },
     { items: [["Barbecue ribs", "BARBECUE RIBS"]], d: "Con papas fritas y coleslaw", largo: "Salen con papas fritas y coleslaw." },
@@ -64,7 +64,7 @@ var CARTA = [
     { items: [["Chicken grill al limón", "CHICKEN GRILL AL LIMON"]], d: "Con calabazas asadas", largo: "Pechuga grillada al limón, con calabazas asadas." },
     { items: [["Sándwich de cuadril completo", "SANDWICH DE CUADRIL COMPLETO"]], d: "Lechuga, tomate, jamón, queso y huevo", largo: "Sándwich de cuadril con lechuga, tomate, jamón, queso y huevo. Sale con papas fritas." },
     { items: [["Sugerencia del chef", "SUGERENCIA DEL CHEF"]], d: "Cada día algo distinto, consultá", largo: "Todos los días tenemos algo distinto. Preguntá qué hay hoy." },
-    { sub: "Risottos" },
+    { sub: "Risottos", ic: "🍚" },
     // Desde nov/2026 en Fudo cada risotto es un producto. Los nombres viejos (RISOTTO, RISOTTO ESPECIAL) quedan por si vuelven.
     { t: "Risotto", items: [["de pollo", "RISOTTO DE POLLO"], ["de calabaza", "RISOTTO DE CALABAZA"]], lista: 1 },
     { items: [["Risotto cuatro quesos", "RISOTTO 4 QUESOS"]] },
@@ -92,7 +92,7 @@ var CARTA = [
     { t: "A caballo", tf: "Milanesa a caballo", items: [["", "MILANESA A CABALLO"], ["", "MILANESA DE POLLO A CABALLO"]], cols: 1 },
     { t: "Olivia", tf: "Milanesa Olivia", items: [["", "MILANESA OLIVIA"], ["", "MILANESA DE POLLO OLIVIA"]], d: "Acelga a la crema y muzzarella", largo: "Milanesa con acelga a la crema y muzzarella.", cols: 1 },
     { t: "Milanga del Viejo", items: [["", "MILANGA DEL VIEJO"], ["", "MILANGA DEL VIEJO (DE POLLO)"]], d: "Cuatro quesos, con puré", cols: 1 },
-    { sub: "Al pan" },
+    { sub: "Al pan", ic: "🥖" },
     { items: [["Sándwich de milanesa completo", "SANDWICH DE MILANESA COMPLETO"]], d: "Lechuga, tomate, jamón, queso y huevo", largo: "En pan ciabattiggia, con lechuga, tomate, jamón, queso y huevo frito." }
   ] },
   { fudo: "HAMBURGUESAS", nota: "En pan de papa, con papas fritas", mosaico: 1, filas: [
@@ -128,7 +128,7 @@ var CARTA = [
   ] },
   // 29/11 (Marcos): tres subcategorías desplegables (desp: 1): café; mate, té y chocolate; frescos. Mismo formato que las pizzas.
   { fudo: "CAFETERIA", mosaico: 3, filas: [
-    { sub: "Café", desp: 1 },
+    { sub: "Café", desp: 1, ic: "☕" },
     { items: [["Café en pocillo", "CAFE EN POCILLO"]] },
     { items: [["Café en jarrito", "CAFE EN JARRITO"]] },
     { items: [["Café con leche", "CAFE CON LECHE"]] },
@@ -136,9 +136,9 @@ var CARTA = [
     { items: [["Capuccino", "CAPUCCINO"]] },
     { items: [["Café especial", "CAFE ESPECIAL"]], d: "Con dulce de leche", star: 1 },
     { items: [["Café irlandés", "CAFE IRLANDES"]], d: "Con una medida de whiskey" },
-    { items: [["Café helado", "VASO DE CAFE HELADO"]], d: "Con una bocha de helado" },
+    { items: [["Café para llevar chico", "CAFE PARA LLEVAR CHICO"]] },
     { items: [["Café para llevar grande", "CAFE PARA LLEVAR GRANDE"]] },
-    { sub: "Mate, té y chocolate", desp: 1 },
+    { sub: "Mate, té y chocolate", desp: 1, ic: "🧉" },
     { items: [["Mate cocido", "MATE COCIDO"]] },
     { items: [["Agua caliente pal mate", "AGUA CALIENTE PAL MATE"]] },
     { items: [["Yerba Primicia", "YERBA PRIMICIA"]], d: "El paquete. Si la comprás, el agua caliente va de regalo" },
@@ -146,7 +146,10 @@ var CARTA = [
     { items: [["Té con leche", "TE CON LECHE"]], largo: "Preguntá por las variedades de té." },
     { items: [["Nesquik", "CHOCOLATADA NESQUIK"]], d: "En taza" },
     { items: [["Submarino", "SUBMARINO"]] },
-    { sub: "Frescos", desp: 1 },
+    { sub: "Frescos", desp: 1, ic: "🧊" },
+    // 29/11 (Marcos): el café frío (nuevo) y el café con helado (antes "Vaso de café helado") van en Frescos.
+    { items: [["Café frío", "CAFE FRIO"]] },
+    { items: [["Café con helado", "CAFE CON HELADO"], ["Café con helado", "VASO DE CAFE HELADO"]], solo1: 1, d: "Con una bocha de helado de crema americana" },
     { items: [["Exprimido de naranja", "EXPRIMIDO DE NARANJA"]] },
     { items: [["Licuado de banana", "LICUADO DE BANANA"]] },
     { items: [["Licuado de frutilla", "LICUADO DE FRUTILLA"]] },
@@ -161,9 +164,9 @@ var CARTA = [
     { items: [["Tostaditas", "TOSTADITAS"]], d: "Mermelada casera y queso crema", largo: "Tostaditas con mermelada casera de frutilla y queso crema." },
     { items: [["Huevos revueltos", "HUEVOS REVUELTOS"]], d: "Con tostadas y queso crema", largo: "4 huevos revueltos, con tostadas y queso crema." },
     { items: [["Avocado toast", "AVOCADO TOAST"]], d: "Huevos revueltos, tostadas, queso crema y palta", star: 1, largo: "4 huevos revueltos, con tostadas, queso crema y palta." },
-    { t: "Sándwich XL de jamón, queso, tomate y huevo", items: [["", "TOSTADO XL DE JAMON, QUESO, TOMATE Y HUEVO"]], d: "En pan ciabattiggia XL", largo: "Sándwich de jamón, queso, tomate y huevo, en pan ciabattiggia XL." },
+    { t: "Sándwich XL de jamón, queso, tomate y huevo", items: [["", "SANDWICH XL DE JAMON, QUESO, TOMATE Y HUEVO"], ["", "TOSTADO XL DE JAMON, QUESO, TOMATE Y HUEVO"]], solo1: 1, d: "En pan ciabattiggia XL", largo: "Sándwich de jamón, queso, tomate y huevo, en pan ciabattiggia XL." },
     // Desplegable con los tres tostados (29/11). El caprese en Fudo todavía figura como TOSTADO XL CAPRESSE (no hay árabe caprese).
-    { sub: "Tostados en pan árabe", desp: 1 },
+    { sub: "Tostados en pan árabe", desp: 1, abierta: 1, ic: "🥪" },
     { t: "Queso y tomate", tf: "Tostado árabe de queso y tomate", items: [["", "TOSTADO ARABE DE QUESO Y TOMATE"]] },
     { t: "Jamón y queso", tf: "Tostado árabe de jamón y queso", items: [["", "TOSTADO ARABE DE JAMON Y QUESO"]] },
     { t: "Caprese", tf: "Tostado árabe caprese", items: [["", "TOSTADO ARABE CAPRESSE"], ["", "TOSTADO ARABE CAPRESE"], ["", "TOSTADO XL CAPRESSE"]], solo1: 1 }
@@ -179,8 +182,8 @@ var CARTA = [
     { items: [["Bocha de helado", "BOCHA DE HELADO"]], d: "Crema americana" }
   ] },
   { fudo: "BEBIDAS", mosaico: 1, filas: [
-    // entera: 1 = la foto se ve completa (sin recortar), con un fondo difuminado de la misma foto (la jarra es vertical; 29/11).
-    { items: [["Jarra de limonada", "JARRA DE LIMONADA"]], d: "Con menta y jengibre", star: 1, entera: 1 },
+    // 29/11: foto propia recortada de la de Fudo, con el zoom justo para que se vea la jarra entera (Marcos no quiso el fondo difuminado).
+    { items: [["Jarra de limonada", "JARRA DE LIMONADA"]], d: "Con menta y jengibre", star: 1, foto: "fotos/bebidas/jarra-limonada.jpg" },
     { items: [["Vaso de limonada", "VASO DE LIMONADA"]], d: "Con menta y jengibre" },
     { items: [["Vaso de naranjada", "VASO DE NARANJADA"]] },
     { items: [["Jungle juice", "JUNGLE JUICE"]], d: "Naranja, maracuyá, menta y almíbar", largo: "Jugo de naranja, pulpa de maracuyá, menta y almíbar." },
@@ -195,10 +198,10 @@ var CARTA = [
     { items: [["Soda en sifón", "SODA EN SIFON"]] }
   ] },
   { fudo: "CERVEZA", mosaico: 1, filas: [
-    { sub: "De litro" },
+    { sub: "De litro", ic: "🍺" },
     { items: [["Heineken", "CERVEZA HEINEKEN DE LITRO"]] },
     { items: [["Grolsch", "CERVEZA GROLSCH DE LITRO"], ["Miller", "CERVEZA MILLER DE LITRO"], ["Imperial Golden", "CERVEZA IMPERIAL GOLDEN DE LITRO"], ["Imperial Lager", "CERVEZA IMPERIAL LAGER DE LITRO"]], sep: ", ", foto: "CERVEZA IMPERIAL LAGER DE LITRO" },
-    { sub: "Latas de 473 ml" },
+    { sub: "Latas de 473 ml", ic: "🍻" },
     { t: "Antares", items: [["Session IPA", "CERVEZA ANTARES SESSION IPA 473CC"], ["IPA lupulada", "CERVEZA ANTARES IPA LUPULADA 473CC"], ["Honey", "CERVEZA ANTARES HONEY 473CC"], ["XPA", "CERVEZA ANTARES XPA 473CC"]], lista: 1 },
     { items: [["Heineken", "CERVEZA HEINEKEN 473ML"], ["Grolsch", "CERVEZA GROLSCH 473ML"]] },
     { t: "Línea Imperial", items: [["Lager", "CERVEZA IMPERIAL LAGER 473ML"], ["Golden", "CERVEZA IMPERIAL GOLDEN 473ML"], ["Roja", "CERVEZA IMPERIAL ROJA 473ML"], ["IPA", "CERVEZA IMPERIAL IPA 473ML"], ["APA", "CERVEZA IMPERIAL APA 473ML"], ["Stout", "CERVEZA IMPERIAL STOUT 473ML"]], lista: 1 },
