@@ -6,7 +6,8 @@
 //   · el equipo anota las partidas OFICIALES del Jueves de Juegos con un código (PIN),
 //   · se muestra el ranking del mes, el campeón de la última noche de juegos y cuántas partidas se jugaron.
 (function () {
-  var URL = "";
+  // Aplicación web del proyecto "La Serena · Historial de juegos" (cuenta laserenatigre), publicada el 1/12/2026.
+  var URL = "https://script.google.com/macros/s/AKfycbzoIaQwAjmQGZopp_bdnVfv8u4kV90tv0IrvJ1WasEhOppq5oFyLtncqAKJFFU6jmbPpg/exec";
   var YO_K = "ls-jugador";
   function yo() { try { return JSON.parse(localStorage.getItem(YO_K) || "null"); } catch (e) { return null; } }
   function guardarYo(o) { try { localStorage.setItem(YO_K, JSON.stringify(o)); } catch (e) {} }
