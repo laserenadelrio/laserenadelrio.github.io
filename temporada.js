@@ -1,0 +1,318 @@
+/* Temporada (1/12/2026, pedido de Marcos): cosas de la carta que aparecen solas según el clima y la fecha.
+   CLIMA EN VIVO (Open-Meteo, sin clave; se consulta al entrar y cada 15 minutos mientras la carta está abierta):
+     · Cartelito en el encabezado: temperatura ahora, cómo está el cielo y el pronóstico del día (mínima, máxima y chance de lluvia).
+     · DÍA DE LLUVIA (solo si está lloviendo en este momento): tarjeta "Llueve en La Serena" con las promos del protocolo de lluvia
+       y el cartón Sudestada para socios (link al Club), y gotas suaves en el encabezado.
+     · DÍA DE SOL Y CALORCITO (día despejado con máxima de 27 °C o más, y sol en este momento): sol con rayos que giran detrás
+       del logo y tarjeta "Sol y calorcito en la cabaña" (protocolo de calor: jarra de agua fresca de cortesía, limonada; socios:
+       la limonada de cortesía al llegar).
+   NAVIDAD (1/12 al 6/1): gorrito en el logo, Papá Noel que come (se toca y muerde; cada tres bocados cambia de comida: pizza,
+     hamburguesa, empanada, medialuna y té) y arbolito con luces (se toca y nieva). Nieve suave si no llueve ni hace calor.
+   Para probar: ?clima=lluvia | sol | nublado (o ?lluvia=1 / ?lluvia=0) y ?navidad=1 | 0. Se puede forzar la lluvia con
+   var LLUEVE = true; en datos/eventos.js.
+   Precios (CLAUDE.md): submarino + pastelito $8.000; pizza + dos copas de vino $35.000. */
+(function () {
+  var qs = new URLSearchParams(location.search);
+  var header = document.querySelector("header");
+  if (!header) return;
+  var logo = header.querySelector("svg");
+  var reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var css = document.createElement("style");
+  css.textContent = [
+    "header{position:relative;overflow:hidden}",
+    "header>*{position:relative;z-index:2}",
+    ".fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}",
+    ".fx i.gota{position:absolute;top:-20px;width:1.5px;height:16px;border-radius:1px;background:linear-gradient(rgba(214,232,246,0),rgba(214,232,246,.55));transform:rotate(10deg);animation:gota linear infinite}",
+    "@keyframes gota{to{transform:translate(-30px,330px) rotate(10deg)}}",
+    ".fx i.copo{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.55;animation:copo linear infinite}",
+    "@keyframes copo{0%{transform:translate(0,0)}50%{transform:translate(12px,170px)}100%{transform:translate(-6px,340px)}}",
+    /* sol detrás del logo */
+    ".fx .sol{position:absolute;left:50%;top:-70px;width:260px;height:260px;margin-left:-130px;border-radius:50%;background:radial-gradient(circle,rgba(255,214,120,.55) 0,rgba(255,196,90,.18) 38%,rgba(255,196,90,0) 68%);animation:latido 4s ease-in-out infinite}",
+    ".fx .rayos{position:absolute;left:50%;top:-70px;width:260px;height:260px;margin-left:-130px;background:repeating-conic-gradient(rgba(255,220,140,.16) 0 7deg,rgba(255,220,140,0) 7deg 22deg);border-radius:50%;-webkit-mask:radial-gradient(circle,transparent 0 22%,#000 23% 60%,transparent 70%);mask:radial-gradient(circle,transparent 0 22%,#000 23% 60%,transparent 70%);animation:gira 40s linear infinite}",
+    "@keyframes gira{to{transform:rotate(360deg)}}",
+    "@keyframes latido{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.08);opacity:1}}",
+    /* cartelito del clima */
+    "header .clima{display:inline-flex;align-items:center;gap:8px;margin:10px auto 0;padding:5px 12px 5px 8px;border-radius:999px;background:rgba(246,240,228,.1);border:1px solid rgba(246,240,228,.22);font-size:12.5px;color:#efe6d2;line-height:1.25;text-align:left;max-width:94%}",
+    "header .clima .ic{font-size:22px;line-height:1}",
+    "header .clima b{font-size:15px;color:#fff;font-weight:700}",
+    "header .clima small{display:block;color:#cdbf9f;font-size:11.5px}",
+    /* tarjetas de clima (lluvia y sol) */
+    ".tclima{margin:14px 14px 4px;border-radius:16px;color:#f6f0e4;padding:16px 16px 14px;position:relative;overflow:hidden;box-shadow:0 4px 14px rgba(31,58,43,.18)}",
+    ".tclima.lluvia{background:linear-gradient(160deg,#2b4a5a,#1f3a2b)}",
+    ".tclima.sol{background:linear-gradient(160deg,#c8892a,#a8502a 70%,#7d3b20)}",
+    ".tclima .nube{position:absolute;right:12px;top:10px;width:64px;height:54px;opacity:.95}",
+    ".tclima .nube i{position:absolute;width:2px;height:9px;border-radius:2px;background:#bfe0f5;top:30px;animation:gotita 1s linear infinite}",
+    "@keyframes gotita{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(20px);opacity:0}}",
+    ".tclima .solcito{position:absolute;right:8px;top:6px;width:66px;height:66px;animation:gira 18s linear infinite}",
+    ".tclima .k{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#f3d27a;font-weight:600}",
+    ".tclima.sol .k{color:#fff3cf}",
+    ".tclima h3{font-family:Georgia,serif;font-weight:400;font-size:24px;margin:4px 0 2px;padding-right:66px}",
+    ".tclima .b{font-family:Georgia,serif;font-style:italic;color:#e6d6b0;font-size:14.5px;margin-bottom:12px;padding-right:70px}",
+    ".tclima.sol .b{color:#fff0d6}",
+    ".tclima .pr{display:flex;align-items:center;gap:12px;background:rgba(246,240,228,.1);border:1px solid rgba(246,240,228,.2);border-radius:12px;padding:8px;margin-top:8px}",
+    ".tclima .pr img,.tclima .pr .sf{width:58px;height:58px;border-radius:9px;object-fit:cover;flex:none;background:rgba(0,0,0,.15);display:flex;align-items:center;justify-content:center;font-size:30px}",
+    ".tclima .pr div{flex:1;min-width:0}",
+    ".tclima .pr b{display:block;font-size:15px;line-height:1.25}",
+    ".tclima .pr small{display:block;color:#e8dcc2;font-size:12.5px;margin-top:2px}",
+    ".tclima .pr .p{font-family:Georgia,serif;font-size:19px;color:#f3d27a;flex:none;width:auto}",
+    ".tclima.sol .pr .p{color:#fff3cf}",
+    ".tclima a.soc{display:flex;gap:10px;align-items:center;margin-top:10px;padding:10px 12px;border-radius:12px;background:#f6f0e4;color:#1f3a2b;text-decoration:none;font-size:13.5px;line-height:1.35}",
+    ".tclima a.soc svg{width:26px;height:26px;flex:none;color:#b8862b}",
+    ".tclima a.soc u{text-decoration:none;font-weight:700;color:#a8502a;white-space:nowrap}",
+    /* navidad */
+    ".nav-sn,.nav-ar{position:absolute;z-index:3;cursor:pointer;-webkit-tap-highlight-color:transparent;background:none;border:0;padding:0}",
+    ".nav-sn{left:6px;top:8px;width:74px;height:74px}",
+    ".nav-ar{right:10px;top:10px;width:50px;height:68px}",
+    ".nav-sn svg,.nav-ar svg{width:100%;height:100%;display:block;overflow:visible}",
+    ".nav-sn .pz{transform-origin:66px 58px;animation:comer 3.2s ease-in-out infinite}",
+    "@keyframes comer{0%,55%,100%{transform:translate(0,0) rotate(0)}68%,80%{transform:translate(-7px,-3px) rotate(-8deg)}}",
+    ".nav-sn .boca{transform-origin:40px 57px;animation:masticar 3.2s ease-in-out infinite}",
+    "@keyframes masticar{0%,70%,100%{transform:scaleY(.35)}76%{transform:scaleY(1)}82%{transform:scaleY(.3)}88%{transform:scaleY(.9)}94%{transform:scaleY(.35)}}",
+    ".nav-sn.mordio .cara{animation:salto .35s ease-out}",
+    "@keyframes salto{40%{transform:translateY(-3px)}}",
+    ".nav-sn .com{animation:aparece .45s ease-out}",
+    "@keyframes aparece{from{opacity:0;transform:translate(8px,6px) scale(.6)}to{opacity:1;transform:none}}",
+    ".nav-sn .vapor path{animation:vapor 2s ease-in-out infinite;opacity:.0}",
+    "@keyframes vapor{0%{opacity:0;transform:translateY(2px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-6px)}}",
+    ".nav-ar .lz{animation:titila 1.6s ease-in-out infinite}",
+    "@keyframes titila{0%,100%{opacity:1}50%{opacity:.25}}",
+    ".nav-ar.giro .est{transform-origin:25px 7px;animation:est .8s ease-out}",
+    "@keyframes est{to{transform:rotate(360deg) scale(1.15)}}",
+    ".nav-gl{position:absolute;z-index:4;left:70px;top:14px;max-width:160px;background:#f6f0e4;color:#1f3a2b;font-size:12px;line-height:1.3;font-weight:600;padding:6px 9px;border-radius:10px 10px 10px 2px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s;pointer-events:none;text-align:left}",
+    ".nav-gl.on{opacity:1;transform:none}",
+    ".nav-gl.der{left:auto;right:58px;border-radius:10px 10px 2px 10px}",
+    "header .fiestas{font-family:Georgia,serif;font-size:13px;color:#e5c27a;margin-top:6px;letter-spacing:.04em}",
+    "@media (max-width:360px){.nav-sn{width:62px;height:62px}.nav-ar{width:42px;height:58px}}",
+    "@media (prefers-reduced-motion:reduce){.fx,.tclima .nube i{display:none}.tclima .solcito,.nav-sn .pz,.nav-sn .boca,.nav-ar .lz{animation:none}}"
+  ].join("\n");
+  document.head.appendChild(css);
+
+  function capa() {
+    var f = header.querySelector(".fx");
+    if (!f) { f = document.createElement("div"); f.className = "fx"; header.insertBefore(f, header.firstChild); }
+    return f;
+  }
+  function azar(a, b) { return a + Math.random() * (b - a); }
+  function fotoDe(k) { try { return typeof foto === "function" ? foto(k) : null; } catch (e) { return null; } }
+  function img(k, emoji) { var s = fotoDe(k); return s ? '<img alt="" loading="lazy" src="' + s + '">' : '<span class="sf">' + (emoji || "") + '</span>'; }
+  var TREBOL = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8.6" cy="8.6" r="3.9"/><circle cx="15.4" cy="8.6" r="3.9"/><circle cx="8.6" cy="15.4" r="3.9"/><circle cx="15.4" cy="15.4" r="3.9"/><path d="M13.2 13.2c2 2.6 3.6 5.6 4.3 8.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+  function linkClub(d) {
+    var a = d.querySelector("a.soc"); if (!a) return;
+    a.addEventListener("click", function (e) {
+      if (typeof irASeccion === "function") { e.preventDefault(); history.replaceState(null, "", "#club"); irASeccion("club"); }
+    });
+  }
+
+  // ---------- CLIMA ----------
+  // Códigos WMO de Open-Meteo.
+  function estado(code, dia) {
+    if (code === 0) return dia ? ["☀️", "Despejado"] : ["🌙", "Noche despejada"];
+    if (code === 1) return dia ? ["🌤️", "Mayormente soleado"] : ["🌙", "Mayormente despejado"];
+    if (code === 2) return ["⛅", "Parcialmente nublado"];
+    if (code === 3) return ["☁️", "Nublado"];
+    if (code === 45 || code === 48) return ["🌫️", "Niebla"];
+    if (code >= 51 && code <= 57) return ["🌦️", "Llovizna"];
+    if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return ["🌧️", "Lluvia"];
+    if (code >= 95) return ["⛈️", "Tormenta"];
+    return ["🌡️", "—"];
+  }
+  var esLluvia = function (c) { return (c >= 51 && c <= 67) || (c >= 80 && c <= 82) || (c >= 95 && c <= 99); };
+  var URL_CLIMA = "https://api.open-meteo.com/v1/forecast?latitude=-34.4119&longitude=-58.5875" +
+    "&current=temperature_2m,apparent_temperature,is_day,weather_code,precipitation,rain,showers" +
+    "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&forecast_days=1&timezone=America%2FArgentina%2FBuenos_Aires";
+  function simulado(tipo) {
+    var base = { current: { temperature_2m: 22, apparent_temperature: 22, is_day: 1, weather_code: 3, precipitation: 0 }, daily: { weather_code: [3], temperature_2m_max: [24], temperature_2m_min: [17], precipitation_probability_max: [20] } };
+    if (tipo === "lluvia") { base.current.weather_code = 63; base.current.precipitation = 1.2; base.current.temperature_2m = 19; base.daily.weather_code = [63]; base.daily.precipitation_probability_max = [90]; }
+    if (tipo === "sol") { base.current.weather_code = 0; base.current.temperature_2m = 29; base.current.apparent_temperature = 31; base.daily.weather_code = [0]; base.daily.temperature_2m_max = [31]; base.daily.temperature_2m_min = [19]; base.daily.precipitation_probability_max = [0]; }
+    return base;
+  }
+  function pedirClima(cb, forzarRed) {
+    var t = qs.get("clima") || (qs.get("lluvia") === "1" ? "lluvia" : qs.get("lluvia") === "0" ? "nublado" : null);
+    if (t) return cb(simulado(t));
+    if (!forzarRed) {
+      try { var c = JSON.parse(sessionStorage.getItem("clima2") || "null"); if (c && Date.now() - c.t < 15 * 60 * 1000) return cb(c.d); } catch (e) {}
+    }
+    fetch(URL_CLIMA).then(function (r) { return r.json(); }).then(function (d) {
+      try { sessionStorage.setItem("clima2", JSON.stringify({ t: Date.now(), d: d })); } catch (e) {}
+      cb(d);
+    }).catch(function () { cb(null); });
+  }
+  var modoActual = null;
+  function aplicarClima(d) {
+    if (!d || !d.current) return;
+    var cu = d.current, dy = d.daily || {};
+    var ll = window.LLUEVE === true || esLluvia(cu.weather_code) || (cu.precipitation || 0) >= 0.1 || (cu.rain || 0) >= 0.1 || (cu.showers || 0) >= 0.1;
+    var max = dy.temperature_2m_max && dy.temperature_2m_max[0], min = dy.temperature_2m_min && dy.temperature_2m_min[0];
+    var prob = dy.precipitation_probability_max && dy.precipitation_probability_max[0];
+    var sol = !ll && cu.is_day && cu.weather_code <= 1 && (dy.weather_code ? dy.weather_code[0] <= 2 : true) && max >= 27;
+    // cartelito
+    var e = estado(cu.weather_code, cu.is_day);
+    var c = header.querySelector(".clima");
+    if (!c) {
+      c = document.createElement("div"); c.className = "clima";
+      var ref = header.querySelector(".fiestas") || header.querySelector(".lema");
+      ref.insertAdjacentElement("afterend", c);
+    }
+    c.innerHTML = '<span class="ic" aria-hidden="true">' + e[0] + '</span><span><b>' + Math.round(cu.temperature_2m) + '°</b> ' + e[1] + ' en Tigre' +
+      '<small>Hoy ' + (min != null ? Math.round(min) + '° a ' + Math.round(max) + '°' : '') + (prob != null ? ' · ' + prob + ' % de lluvia' : '') + '</small></span>';
+    c.setAttribute("aria-label", "Clima ahora en Tigre: " + Math.round(cu.temperature_2m) + " grados, " + e[1]);
+    // modo
+    var modo = ll ? "lluvia" : sol ? "sol" : "normal";
+    if (modo === modoActual) return;
+    modoActual = modo;
+    var vieja = document.getElementById("tclima"); if (vieja) vieja.remove();
+    var f = capa(); f.querySelectorAll(".gota,.sol,.rayos").forEach(function (x) { x.remove(); });
+    if (modo === "lluvia") mostrarLluvia();
+    if (modo === "sol") mostrarSol();
+    if (esNavidad && modo === "normal" && !f.querySelector(".copo")) copos(16, false);
+    if (modo !== "normal") f.querySelectorAll(".copo").forEach(function (x) { if (x.style.animationIterationCount !== "1") x.remove(); });
+  }
+  function tarjeta(clase, html) {
+    var carta = document.getElementById("carta"); if (!carta) return null;
+    var d = document.createElement("section");
+    d.className = "tclima " + clase + " noBusca"; d.id = "tclima"; d.innerHTML = html;
+    carta.insertBefore(d, carta.firstChild); linkClub(d); return d;
+  }
+  function mostrarLluvia() {
+    var hora = new Date().getHours();
+    var merienda = '<div class="pr">' + img("SUBMARINO", "☕") + '<div><b>Submarino + pastelito casero</b><small>De membrillo o batata · para el desayuno y la merienda</small></div><span class="p">8.000</span></div>';
+    var noche = '<div class="pr">' + img("PIZZA MUZZARELLA", "🍕") + '<div><b>Pizza + dos copas de vino</b><small>Muzzarella, napolitana, fugazzeta o caprese · a la noche</small></div><span class="p">35.000</span></div>';
+    var gotas = '';
+    for (var i = 0; i < 6; i++) gotas += '<i style="left:' + (14 + i * 7) + 'px;animation-delay:' + (i * 0.17).toFixed(2) + 's"></i>';
+    tarjeta("lluvia", '<div class="nube" aria-hidden="true"><svg viewBox="0 0 64 34" width="64" height="34"><path d="M16 32h34a12 12 0 0 0 0-24 16 16 0 0 0-30-2A13 13 0 0 0 16 32z" fill="#dfe9ef"/></svg>' + gotas + '</div>' +
+      '<div class="k">☔ Hoy llueve en Tigre</div><h3>Llueve en La Serena</h3>' +
+      '<div class="b">Afuera llueve y desde la cabaña se disfruta.</div>' +
+      (hora >= 18 || hora < 4 ? noche + merienda : merienda + noche) +
+      '<a class="soc" href="#club">' + TREBOL + '<span><b>¿Sos socio del Club?</b> Traé tu cartón Sudestada: sello y pastelito de cortesía por visita (con consumo). <u>Ver el Club →</u></span></a>');
+    if (!reducido) {
+      var f = capa();
+      for (var j = 0; j < 34; j++) {
+        var g = document.createElement("i"); g.className = "gota";
+        g.style.left = azar(-5, 105) + "%"; g.style.animationDuration = azar(0.7, 1.2).toFixed(2) + "s"; g.style.animationDelay = (-azar(0, 1.2)).toFixed(2) + "s";
+        f.appendChild(g);
+      }
+    }
+  }
+  var SOLCITO = '<svg class="solcito" viewBox="0 0 66 66" aria-hidden="true"><g stroke="#fff3cf" stroke-width="3" stroke-linecap="round">' +
+    [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { return '<path transform="rotate(' + a + ' 33 33)" d="M33 4 V12"/>'; }).join("") + '</g><circle cx="33" cy="33" r="14" fill="#ffd56b"/></svg>';
+  function mostrarSol() {
+    tarjeta("sol", SOLCITO + '<div class="k">☀️ Sol y calorcito en Tigre</div><h3>Día de deck y río</h3>' +
+      '<div class="b">Afuera hace calor; en el deck corre el aire del río.</div>' +
+      '<div class="pr">' + img("JARRA DE LIMONADA", "🍋") + '<div><b>Jarra de limonada</b><small>La más pedida de la casa, bien fría</small></div><span class="p">' + precioDe("JARRA DE LIMONADA") + '</span></div>' +
+      '<div class="pr"><span class="sf">💧</span><div><b>Agua fresca de cortesía</b><small>Una jarra en cada mesa, los días de calor</small></div></div>' +
+      '<a class="soc" href="#club">' + TREBOL + '<span><b>¿Sos socio del Club?</b> Los días de calor tu limonada de cortesía te la damos apenas llegás. <u>Ver el Club →</u></span></a>');
+    if (!reducido) { var f = capa(); f.insertAdjacentHTML("afterbegin", '<div class="sol"></div><div class="rayos"></div>'); }
+  }
+  function precioDe(k) {
+    try { var x = P[norm(k)]; if (x && x.p.precio) return Number(x.p.precio).toLocaleString("es-AR"); } catch (e) {}
+    return "";
+  }
+
+  // ---------- NAVIDAD ----------
+  var hoy = new Date(), mes = hoy.getMonth() + 1, dia = hoy.getDate();
+  var esNavidad = qs.get("navidad") === "1" || (qs.get("navidad") !== "0" && (mes === 12 || (mes === 1 && dia <= 6)));
+  var GORRO = '<g class="gorro" transform="translate(32 7) rotate(16)"><path d="M-11 -2 Q-6 -21 12 -21 Q17 -13 9 -2 Z" fill="#c0392b"/><path d="M12 -21 Q19 -19 19 -12" fill="none" stroke="#c0392b" stroke-width="4" stroke-linecap="round"/><rect x="-13" y="-4.5" width="26" height="6.5" rx="3.2" fill="#fbf7ee"/><circle cx="19" cy="-11" r="3.6" fill="#fbf7ee"/></g>';
+  function gorrito(svg) { if (!svg || svg.querySelector(".gorro")) return; svg.style.overflow = "visible"; svg.insertAdjacentHTML("beforeend", GORRO); }
+  var FONDO = "#23402e"; // el verde del encabezado: los mordiscones se "pintan" de este color
+  // Comidas de Papá Noel: dibujo, mordiscones (uno por toque, tres por comida), frases y aviso al cambiar.
+  var COMIDAS = [
+    { n: "pizza", ver: "¡Una porción de pizza! 🍕",
+      svg: '<path d="M47 57 L77 47 Q80 56 76 66 Z" fill="#f2c14e"/><path d="M77 47 Q80.5 56 76 66" stroke="#b8642a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="66" cy="54" r="2.4" fill="#c0392b"/><circle cx="71" cy="60" r="2.2" fill="#c0392b"/><circle cx="59" cy="58" r="1.8" fill="#c0392b"/>',
+      m: [[53.5, 54.8], [60, 52.6], [66.5, 50.4]],
+      f: ["¡Jo, jo, jo! ¡Qué rica la pizza de La Serena!", "Muzza al horno de barro: esto en el Polo Norte no lo hay", "¡Una porción más y vuelvo al trineo!"] },
+    { n: "hamburguesa", ver: "¡Ahora una hamburguesa! 🍔",
+      svg: '<path d="M52 54 Q52 42 64 42 Q76 42 76 54 Z" fill="#d9934a"/><g fill="#fbf2dc"><ellipse cx="59" cy="46.5" rx="1.1" ry=".7"/><ellipse cx="64" cy="45" rx="1.1" ry=".7"/><ellipse cx="69" cy="47" rx="1.1" ry=".7"/></g>' +
+        '<path d="M51 54 q2.2 2.6 4.4 0 q2.2 2.6 4.4 0 q2.2 2.6 4.4 0 q2.2 2.6 4.4 0 q2.2 2.6 4.4 0 q2.2 2.6 4.4 0 v2 H51 Z" fill="#6fb24c"/><path d="M52 56.5 H76 L73 60 L69 57.5 L64 60 L59 57.5 L55 60 Z" fill="#f2c14e"/>' +
+        '<rect x="52" y="57.5" width="24" height="5" rx="2.4" fill="#6b3a22"/><rect x="52" y="62.5" width="24" height="5" rx="2.4" fill="#d9934a"/>',
+      m: [[50.5, 46], [50.5, 55.5], [51, 64]],
+      f: ["¡Pan de papa! Los renos no saben lo que se pierden", "¿Simple o doble? ¡Doble, que es Navidad!", "Esto no lo cocinan los duendes, jo, jo"] },
+    { n: "empanada", ver: "¡Una empanada de carne! 🥟",
+      svg: '<path d="M49 62 Q50 44 64 44 Q78 44 79 62 Z" fill="#e3a24f"/><path d="M49 62 Q50 44 64 44 Q78 44 79 62" fill="none" stroke="#c98536" stroke-width="3" stroke-dasharray="2.2 1.6" stroke-linecap="round"/><path d="M49 62 H79" stroke="#c98536" stroke-width="1.4"/><path d="M57 54 q3 -2 6 0 M64 52 q3 -2 6 0" stroke="#f3c67e" stroke-width="1.2" fill="none" stroke-linecap="round"/>',
+      m: [[49.5, 58], [52.5, 50.5], [58.5, 45]],
+      f: ["¡De carne a cuchillo, como manda la tradición!", "¡Ojo que quema! Jo, jo… ¡ay!", "Este repulgue no lo hace ni Mamá Noel"] },
+    { n: "medialuna", ver: "¡Medialunas para el mate! 🥐",
+      svg: '<path d="M46 64 A19 19 0 0 1 82 56 A34 34 0 0 0 46 64 Z" fill="#d68a3a"/><path d="M54 51 q2 3 .4 6.5 M61 47 q2 3.5 .6 7.5 M69 47 q1.6 3.5 -.4 7.5 M76 50 q1 3 -.8 5.5" stroke="#a8602a" stroke-width="1.5" fill="none" stroke-linecap="round"/>',
+      m: [[47, 62], [49.5, 54.5], [55.5, 48]],
+      f: ["Medialuna de manteca: así cualquiera reparte regalos", "Total la dieta empieza el 26, jo, jo", "¿Me alcanzan otra? Son para los renos…"] },
+    { n: "té", ver: "Y un tecito para bajar todo ☕", te: true,
+      svg: '<g class="vapor" stroke="#e8e0cf" stroke-width="1.4" fill="none" stroke-linecap="round"><path d="M60 46 q-2 -3 0 -6 q2 -3 0 -6"/><path style="animation-delay:.7s" d="M66 46 q-2 -3 0 -6 q2 -3 0 -6"/></g>' +
+        '<rect x="56.5" y="48" width="15" height="19" rx="2.5" fill="rgba(255,255,255,.22)" stroke="#e8e0cf" stroke-width="1.4"/><rect x="58" y="51" width="12" height="14.5" rx="1.5" fill="#b5651d"/>' +
+        '<path d="M71.5 52 q6 0 6 5 q0 5 -6 5" fill="none" stroke="#e8e0cf" stroke-width="2"/><path d="M63 48 V43" stroke="#e8e0cf" stroke-width=".8"/><rect x="61" y="39" width="5" height="4.5" rx=".8" fill="#e5c27a"/>',
+      m: [], f: ["Un tecito para bajar todo, jo, jo, jo", "Con este calor… ¿no había limonada?", "¡Ahhh! Ahora sí: a repartir regalos"] }
+  ];
+  function sorbo(n) { return '<rect x="58" y="51" width="12" height="' + (4.8 * n).toFixed(1) + '" fill="#536a5c"/>'; }
+  var SANTA = '<svg viewBox="0 0 90 90" aria-hidden="true">' +
+    '<path d="M14 90 Q16 68 40 66 Q64 68 66 90 Z" fill="#c0392b"/><path d="M38 70 V90" stroke="#fbf7ee" stroke-width="5"/>' +
+    '<g class="cara"><circle cx="40" cy="45" r="14" fill="#f6d3b8"/>' +
+    '<path d="M24 46 Q25 73 40 77 Q55 73 56 46 Q50 57 40 57 Q30 57 24 46 Z" fill="#fbf7ee"/>' +
+    '<ellipse class="boca" cx="40" cy="57" rx="3.4" ry="2.6" fill="#5a1f1a"/>' +
+    '<path d="M31 53 Q36 50 40 53 Q44 50 49 53 Q44 56 40 54 Q36 56 31 53 Z" fill="#fbf7ee"/>' +
+    '<circle cx="34.5" cy="48" r="2.6" fill="#f2a5a0" opacity=".7"/><circle cx="45.5" cy="48" r="2.6" fill="#f2a5a0" opacity=".7"/>' +
+    '<path d="M33.5 43 q2 -2 4 0 M42.5 43 q2 -2 4 0" fill="none" stroke="#2a2520" stroke-width="1.6" stroke-linecap="round"/>' +
+    '<path d="M26 37 Q32 13 54 17 Q68 22 69 36 Q62 28 53 30 Z" fill="#c0392b"/><circle cx="69" cy="37" r="4.2" fill="#fbf7ee"/>' +
+    '<rect x="24" y="32" width="33" height="8" rx="4" fill="#fbf7ee"/></g>' +
+    '<g class="pz"><path d="M58 76 Q60 66 66 62" stroke="#c0392b" stroke-width="7" stroke-linecap="round" fill="none"/>' +
+    '<g class="com" mask="url(#nav-mm)"></g><g class="sorbos"></g><circle cx="66" cy="62" r="4" fill="#f6d3b8"/></g>' +
+    '<defs><mask id="nav-mm" maskUnits="userSpaceOnUse" x="0" y="0" width="90" height="90"><rect width="90" height="90" fill="#fff"/><g class="mordidas"></g></mask></defs></svg>';
+  var ARBOL = '<svg viewBox="0 0 50 68" aria-hidden="true"><rect x="21" y="56" width="8" height="10" rx="1.5" fill="#7a4a26"/>' +
+    '<path d="M25 8 L44 58 H6 Z" fill="#2f6b45"/><path d="M25 8 L40 44 H10 Z" fill="#3a7d52"/><path d="M25 8 L35 30 H15 Z" fill="#47905f"/>' +
+    '<g><circle class="lz" cx="20" cy="30" r="2.2" fill="#f3d27a"/><circle class="lz" style="animation-delay:.4s" cx="30" cy="38" r="2.2" fill="#e8655a"/>' +
+    '<circle class="lz" style="animation-delay:.8s" cx="16" cy="48" r="2.2" fill="#8fd0f0"/><circle class="lz" style="animation-delay:1.2s" cx="33" cy="52" r="2.2" fill="#f3d27a"/>' +
+    '<circle class="lz" style="animation-delay:.6s" cx="25" cy="44" r="2.2" fill="#fbf7ee"/><circle class="lz" style="animation-delay:1s" cx="24" cy="22" r="2" fill="#e8655a"/></g>' +
+    '<path class="est" d="M25 1 L26.9 5.2 L31.4 5.6 L28 8.6 L29 13 L25 10.7 L21 13 L22 8.6 L18.6 5.6 L23.1 5.2 Z" fill="#e5c27a"/></svg>';
+  var FRASES_ARBOL = ["¡Felices fiestas! 🎄", "En la cabaña ya armamos el arbolito ✨", "¡Que nieve en Tigre, aunque sea acá!"];
+  function globo(txt, der) {
+    var g = header.querySelector(".nav-gl");
+    if (!g) { g = document.createElement("div"); g.className = "nav-gl"; header.appendChild(g); }
+    g.textContent = txt; g.classList.toggle("der", !!der);
+    g.classList.add("on"); clearTimeout(g._t); g._t = setTimeout(function () { g.classList.remove("on"); }, 2600);
+  }
+  function copos(n, rapido) {
+    if (reducido) return;
+    var f = capa();
+    for (var i = 0; i < n; i++) {
+      var c = document.createElement("i"); c.className = "copo"; var s = azar(2, 4.5);
+      c.style.width = c.style.height = s.toFixed(1) + "px"; c.style.left = azar(0, 100) + "%";
+      c.style.animationDuration = (rapido ? azar(2.5, 4) : azar(7, 13)).toFixed(1) + "s";
+      c.style.animationDelay = (rapido ? azar(0, .5) : -azar(0, 12)).toFixed(1) + "s";
+      if (rapido) { c.style.animationIterationCount = "1"; c.addEventListener("animationend", function () { this.remove(); }); }
+      f.appendChild(c);
+    }
+  }
+  function navidad() {
+    gorrito(logo);
+    gorrito(document.querySelector("#bienvenida svg"));
+    var lema = header.querySelector(".lema");
+    if (lema && !header.querySelector(".fiestas")) lema.insertAdjacentHTML("afterend", '<div class="fiestas">✨ Felices fiestas desde la cabaña ✨</div>');
+    var sn = document.createElement("button"); sn.type = "button"; sn.className = "nav-sn"; sn.setAttribute("aria-label", "Papá Noel comiendo"); sn.innerHTML = SANTA;
+    var ar = document.createElement("button"); ar.type = "button"; ar.className = "nav-ar"; ar.setAttribute("aria-label", "Arbolito de Navidad"); ar.innerHTML = ARBOL;
+    header.appendChild(sn); header.appendChild(ar);
+    var ci = 0, bocados = 0, fraseA = 0;
+    function servir(i) {
+      var c = COMIDAS[i], g = sn.querySelector(".com");
+      g.innerHTML = c.svg; sn.querySelector(".mordidas").innerHTML = ""; sn.querySelector(".sorbos").innerHTML = "";
+      g.style.animation = "none"; void g.getBoundingClientRect(); g.style.animation = "";
+    }
+    servir(0);
+    sn.addEventListener("click", function () {
+      var c = COMIDAS[ci], m = sn.querySelector(".mordidas");
+      if (bocados >= 3) {
+        ci = (ci + 1) % COMIDAS.length; bocados = 0; servir(ci); globo(COMIDAS[ci].ver); return;
+      }
+      bocados++;
+      if (c.te) sn.querySelector(".sorbos").innerHTML = sorbo(bocados);
+      else m.insertAdjacentHTML("beforeend", '<circle cx="' + c.m[bocados - 1][0] + '" cy="' + c.m[bocados - 1][1] + '" r="5.6" fill="#000"/>');
+      sn.classList.remove("mordio"); void sn.offsetWidth; sn.classList.add("mordio");
+      globo(c.f[bocados - 1] + (bocados === 3 ? " (tocame de nuevo)" : ""));
+    });
+    ar.addEventListener("click", function () {
+      ar.classList.remove("giro"); void ar.offsetWidth; ar.classList.add("giro");
+      copos(26, true); globo(FRASES_ARBOL[fraseA++ % FRASES_ARBOL.length], true);
+    });
+  }
+
+  if (esNavidad) navidad();
+  pedirClima(aplicarClima);
+  // Mientras la carta está abierta, el clima se actualiza cada 15 minutos.
+  setInterval(function () { pedirClima(aplicarClima, true); }, 15 * 60 * 1000);
+})();
