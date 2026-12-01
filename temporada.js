@@ -158,6 +158,8 @@
     c.setAttribute("aria-label", "Clima ahora en Tigre: " + Math.round(cu.temperature_2m) + " grados, " + e[1]);
     // modo
     var modo = ll ? "lluvia" : sol ? "sol" : "normal";
+    // El clima de hoy queda a mano para los juegos (El Juego de la Tetera cambia si llueve o hay sol de verdad).
+    window.CLIMA = { modo: modo, temp: Math.round(cu.temperature_2m), cielo: e[1] };
     if (modo === modoActual) return;
     modoActual = modo;
     var vieja = document.getElementById("tclima"); if (vieja) vieja.remove();
@@ -310,6 +312,31 @@
       copos(26, true); globo(FRASES_ARBOL[fraseA++ % FRASES_ARBOL.length], true);
     });
   }
+
+  // ---------- LUCKY EN LA CARTA (2/12, Marcos) ----------
+  // En cada carga, Lucky se asoma desde abajo de la foto de UN plato al azar. Si lo tocás, se esconde y desaparece.
+  // Sin explicación: que sea un misterio.
+  function luckyCarta() {
+    if (qs.get("lucky") === "0") return;
+    var fotos = [].slice.call(document.querySelectorAll("#carta .ft:not(.vacia)")).filter(function (f) { return f.querySelector("img") && !f.closest("#tclima"); });
+    if (!fotos.length || !window.DUENDE) return;
+    var ft = fotos[Math.floor(Math.random() * fotos.length)];
+    ft.style.position = "relative";
+    var l = document.createElement("span"); l.className = "lucky-c"; l.setAttribute("aria-hidden", "true");
+    l.innerHTML = DUENDE.svg({ parte: "asoma" });
+    ft.appendChild(l);
+    function chau(e) { e.stopPropagation(); e.preventDefault(); l.classList.add("chau"); setTimeout(function () { l.remove(); }, 600); }
+    l.addEventListener("click", chau, true); l.addEventListener("pointerdown", function (e) { e.stopPropagation(); }, true);
+    window._lucky = ft; // (para probar)
+  }
+  var cssL = document.createElement("style");
+  cssL.textContent = ".lucky-c{position:absolute;right:4%;bottom:-4%;width:42%;z-index:2;cursor:pointer;animation:lkAsoma 5s ease-in-out infinite;filter:drop-shadow(0 -1px 2px rgba(0,0,0,.25))}" +
+    ".lucky-c svg{display:block;width:100%;height:auto}" +
+    "@keyframes lkAsoma{0%,62%,100%{transform:translateY(0)}70%{transform:translateY(22%)}80%{transform:translateY(-6%)}}" +
+    ".lucky-c.chau{animation:none;transition:transform .5s ease-in,opacity .5s;transform:translateY(130%);opacity:0}";
+  document.head.appendChild(cssL);
+  if (window.DUENDE) luckyCarta();
+  else { var sdu = document.createElement("script"); sdu.src = "juegos/duende-svg.js?v=3"; sdu.onload = luckyCarta; document.head.appendChild(sdu); }
 
   if (esNavidad) navidad();
   pedirClima(aplicarClima);
