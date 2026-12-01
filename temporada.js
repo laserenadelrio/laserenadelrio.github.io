@@ -313,6 +313,27 @@
     });
   }
 
+  // ---------- TEMPORADAS DEL AÑO (2/12, Marcos: un continuo, sin baches) ----------
+  // Cada temporada arranca el día que dice y dura hasta que arranca la siguiente: así siempre hay una, una detrás de otra.
+  // La usan la carta y El Juego de la Tetera (casilla de temporada). Para probar: ?temporada=verano (o la clave que sea).
+  var TEMPORADAS = [ // [desde MMDD, clave, nombre]
+    [107, "verano", "Verano"],
+    [301, "patricio", "San Patricio"],
+    [321, "otono", "Otoño y Malbec"],
+    [621, "invierno", "Invierno"],
+    [901, "primavera", "Primavera"],
+    [1001, "octubre", "Oktoberfest y Halloween"],
+    [1101, "deck", "Deck y despedidas"],
+    [1201, "navidad", "Navidad y fiestas"]
+  ];
+  window.TEMPORADA = (function () {
+    var f = qs.get("temporada");
+    if (f) for (var k = 0; k < TEMPORADAS.length; k++) if (TEMPORADAS[k][1] === f) return { clave: f, nombre: TEMPORADAS[k][2] };
+    var h = mes * 100 + dia, t = TEMPORADAS[TEMPORADAS.length - 1]; // antes del 7/1 sigue la de Navidad del año anterior
+    for (var i = 0; i < TEMPORADAS.length; i++) if (h >= TEMPORADAS[i][0]) t = TEMPORADAS[i];
+    return { clave: t[1], nombre: t[2] };
+  })();
+
   // ---------- LUCKY EN LA CARTA (2/12, Marcos) ----------
   // En cada carga, Lucky se asoma desde abajo de la foto de UN plato al azar. Si lo tocás, se esconde y desaparece.
   // Sin explicación: que sea un misterio.
@@ -321,19 +342,33 @@
     var fotos = [].slice.call(document.querySelectorAll("#carta .ft:not(.vacia)")).filter(function (f) { return f.querySelector("img") && !f.closest("#tclima"); });
     if (!fotos.length || !window.DUENDE) return;
     var ft = fotos[Math.floor(Math.random() * fotos.length)];
-    ft.style.position = "relative";
+    if (getComputedStyle(ft).position === "static") ft.style.position = "relative";
+    // Una "ventanita" recortada al borde de abajo de la foto: Lucky vive adentro y se asoma desde el borde, como detrás de un mueble.
     var l = document.createElement("span"); l.className = "lucky-c"; l.setAttribute("aria-hidden", "true");
-    l.innerHTML = DUENDE.svg({ parte: "asoma" });
+    l.innerHTML = '<span class="lk-in">' + DUENDE.svg({ parte: "asoma" }) + '</span>';
     ft.appendChild(l);
-    function chau(e) { e.stopPropagation(); e.preventDefault(); l.classList.add("chau"); setTimeout(function () { l.remove(); }, 600); }
-    l.addEventListener("click", chau, true); l.addEventListener("pointerdown", function (e) { e.stopPropagation(); }, true);
+    var listo = false;
+    // 2/12 (Marcos): al tocarlo, se asoma entero un segundo (contento, guiñando) y después se esconde para abajo y no vuelve.
+    function chau(e) {
+      e.stopPropagation(); e.preventDefault();
+      if (listo) return; listo = true;
+      var inn = l.querySelector(".lk-in");
+      inn.innerHTML = DUENDE.svg({ parte: "asoma", cara: "contento" });
+      l.classList.add("sube");
+      setTimeout(function () { l.classList.remove("sube"); l.classList.add("chau"); }, 1100);
+      setTimeout(function () { l.remove(); }, 1700);
+    }
+    l.addEventListener("click", chau, true);
+    ["pointerdown", "pointerup", "touchstart", "touchend", "mousedown"].forEach(function (t) { l.addEventListener(t, function (e) { e.stopPropagation(); }, true); });
     window._lucky = ft; // (para probar)
   }
   var cssL = document.createElement("style");
-  cssL.textContent = ".lucky-c{position:absolute;right:4%;bottom:-4%;width:42%;z-index:2;cursor:pointer;animation:lkAsoma 5s ease-in-out infinite;filter:drop-shadow(0 -1px 2px rgba(0,0,0,.25))}" +
-    ".lucky-c svg{display:block;width:100%;height:auto}" +
-    "@keyframes lkAsoma{0%,62%,100%{transform:translateY(0)}70%{transform:translateY(22%)}80%{transform:translateY(-6%)}}" +
-    ".lucky-c.chau{animation:none;transition:transform .5s ease-in,opacity .5s;transform:translateY(130%);opacity:0}";
+  cssL.textContent = ".lucky-c{position:absolute;right:5%;bottom:0;width:40%;height:62%;overflow:hidden;z-index:2;cursor:pointer;-webkit-tap-highlight-color:transparent}" +
+    ".lucky-c .lk-in{position:absolute;left:0;right:0;bottom:0;transform:translateY(58%);animation:lkAsoma 7s ease-in-out infinite;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}" +
+    ".lucky-c svg{display:block;width:100%;height:auto;filter:drop-shadow(0 -1px 2px rgba(0,0,0,.3))}" +
+    "@keyframes lkAsoma{0%,70%,100%{transform:translateY(58%)}76%,86%{transform:translateY(30%)}92%{transform:translateY(62%)}}" +
+    ".lucky-c.sube .lk-in{animation:none;transform:translateY(2%)}" +
+    ".lucky-c.chau .lk-in{animation:none;transform:translateY(105%);transition:transform .5s cubic-bezier(.6,-0.3,.8,.6)}";
   document.head.appendChild(cssL);
   if (window.DUENDE) luckyCarta();
   else { var sdu = document.createElement("script"); sdu.src = "juegos/duende-svg.js?v=3"; sdu.onload = luckyCarta; document.head.appendChild(sdu); }
