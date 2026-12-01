@@ -114,36 +114,36 @@
     var A = cen(i - 1), B = cen(i), dx = B[0] - A[0], dy = B[1] - A[1], l = Math.hypot(dx, dy), w = (ru(i + 333) - .5) * 16;
     return [(A[0] + B[0]) / 2 - dy / l * w, (A[1] + B[1]) / 2 + dx / l * w];
   }
-  // Las 54 casillas. ef: "tetera" (avanza por el sendero hasta la próxima tetera y tira), número, {a: casilla, pu: 1} (puente:
+  // 2/12 (Marcos): las primeras casillas son las más importantes (las que ve todo el mundo): Mila La Serena, pizza, empanada, ef: "tetera" (avanza por el sendero hasta la próxima tetera y tira), número, {a: casilla, pu: 1} (puente:
   // cruza a la casilla pegada de la vuelta de al lado), "tira", "turno", "trebol", "hist", "chacal", "caipi", "reto".
   // malo: 1 = casilla roja (un trébol te salva). pl: plato de Fudo (va su foto).
   var CAS = [null,
     { ic: "⚓", t: "Salida", d: "El muelle de la Victorica. ¡Arranca el viaje hacia el horno!" },                                   // 1
-    { ic: "☕", t: "Promo café", pl: "PROMO CAFE", d: "Arrancás con café y medialunas de la promo. ¡Energía para el viaje!", ef: 1 },
-    { ic: "⭐", t: "Historia", ef: "hist" },
-    { ic: "🪙", t: "Moneda al río", d: "Tirás una moneda al río y pedís un deseo: si sale cara avanzás 3, si sale cruz retrocedés 3.", ef: "moneda" },
-    { ic: "🫖", t: "Tetera", ef: "tetera" },                                                                                       // 5
+    { ic: "🥩", t: "Mila La Serena", pl: "MILA LA SERENA", d: "¡La Mila La Serena! La especialidad de la casa.", ef: 3 },
+    { ic: "🍕", t: "Pizza", pl: "PIZZA MUZZARELLA", d: "Pizza al horno de barro, la de la casa. Los miércoles, PIZZA LIBRE de 20 a 00 h.", ef: 2 },
     { ic: "🥟", t: "Empanada", pl: "EMPANADA CARNE CUCHILLO", d: "Empanada de carne a cuchillo, recién salida del horno de barro.", ef: "tira" },
-    { ic: "🎸", t: "Vitico", ef: "tira", v: ["Pasó Vitico a saludar y armó una zapada en el deck.", "Vitico trajo la guitarra y el deck entero terminó cantando.", "Vitico pidió lo de siempre y te dedicó un tema."] },
+    { ic: "🫖", t: "Tetera", ef: "tetera" },   // 5
+    { ic: "🍋", t: "Limonada", pl: "JARRA DE LIMONADA", d: "Jarra de limonada bien fría: la más pedida de la casa.", ef: 2 },
+    { ic: "🍺", t: "Happy hour", d: "Happy hour todos los días de 17 a 20, y los jueves de juegos, latas toda la noche.", ef: 2 },
     { ic: "❓", t: "Trivia o reto", ef: "reto" },
     { ic: "📦", t: "El rancho", ef: "turno", malo: 1, v: ["Te mandaron al rancho a buscar la yerba y no volvés más.", "Fuiste al rancho por servilletas y te pusiste a ordenar los estantes.", "Se trabó la puerta del rancho con vos adentro."] },
-    { ic: "🍋", t: "Limonada", pl: "JARRA DE LIMONADA", d: "Jarra de limonada bien fría: la más pedida de la casa.", ef: 2 },       // 10
+    { ic: "☕", t: "Promo café", pl: "PROMO CAFE", d: "Café con medialunas de la promo: ¡energía para el resto del viaje!", ef: 1 },   // 10
     { ic: "⭐", t: "Historia", ef: "hist" },
-    { ic: "🍕", t: "Pizza", pl: "PIZZA MUZZARELLA", d: "Pizza al horno de barro, la de la casa. Los miércoles, PIZZA LIBRE.", ef: 2 },
+    { ic: "🪙", t: "Moneda al río", d: "Tirás una moneda al río y pedís un deseo: si sale cara avanzás 3, si sale cruz retrocedés 3.", ef: "moneda" },
     { ic: "🚲", t: "Checho", ef: "trebol", v: ["Pasó Checho en bici a dejar cambio. ¡Buen augurio!", "Checho te cuidó el auto toda la tarde y te deseó suerte.", "Checho te avisó que se largaba a llover justo a tiempo."] },
     { ic: "🫖", t: "Tetera", ef: "tetera" },
-    { ic: "🥑", t: "Avocado toast", pl: "AVOCADO TOAST", d: "Desayuno de ciclistas: avocado toast y a pedalear.", ef: 1 },         // 15
+    { ic: "🥑", t: "Avocado toast", pl: "AVOCADO TOAST", d: "Desayuno de ciclistas: avocado toast y a pedalear.", ef: 1 },   // 15
     { ic: "❓", t: "Trivia o reto", ef: "reto" },
     { ic: "⭐", t: "Historia", ef: "hist" },
     { ic: "🔒", t: "Lunes cerrado", d: "Llegaste un lunes y está cerrado.", ef: "turno", malo: 1 },
-    { ic: "🥩", t: "Mila La Serena", pl: "MILA LA SERENA", d: "¡La Mila La Serena! La especialidad de la casa.", ef: 3 },
-    { ic: "🃏", t: "Suerte de la cabaña", d: "Sacás una carta de la suerte: puede tocarte algo bueno… o algo malo.", ef: "suerte" },                                                 // 20
+    { ic: "⭐", t: "Historia", ef: "hist" },
+    { ic: "🃏", t: "Suerte de la cabaña", d: "Sacás una carta de la suerte: puede tocarte algo bueno… o algo malo.", ef: "suerte" },   // 20
     { ic: "⛵", t: "Lancha colectiva", d: "Te subís a la lancha colectiva: cruzás de muelle a muelle, y tiro porque me lleva la corriente.", ef: { a: 40, pu: 1, tira: 1 } },
     { ic: "⭐", t: "Historia", ef: "hist" },
     { ic: "🫖", t: "Tetera", ef: "tetera" },
     { ic: "🍟", t: "Papas y birra", pl: "PAPAS FRITAS CON CHEDDAR Y BACON", d: "Papas con cheddar y bacon y dos latas: sábado de papas y birra.", ef: 2 },
-    { ic: "❓", t: "Trivia o reto", ef: "reto" },                                                                                  // 25
-    { ic: "🍺", t: "Happy hour", d: "Happy hour de 17 a 20: dos Imperial y a seguir.", ef: 2 },
+    { ic: "❓", t: "Trivia o reto", ef: "reto" },   // 25
+    { ic: "⭐", t: "Historia", ef: "hist" },
     { ic: "🐺", t: "El chacal", d: "El chacal de la cabaña te cambia de mesa: cambiás de lugar con el que va último (y si el último sos vos, con el que va primero).", ef: "chacal" },
     { ic: "🌯", t: "Wrap", pl: "WRAP DE BONDIOLA", d: "Wrap de bondiola, de los platos estrella.", ef: 2 },
     { ic: "⭐", t: "Historia", ef: "hist" },
@@ -152,26 +152,26 @@
     { ic: "🫖", t: "Tetera", ef: "tetera" },
     { ic: "❓", t: "Trivia o reto", ef: "reto" },
     { ic: "🐶", t: "Caipi", ef: "caipi", v: ["Llegó Caipi, la Jefa del negocio, y desordenó todo.", "Caipi persiguió a una paloma por todo el deck.", "Caipi se subió a una silla a controlar el servicio. Todos se cuadran."] },
-    { ic: "🦑", t: "Rabas", pl: "RABAS", d: "Rabas para compartir en el deck, mirando el río.", ef: 2 },                              // 35
+    { ic: "🦑", t: "Rabas", pl: "RABAS", d: "Rabas para compartir en el deck, mirando el río.", ef: 2 },   // 35
     { ic: "⭐", t: "Historia", ef: "hist" },
     { ic: "📵", t: "Sin reserva", d: "Domingo a las 21 y sin reserva: esperás mesa en la vereda.", ef: "turno", malo: 1 },
     { ic: "🧀", t: "Provoleta", pl: "PROVOLETA LA SERENA", d: "Provoleta La Serena para abrir la mesa.", ef: 1 },
     { ic: "⚓", t: "Muelle", d: "La lancha colectiva se fue sin vos: volvés caminando por la costanera.", ef: -2, malo: 1 },
-    { ic: "❓", t: "Trivia o reto", ef: "reto" },                                                                                  // 40
+    { ic: "❓", t: "Trivia o reto", ef: "reto" },   // 40
     { ic: "🫖", t: "La tetera gigante", d: "La tetera gigante de la vereda: foto obligada y tirás de nuevo.", ef: "tira" },
     { ic: "🍝", t: "Ñoquis", pl: "ÑOQUIS", d: "Ñoquis caseros del 29, con el billete bajo el plato. ¡Suerte!", ef: "trebol" },
     { ic: "🃏", t: "Suerte de la cabaña", d: "Sacás una carta de la suerte: puede tocarte algo bueno… o algo malo.", ef: "suerte" },
     { ic: "🌊", t: "Crecida", d: "El agua tapó la costanera: volvés a la vuelta de afuera.", ef: { a: 25, pu: 1 }, malo: 1 },
-    { ic: "🍮", t: "Flan", pl: "FLAN CON DULCE DE LECHE", d: "Flan con dulce de leche: el postre que no falla.", ef: 2 },             // 45
+    { ic: "🍮", t: "Flan", pl: "FLAN CON DULCE DE LECHE", d: "Flan con dulce de leche: el postre que no falla.", ef: 2 },   // 45
     { ic: "❓", t: "Trivia o reto", ef: "reto" },
     { ic: "🌧️", t: "Sudestada", d: "Se largó la sudestada y te volaron las servilletas: volvés a la vuelta de afuera.", ef: { a: 32, pu: 1 }, malo: 1 },
     { ic: "☕", t: "Cafecito", pl: "CAFE DOBLE", d: "Un café doble para el último tramo.", ef: 1 },
-    { ic: "⭐", t: "Historia", ef: "hist" },
-    { ic: "💥", t: "¡Rompé con cuidado!", d: "Se cayó una bandeja entera. Desde la caja: «¡Rompé con cuidado!»", ef: -3, malo: 1 },  // 50
+    { ic: "🎸", t: "Vitico", ef: "tira", v: ["Pasó Vitico a saludar y armó una zapada en el deck.", "Vitico trajo la guitarra y el deck entero terminó cantando.", "Vitico pidió lo de siempre y te dedicó un tema."] },
+    { ic: "💥", t: "¡Rompé con cuidado!", d: "Se cayó una bandeja entera. Desde la caja: «¡Rompé con cuidado!»", ef: -3, malo: 1 },   // 50
     { ic: "🍀", t: "Trébol", d: "Lucky te dejó un trébol al lado del horno.", ef: "trebol" },
     { ic: "🤦", t: "¡Casaló!", ef: { a: 41, pu: 1 }, malo: 1, v: ["Pediste 40 kg de rúcula para un lunes cerrado. ¡Casaló!", "Prendiste el horno a las 8 de la mañana para la pizza de la noche. ¡Casaló!", "Le pusiste sal al café en vez de azúcar. ¡Casaló!"] },
     { ic: "🔥", t: "Se apagó el horno", d: "Se apagó el horno de barro justo antes de sacar la pizza.", ef: { a: 48, pu: 1 }, malo: 1 },
-    { ic: "🍕", t: "¡Llegada!", d: "¡La pizza sale del horno de barro!" }                                                            // 54
+    { ic: "🍕", t: "¡Llegada!", d: "¡La pizza sale del horno de barro!" }   // 54
   ];
   var LINK_JUEGO = "https://laserenadelrio.github.io/#juego-oca";
   var TEXTO_COMPARTIR = "¡Gané El Juego de la Tetera de La Serena! 🫖🍕\n¿Te animás a ganarme? Jugalo gratis desde la carta, acá:\n" + LINK_JUEGO + "\n\nY si querés la revancha en persona, te espero en la cabaña junto al río 🍀";
