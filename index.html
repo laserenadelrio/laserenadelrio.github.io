@@ -150,6 +150,16 @@
   section.pleg.abierta .jhero { animation: aparece .4s ease-out both; }
   section.pleg.abierta .jcard { animation: aparece .45s ease-out both; animation-delay: calc(80ms + var(--i) * 60ms); }
   /* 2/12 (Marcos): El Juego de la Tetera va primero y destacado: ocupa todo el ancho, fondo verde, borde dorado y cinta. */
+  details.masj { margin-top: 12px; border: 1.5px solid var(--oro); border-radius: 14px; background: #fffaf0; }
+  details.masj > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 13px 14px; }
+  details.masj > summary::-webkit-details-marker { display: none; }
+  details.masj > summary .mt { flex: 1; font-family: Georgia, serif; font-size: 17px; color: var(--verde); line-height: 1.25; }
+  details.masj > summary .mc { flex: none; font-size: 11px; font-weight: 700; color: var(--verde); background: #efe5cf; border-radius: 999px; padding: 3px 9px; }
+  details.masj > summary::after { content: "▾"; color: var(--oro); font-size: 16px; }
+  details.masj[open] > summary::after { content: "▴"; }
+  details.masj[open] > summary { border-bottom: 1px dotted #cdbd9f; }
+  details.masj > .jgrid { margin: 0; padding: 12px 10px 12px; }
+  details.masj[open] .jcard { animation: aparece .4s ease-out both; animation-delay: calc(var(--i) * 45ms); }
   .jcard.estrella { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0 14px; background: linear-gradient(150deg, #2f5a40, var(--verde) 70%); color: var(--papel); border: 2px solid var(--oro); box-shadow: 0 0 0 3px rgba(184,134,43,.22), 0 8px 20px rgba(31,58,43,.3); padding-top: 22px; overflow: hidden; }
   .jcard.estrella .ic { width: 74px; height: 74px; background: #13251a; box-shadow: 0 0 0 3px var(--oro); flex: none; }
   .jcard.estrella .ic svg { width: 60px; height: 60px; }
@@ -896,16 +906,22 @@
     { id: "rompe", t: "Rompecabezas", s: "Fotos de la cabaña y de la carta.", ch: ["🧩 chicos", "🧠 grandes"] },
     { id: "duende", t: "¿Dónde está Lucky?", s: "Encontrá al duende de la cabaña.", ch: ["👤 1 o más", "⏱️ reloj"] }
   ];
+  function tarjetaJuego(j, i) {
+    var ch = '<span class="chips">' + j.ch.map(function (c) { return '<i>' + esc(c) + '</i>'; }).join("") + '</span>';
+    if (j.estrella) return '<button type="button" class="jcard estrella" data-jg="' + j.id + '" style="--i:' + i + '"><span class="cinta">★ El juego de La Serena ★</span><span class="ic">' + LOGO[j.id] + '</span>' +
+      '<span class="tx"><b>' + esc(j.t) + '</b><span class="jd">' + esc(j.s) + '</span>' + ch + '</span><span class="va">¡A jugar! 🫖</span></button>';
+    return '<button type="button" class="jcard" data-jg="' + j.id + '" style="--i:' + i + '"><span class="ic">' + LOGO[j.id] + '</span><b>' + esc(j.t) + '</b><span class="jd">' + esc(j.s) + '</span>' +
+      ch + '<span class="va">Jugar ›</span></button>';
+  }
   var REGLAS = [["truco", "Truco"], ["chinchon", "Chinchón"], ["podrida", "Podrida"], ["carioca", "Carioca"], ["generala", "Generala"], ["desconfio", "Desconfío"]];
   var hj = '<div class="jhero"><div class="jlogos">' + JUEGOS_LISTA.map(function (j, i) { return '<span style="--i:' + i + '">' + LOGO[j.id] + '</span>'; }).join("") + '</div>' +
     '<div class="jt">¿Una partida mientras sale la comida?</div>' +
     '<div class="js">' + JUEGOS_LISTA.length + ' juegos para jugar en la mesa desde el celu. De a uno, de a dos, contra la casa o para pintar.</div></div>' +
+    // 2/12 (Marcos): la Tetera sola arriba y el resto en el desplegable "Más juegos para divertirse en la mesa".
     '<div class="jgrid">' + JUEGOS_LISTA.map(function (j, i) {
-      if (j.estrella) return '<button type="button" class="jcard estrella" data-jg="' + j.id + '" style="--i:' + i + '"><span class="cinta">★ El juego de La Serena ★</span><span class="ic">' + LOGO[j.id] + '</span>' +
-        '<span class="tx"><b>' + esc(j.t) + '</b><span class="jd">' + esc(j.s) + '</span><span class="chips">' + j.ch.map(function (c) { return '<i>' + esc(c) + '</i>'; }).join("") + '</span></span><span class="va">¡A jugar! 🫖</span></button>';
-      return '<button type="button" class="jcard" data-jg="' + j.id + '" style="--i:' + i + '"><span class="ic">' + LOGO[j.id] + '</span><b>' + esc(j.t) + '</b><span class="jd">' + esc(j.s) + '</span>' +
-        '<span class="chips">' + j.ch.map(function (c) { return '<i>' + esc(c) + '</i>'; }).join("") + '</span><span class="va">Jugar ›</span></button>';
-    }).join("") + '</div>' +
+      var mas = i === 1 ? '</div><details class="masj"><summary><span class="mt">🎲 Más juegos para divertirse en la mesa</span><span class="mc">' + (JUEGOS_LISTA.length - 1) + ' juegos</span></summary><div class="jgrid">' : '';
+      return mas + tarjetaJuego(j, i);
+    }).join("") + '</div>' + (JUEGOS_LISTA.length > 1 ? '</details>' : '') +
     // 26/11 (Marcos): los reglamentos del librito van acá mismo, promocionando los Jueves de Juegos.
     // Cada reglamento se abre en la hoja, leído de reglamentos/index.html (que se arma desde el librito).
     '<div class="jjv"><div class="k">' + (HOY < "2026-12-03" ? 'Desde el jueves 3/12 · 20 h' : 'Todos los jueves · 20 h') + '</div>' +
@@ -1227,7 +1243,7 @@
     }
     if (window.JUEGOS) return dibujarJuego();
     var s = document.createElement("script");
-    s.src = "juegos/juegos.js?v=7"; s.onload = dibujarJuego;
+    s.src = "juegos/juegos.js?v=8"; s.onload = dibujarJuego;
     s.onerror = function () { var c = document.getElementById("juego"); if (c) c.innerHTML = '<div class="jg" style="padding:40px 16px;text-align:center">No se pudo cargar el juego. Probá de nuevo.</div>'; };
     document.head.appendChild(s);
   }
@@ -1295,6 +1311,6 @@
 </script>
 <!-- Temporada (1/12/2026): tarjeta y gotas los días que llueve en Tigre (Open-Meteo) y animaciones de Navidad del 1/12 al 6/1. -->
 <script src="temporada.js?v=3"></script>
-<script src="juegos/historial.js?v=2" onload="HISTORIAL.montar(document.getElementById('jhist'))"></script>
+<script src="juegos/historial.js?v=3" onload="HISTORIAL.montar(document.getElementById('jhist'))"></script>
 </body>
 </html>
