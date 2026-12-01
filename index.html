@@ -125,15 +125,16 @@
 
   /* Juegos para la mesa */
   /* Portada verde con los seis logos flotando */
-  .jhero { margin-top: 12px; position: relative; overflow: hidden; text-align: center; border-radius: 18px; padding: 18px 14px 16px; color: var(--papel);
-    background: radial-gradient(circle at 50% -10%, rgba(184,134,43,.35), transparent 60%), var(--verde); }
-  .jhero::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(184,134,43,.6); border-radius: 13px; pointer-events: none; }
-  .jlogos { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; max-width: 300px; margin: 0 auto; }
-  .jlogos span { width: 42px; height: 42px; flex: none; border-radius: 12px; background: #2b4a36; box-shadow: inset 0 0 0 1.5px rgba(184,134,43,.6); display: flex; align-items: center; justify-content: center;
+  /* 2/12 (Marcos): la portada cuelga del título de la sección, como una continuación, con todos los logos en una sola fila */
+  .jhero { margin-top: -2px; position: relative; overflow: hidden; text-align: center; border-radius: 0 0 18px 18px; padding: 14px 10px 14px; color: var(--papel);
+    background: radial-gradient(circle at 50% -10%, rgba(184,134,43,.35), transparent 60%), var(--verde); border-top: 2px solid var(--oro); }
+  .jhero::before { content: ""; position: absolute; inset: -2px 6px 6px; border: 1px solid rgba(184,134,43,.6); border-top: none; border-radius: 0 0 13px 13px; pointer-events: none; }
+  .jlogos { display: flex; flex-wrap: nowrap; justify-content: center; gap: 3px; margin: 0 auto; }
+  .jlogos span { flex: 1 1 0; min-width: 0; max-width: 36px; aspect-ratio: 1; border-radius: 9px; background: #2b4a36; box-shadow: inset 0 0 0 1.5px rgba(184,134,43,.6); display: flex; align-items: center; justify-content: center;
     animation: flota 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * -0.53s); }
-  .jlogos svg { width: 34px; height: 34px; display: block; }
-  @keyframes flota { 50% { transform: translateY(-5px) rotate(-4deg); } }
-  .jhero .jt { font-family: Georgia, serif; font-size: 22px; line-height: 1.2; margin-top: 14px; }
+  .jlogos svg { width: 82%; height: 82%; display: block; }
+  @keyframes flota { 50% { transform: translateY(-4px) rotate(-4deg); } }
+  .jhero .jt { font-family: Georgia, serif; font-size: 21px; line-height: 1.2; margin-top: 12px; }
   .jhero .js { font-size: 13.5px; color: #d9c79f; margin-top: 6px; line-height: 1.4; }
   /* Tarjetas de los juegos, de a dos */
   .jgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
@@ -149,28 +150,35 @@
   .jcard .va { margin-top: auto; display: block; width: 100%; text-align: center; background: var(--oro); color: #1d2e22; font-weight: 700; font-size: 13.5px; border-radius: 10px; padding: 7px 0; }
   section.pleg.abierta .jhero { animation: aparece .4s ease-out both; }
   section.pleg.abierta .jcard { animation: aparece .45s ease-out both; animation-delay: calc(80ms + var(--i) * 60ms); }
-  /* 2/12 (Marcos): El Juego de la Tetera va primero y destacado: ocupa todo el ancho, fondo verde, borde dorado y cinta. */
-  details.masj { margin-top: 12px; border: 1.5px solid var(--oro); border-radius: 14px; background: #fffaf0; }
-  details.masj > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 13px 14px; }
-  details.masj > summary::-webkit-details-marker { display: none; }
-  details.masj > summary .mt { flex: 1; font-family: Georgia, serif; font-size: 17px; color: var(--verde); line-height: 1.25; }
-  details.masj > summary .mc { flex: none; font-size: 11px; font-weight: 700; color: var(--verde); background: #efe5cf; border-radius: 999px; padding: 3px 9px; }
-  details.masj > summary::after { content: "▾"; color: var(--oro); font-size: 16px; }
-  details.masj[open] > summary::after { content: "▴"; }
-  details.masj[open] > summary { border-bottom: 1px dotted #cdbd9f; }
-  details.masj > .jgrid { margin: 0; padding: 12px 10px 12px; }
-  details.masj[open] .jcard { animation: aparece .4s ease-out both; animation-delay: calc(var(--i) * 45ms); }
-  .jcard.estrella { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0 14px; background: linear-gradient(150deg, #2f5a40, var(--verde) 70%); color: var(--papel); border: 2px solid var(--oro); box-shadow: 0 0 0 3px rgba(184,134,43,.22), 0 8px 20px rgba(31,58,43,.3); padding-top: 22px; overflow: hidden; }
-  .jcard.estrella .ic { width: 74px; height: 74px; background: #13251a; box-shadow: 0 0 0 3px var(--oro); flex: none; }
-  .jcard.estrella .ic svg { width: 60px; height: 60px; }
-  .jcard.estrella .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-  .jcard.estrella b { font-family: Georgia, serif; font-weight: 400; font-size: 21px; margin-top: 0; color: #fff; }
-  .jcard.estrella .jd { color: #e6d6b0; font-size: 13.5px; }
-  .jcard.estrella .chips { margin-bottom: 0; }
-  .jcard.estrella .chips i { background: rgba(246,240,228,.14); color: #f3d27a; }
-  .jcard.estrella .va { flex-basis: 100%; margin-top: 12px; font-size: 15px; padding: 9px 0; background: linear-gradient(180deg, #e2b14a, var(--oro)); }
-  .jcard.estrella .cinta { position: absolute; top: 0; left: 0; right: 0; background: var(--oro); color: #1d2e22; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; text-align: center; padding: 3px 0; }
+  /* 2/12 (Marcos): filas de a dos. [El Juego de la Tetera | ¡Más juegos!] y [Jueves de Juegos | Ranking de Socios Jugadores].
+     Cada botón abre su panel debajo (de a uno por vez). */
+  .jfila { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+  .jcard.estrella { align-items: center; text-align: center; background: linear-gradient(150deg, #2f5a40, var(--verde) 70%); color: var(--papel); border: 2px solid var(--oro); box-shadow: 0 0 0 3px rgba(184,134,43,.2), 0 8px 18px rgba(31,58,43,.28); padding: 26px 10px 10px; overflow: hidden; }
+  .jcard.estrella .ic { width: 64px; height: 64px; background: #13251a; box-shadow: 0 0 0 3px var(--oro); flex: none; }
+  .jcard.estrella .ic svg { width: 52px; height: 52px; }
+  .jcard.estrella b { font-family: Georgia, serif; font-weight: 400; font-size: 18px; color: #fff; margin-top: 9px; }
+  .jcard.estrella .jd { color: #e6d6b0; font-size: 12.5px; margin-bottom: 10px; }
+  .jcard.estrella .va { font-size: 14px; padding: 8px 0; background: linear-gradient(180deg, #e2b14a, var(--oro)); }
+  .jcard.estrella .cinta { position: absolute; top: 0; left: 0; right: 0; background: var(--oro); color: #1d2e22; font-size: 9.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; text-align: center; padding: 3px 0; }
   .jcard.estrella::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,240,200,.18), transparent); transform: skewX(-18deg); animation: brilloJ 4.5s ease-in-out infinite; pointer-events: none; }
+  .jbot { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font: inherit; color: var(--verde); background: #fffaf0; border: 2px solid var(--oro);
+    border-radius: 16px; padding: 12px 10px 10px; cursor: pointer; box-shadow: 0 3px 10px rgba(31,58,43,.08); -webkit-tap-highlight-color: transparent; min-width: 0; transition: transform .15s, background .2s; }
+  .jbot:active { transform: scale(.96); }
+  .jbot b { font-family: Georgia, serif; font-weight: 400; font-size: 18px; line-height: 1.15; margin-top: 8px; }
+  .jbot .jd { font-size: 12.5px; color: var(--gris); line-height: 1.3; margin-top: 3px; }
+  .jbot .em { font-size: 34px; line-height: 1; }
+  .jbot .fl { margin-top: auto; padding-top: 9px; font-size: 12.5px; font-weight: 700; color: var(--oro); }
+  .jbot.on { background: var(--verde); color: var(--papel); }
+  .jbot.on .jd { color: #d9c79f; }
+  .jbot.on .fl { color: #f3d27a; }
+  .jbot .mini { display: grid; grid-template-columns: repeat(3, 26px); gap: 4px; }
+  .jbot .mini i { width: 26px; height: 26px; border-radius: 7px; background: var(--verde); display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px rgba(184,134,43,.55); }
+  .jbot .mini svg { width: 21px; height: 21px; display: block; }
+  .jbot.on .mini i { background: #2b4a36; }
+  .jpanel { display: none; margin-top: 10px; }
+  .jpanel.on { display: block; animation: aparece .35s ease-out both; }
+  .jpanel > .jgrid { margin-top: 0; }
+  .jpanel > .jjv, .jpanel > .jhist { margin-top: 0; }
   @keyframes brilloJ { 0%, 60% { left: -60%; } 100% { left: 130%; } }
   @keyframes aparece { from { opacity: 0; transform: translateY(14px) scale(.97); } }
   /* Promo de los Jueves de Juegos al pie */
@@ -908,32 +916,38 @@
   ];
   function tarjetaJuego(j, i) {
     var ch = '<span class="chips">' + j.ch.map(function (c) { return '<i>' + esc(c) + '</i>'; }).join("") + '</span>';
-    if (j.estrella) return '<button type="button" class="jcard estrella" data-jg="' + j.id + '" style="--i:' + i + '"><span class="cinta">★ El juego de La Serena ★</span><span class="ic">' + LOGO[j.id] + '</span>' +
-      '<span class="tx"><b>' + esc(j.t) + '</b><span class="jd">' + esc(j.s) + '</span>' + ch + '</span><span class="va">¡A jugar! 🫖</span></button>';
+    if (j.estrella) return '<button type="button" class="jcard estrella" data-jg="' + j.id + '" style="--i:' + i + '"><span class="cinta">★ El de La Serena ★</span><span class="ic">' + LOGO[j.id] + '</span>' +
+      '<b>' + esc(j.t) + '</b><span class="jd">Del muelle al horno de barro.</span><span class="va">¡A jugar! 🫖</span></button>';
     return '<button type="button" class="jcard" data-jg="' + j.id + '" style="--i:' + i + '"><span class="ic">' + LOGO[j.id] + '</span><b>' + esc(j.t) + '</b><span class="jd">' + esc(j.s) + '</span>' +
       ch + '<span class="va">Jugar ›</span></button>';
   }
   var REGLAS = [["truco", "Truco"], ["chinchon", "Chinchón"], ["podrida", "Podrida"], ["carioca", "Carioca"], ["generala", "Generala"], ["desconfio", "Desconfío"]];
+  // 2/12 (Marcos): la sección más ordenada. La portada es la continuación del título, con los logos en una fila.
+  // Debajo, dos filas de a dos: [El Juego de la Tetera | Más juegos] y [Jueves de Juegos | Ranking de Socios Jugadores].
+  // Cada botón abre su panel abajo (de a uno por vez).
+  var OTROS = JUEGOS_LISTA.filter(function (j) { return !j.estrella; });
   var hj = '<div class="jhero"><div class="jlogos">' + JUEGOS_LISTA.map(function (j, i) { return '<span style="--i:' + i + '">' + LOGO[j.id] + '</span>'; }).join("") + '</div>' +
     '<div class="jt">¿Una partida mientras sale la comida?</div>' +
     '<div class="js">' + JUEGOS_LISTA.length + ' juegos para jugar en la mesa desde el celu. De a uno, de a dos, contra la casa o para pintar.</div></div>' +
-    // 2/12 (Marcos): la Tetera sola arriba y el resto en el desplegable "Más juegos para divertirse en la mesa".
-    '<div class="jgrid">' + JUEGOS_LISTA.map(function (j, i) {
-      var mas = i === 1 ? '</div><details class="masj"><summary><span class="mt">🎲 Más juegos para divertirse en la mesa</span><span class="mc">' + (JUEGOS_LISTA.length - 1) + ' juegos</span></summary><div class="jgrid">' : '';
-      return mas + tarjetaJuego(j, i);
-    }).join("") + '</div>' + (JUEGOS_LISTA.length > 1 ? '</details>' : '') +
+    '<div class="jfila">' + JUEGOS_LISTA.filter(function (j) { return j.estrella; }).map(tarjetaJuego).join("") +
+    '<button type="button" class="jbot mas" data-jp="jp-mas"><span class="mini">' + OTROS.map(function (j) { return '<i>' + LOGO[j.id] + '</i>'; }).join("") + '</span>' +
+    '<b>¡Más juegos!</b><span class="jd">' + OTROS.length + ' juegos para divertirse en la mesa</span><span class="fl">Ver ▾</span></button></div>' +
+    '<div class="jpanel" id="jp-mas"><div class="jgrid">' + OTROS.map(function (j, i) { return tarjetaJuego(j, i + 1); }).join("") + '</div></div>' +
+    '<div class="jfila">' +
+    '<button type="button" class="jbot jue" data-jp="jp-jue"><span class="em">🃏</span><b>Jueves de Juegos</b><span class="jd">' + (HOY < "2026-12-03" ? 'Desde el 3/12 · 20 h' : 'Todos los jueves · 20 h') + '</span><span class="fl">Ver ▾</span></button>' +
+    '<button type="button" class="jbot rank" data-jp="jp-rank"><span class="em">🏆</span><b>Ranking de Socios Jugadores</b><span class="jd">Solo para socios 🍀</span><span class="fl">Ver ▾</span></button></div>' +
     // 26/11 (Marcos): los reglamentos del librito van acá mismo, promocionando los Jueves de Juegos.
     // Cada reglamento se abre en la hoja, leído de reglamentos/index.html (que se arma desde el librito).
-    '<div class="jjv"><div class="k">' + (HOY < "2026-12-03" ? 'Desde el jueves 3/12 · 20 h' : 'Todos los jueves · 20 h') + '</div>' +
+    '<div class="jpanel" id="jp-jue"><div class="jjv"><div class="k">' + (HOY < "2026-12-03" ? 'Desde el jueves 3/12 · 20 h' : 'Todos los jueves · 20 h') + '</div>' +
     '<div class="jt">Jueves de Juegos</div>' +
     '<div class="cu2">Cartas, dados, anotadores y reglamentos en la mesa. Traé a tu gente y jugá en la cabaña.</div>' +
     '<div class="hh">Happy hour de latas · toda la noche</div>' +
     '<div class="rt">Los reglamentos de la casa</div><div class="rgs">' +
     REGLAS.map(function (r) { return '<button type="button" data-rg="' + r[0] + '">' + esc(r[1]) + '</button>'; }).join("") + '</div>' +
     '<div class="bts"><a class="r" href="' + wa("¡Hola! Quiero reservar una mesa para el Jueves de Juegos") + '">Reservá tu mesa</a>' +
-    '<a class="t" href="reglamentos/">Ver todos ›</a></div></div>' +
+    '<a class="t" href="reglamentos/">Ver todos ›</a></div></div></div>' +
     // 2/12 (Marcos): ranking y jugadores, guardados en la planilla del historial (juegos/historial.js)
-    '<div class="jhist" id="jhist"></div>';
+    '<div class="jpanel" id="jp-rank"><div class="jhist" id="jhist"></div></div>';
   seccion("juegos", "Juegos para la mesa", hj, "¡" + JUEGOS_LISTA.length + " juegos!", 1);
 
   document.getElementById("carta").innerHTML = html;
@@ -1250,6 +1264,17 @@
   document.querySelectorAll("[data-jg]").forEach(function (b) {
     b.addEventListener("click", function () { abrirJuego(b.getAttribute("data-jg")); });
   });
+  // 2/12 (Marcos): botones de la sección de juegos (¡Más juegos!, Jueves de Juegos, Ranking): abren su panel, de a uno por vez.
+  document.querySelectorAll("[data-jp]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var p = document.getElementById(b.getAttribute("data-jp")), abrir = !p.classList.contains("on");
+      document.querySelectorAll(".jpanel.on").forEach(function (x) { x.classList.remove("on"); });
+      document.querySelectorAll("[data-jp]").forEach(function (x) { x.classList.remove("on"); x.querySelector(".fl").textContent = "Ver ▾"; });
+      if (!abrir) return;
+      p.classList.add("on"); b.classList.add("on"); b.querySelector(".fl").textContent = "Cerrar ▴";
+      setTimeout(function () { var r = p.getBoundingClientRect(); if (r.top > innerHeight - 120) window.scrollBy({ top: r.top - innerHeight * 0.35, behavior: "smooth" }); }, 60);
+    });
+  });
   // Reglamentos del Jueves de Juegos: se leen una vez de reglamentos/index.html y se muestran en la hoja.
   var reglasDoc = null;
   function abrirRegla(id) {
@@ -1311,6 +1336,6 @@
 </script>
 <!-- Temporada (1/12/2026): tarjeta y gotas los días que llueve en Tigre (Open-Meteo) y animaciones de Navidad del 1/12 al 6/1. -->
 <script src="temporada.js?v=3"></script>
-<script src="juegos/historial.js?v=3" onload="HISTORIAL.montar(document.getElementById('jhist'))"></script>
+<script src="juegos/historial.js?v=4" onload="HISTORIAL.montar(document.getElementById('jhist'))"></script>
 </body>
 </html>
