@@ -1160,7 +1160,7 @@
     }
     if (window.JUEGOS) return dibujarJuego();
     var s = document.createElement("script");
-    s.src = "juegos/juegos.js?v=5"; s.onload = dibujarJuego;
+    s.src = "juegos/juegos.js?v=6"; s.onload = dibujarJuego;
     s.onerror = function () { var c = document.getElementById("juego"); if (c) c.innerHTML = '<div class="jg" style="padding:40px 16px;text-align:center">No se pudo cargar el juego. Probá de nuevo.</div>'; };
     document.head.appendChild(s);
   }
@@ -1227,6 +1227,6 @@
   if (location.hash && !/^#(evento-|plato-|juego-|regla-|calendario$|pet-friendly$)/.test(location.hash)) irASeccion(location.hash.slice(1));
 </script>
 <!-- Temporada (1/12/2026): tarjeta y gotas los días que llueve en Tigre (Open-Meteo) y animaciones de Navidad del 1/12 al 6/1. -->
-<script src="temporada.js?v=1"></script>
+<script src="temporada.js?v=2"></script>
 </body>
 </html>
