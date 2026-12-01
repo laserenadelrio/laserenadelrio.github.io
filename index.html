@@ -149,6 +149,19 @@
   .jcard .va { margin-top: auto; display: block; width: 100%; text-align: center; background: var(--oro); color: #1d2e22; font-weight: 700; font-size: 13.5px; border-radius: 10px; padding: 7px 0; }
   section.pleg.abierta .jhero { animation: aparece .4s ease-out both; }
   section.pleg.abierta .jcard { animation: aparece .45s ease-out both; animation-delay: calc(80ms + var(--i) * 60ms); }
+  /* 2/12 (Marcos): El Juego de la Tetera va primero y destacado: ocupa todo el ancho, fondo verde, borde dorado y cinta. */
+  .jcard.estrella { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0 14px; background: linear-gradient(150deg, #2f5a40, var(--verde) 70%); color: var(--papel); border: 2px solid var(--oro); box-shadow: 0 0 0 3px rgba(184,134,43,.22), 0 8px 20px rgba(31,58,43,.3); padding-top: 22px; overflow: hidden; }
+  .jcard.estrella .ic { width: 74px; height: 74px; background: #13251a; box-shadow: 0 0 0 3px var(--oro); flex: none; }
+  .jcard.estrella .ic svg { width: 60px; height: 60px; }
+  .jcard.estrella .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .jcard.estrella b { font-family: Georgia, serif; font-weight: 400; font-size: 21px; margin-top: 0; color: #fff; }
+  .jcard.estrella .jd { color: #e6d6b0; font-size: 13.5px; }
+  .jcard.estrella .chips { margin-bottom: 0; }
+  .jcard.estrella .chips i { background: rgba(246,240,228,.14); color: #f3d27a; }
+  .jcard.estrella .va { flex-basis: 100%; margin-top: 12px; font-size: 15px; padding: 9px 0; background: linear-gradient(180deg, #e2b14a, var(--oro)); }
+  .jcard.estrella .cinta { position: absolute; top: 0; left: 0; right: 0; background: var(--oro); color: #1d2e22; font-size: 10.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; text-align: center; padding: 3px 0; }
+  .jcard.estrella::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,240,200,.18), transparent); transform: skewX(-18deg); animation: brilloJ 4.5s ease-in-out infinite; pointer-events: none; }
+  @keyframes brilloJ { 0%, 60% { left: -60%; } 100% { left: 130%; } }
   @keyframes aparece { from { opacity: 0; transform: translateY(14px) scale(.97); } }
   /* Promo de los Jueves de Juegos al pie */
   .jjue { display: flex; align-items: center; gap: 10px; margin-top: 12px; text-decoration: none; color: var(--papel); background: linear-gradient(90deg, var(--verde), #2f5a40); border-radius: 14px; padding: 10px 12px; font-size: 12.5px; line-height: 1.35; }
@@ -205,12 +218,20 @@
   .jlogo svg { width: 54px; height: 54px; display: block; }
 
   /* Hoja que sube desde abajo: detalle de un evento y calendario */
-  .velo { position: fixed; inset: 0; z-index: 10; background: rgba(20,32,25,.6); display: none; align-items: flex-end; justify-content: center; }
+  /* 2/12 (Marcos): las hojas se despliegan desde abajo y se cierran deslizándolas para abajo, con la X o tocando afuera.
+     La altura se mide contra el velo (que es la pantalla visible), no con vh: así nunca queda corrida para arriba. */
+  .velo { position: fixed; top: 0; left: 0; right: 0; bottom: 0; height: 100%; z-index: 10; background: rgba(20,32,25,.6); display: none; align-items: flex-end; justify-content: center; opacity: 0; transition: opacity .28s; }
   .velo.on { display: flex; }
-  .hoja { background: var(--papel); width: 100%; max-width: 640px; max-height: 92vh; max-height: calc(100dvh - 24px); overflow-y: auto; border-radius: 18px 18px 0 0; position: relative; padding-bottom: 22px; animation: sube .22s ease-out; overscroll-behavior: contain; }
-  @keyframes sube { from { transform: translateY(40px); opacity: .5; } }
-  /* La X queda pegada arriba aunque se baje en la hoja (26/11: en el celu quedaba fuera de la pantalla) */
-  .hoja .x { position: sticky; float: right; top: 10px; margin: 10px 10px -46px 0; z-index: 6; box-shadow: 0 2px 8px rgba(0,0,0,.25); width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(31,58,43,.88); color: var(--papel); font-size: 22px; line-height: 1; cursor: pointer; }
+  .velo.vis { opacity: 1; }
+  .hoja { background: var(--papel); width: 100%; max-width: 640px; max-height: calc(100% - 20px); overflow-y: auto; border-radius: 18px 18px 0 0; position: relative; padding-bottom: calc(22px + env(safe-area-inset-bottom, 0px)); overscroll-behavior: contain; transform: translateY(100%); transition: transform .32s cubic-bezier(.2,.85,.25,1); will-change: transform; }
+  .velo.vis .hoja { transform: translateY(0); }
+  .hoja.arrastra { transition: none; }
+  /* Manija para deslizar y la X: quedan pegadas arriba aunque se baje en la hoja (26/11: en el celu quedaba fuera de la pantalla) */
+  .hoja .tira { position: sticky; top: 0; height: 0; z-index: 6; }
+  .hoja .manija { position: absolute; left: 50%; top: 7px; width: 46px; height: 5px; margin-left: -23px; border-radius: 3px; background: rgba(246,240,228,.92); box-shadow: 0 0 0 1px rgba(31,58,43,.35), 0 1px 4px rgba(0,0,0,.3); pointer-events: none; }
+  .hoja .agarre { position: absolute; left: 0; right: 56px; top: 0; height: 30px; cursor: grab; touch-action: none; }
+  .hoja .x { position: absolute; right: 10px; top: 10px; z-index: 6; box-shadow: 0 2px 8px rgba(0,0,0,.25); width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(31,58,43,.88); color: var(--papel); font-size: 22px; line-height: 1; cursor: pointer; }
+  @media (prefers-reduced-motion: reduce) { .hoja, .velo { transition: none; } }
   .hoja .volver { font: inherit; font-size: 14px; font-weight: 600; color: var(--papel); background: rgba(31,58,43,.88); border: none; border-radius: 999px; padding: 8px 14px; position: absolute; top: 10px; left: 10px; z-index: 2; cursor: pointer; }
   .im .cre { position: absolute; right: 8px; bottom: 6px; font-size: 10.5px; color: #fff; text-shadow: 0 1px 3px rgba(0,0,0,.85); pointer-events: none; }
   .ev .im, .hoja .im { position: relative; }
@@ -862,6 +883,8 @@
   })();
   // Rediseño del 23/11: portada verde con los seis logos y tarjetas de a dos, con chips de jugadores.
   var JUEGOS_LISTA = [
+    // 2/12 (Marcos): El Juego de la Tetera, primero y destacado.
+    { id: "oca", t: "El Juego de la Tetera", s: "EL juego de La Serena: del muelle al horno de barro, con nuestros platos, historias, trivias y a Lucky escondido.", ch: ["👥 1 a 4", "🎲 dado", "☔ cambia con el clima"], estrella: 1 },
     { id: "tateti", t: "Ta-te-ti", s: "Cabaña contra tetera.", ch: ["👥 2", "🏠 vs. la casa"] },
     { id: "ahorcado", t: "Ahorcado de la sudestada", s: "Que el río no llegue a la cabaña.", ch: ["👤 1 o más"] },
     { id: "memotest", t: "Memotest", s: "Pares de platos de la carta.", ch: ["👥 2", "📸 fotos"] },
@@ -871,7 +894,6 @@
     // Segunda tanda (26/11, pedido de Marcos)
     { id: "colorear", t: "Colorear", s: "Dibujos de La Serena para pintar.", ch: ["🎨 chicos", "💾 guardalo"] },
     { id: "rompe", t: "Rompecabezas", s: "Fotos de la cabaña y de la carta.", ch: ["🧩 chicos", "🧠 grandes"] },
-    { id: "oca", t: "El Juego de la Tetera", s: "El juego de la oca de La Serena.", ch: ["👥 2 a 4", "🎲 dado"] },
     { id: "duende", t: "¿Dónde está Lucky?", s: "Encontrá al duende de la cabaña.", ch: ["👤 1 o más", "⏱️ reloj"] }
   ];
   var REGLAS = [["truco", "Truco"], ["chinchon", "Chinchón"], ["podrida", "Podrida"], ["carioca", "Carioca"], ["generala", "Generala"], ["desconfio", "Desconfío"]];
@@ -879,6 +901,8 @@
     '<div class="jt">¿Una partida mientras sale la comida?</div>' +
     '<div class="js">' + JUEGOS_LISTA.length + ' juegos para jugar en la mesa desde el celu. De a uno, de a dos, contra la casa o para pintar.</div></div>' +
     '<div class="jgrid">' + JUEGOS_LISTA.map(function (j, i) {
+      if (j.estrella) return '<button type="button" class="jcard estrella" data-jg="' + j.id + '" style="--i:' + i + '"><span class="cinta">★ El juego de La Serena ★</span><span class="ic">' + LOGO[j.id] + '</span>' +
+        '<span class="tx"><b>' + esc(j.t) + '</b><span class="jd">' + esc(j.s) + '</span><span class="chips">' + j.ch.map(function (c) { return '<i>' + esc(c) + '</i>'; }).join("") + '</span></span><span class="va">¡A jugar! 🫖</span></button>';
       return '<button type="button" class="jcard" data-jg="' + j.id + '" style="--i:' + i + '"><span class="ic">' + LOGO[j.id] + '</span><b>' + esc(j.t) + '</b><span class="jd">' + esc(j.s) + '</span>' +
         '<span class="chips">' + j.ch.map(function (c) { return '<i>' + esc(c) + '</i>'; }).join("") + '</span><span class="va">Jugar ›</span></button>';
     }).join("") + '</div>' +
@@ -891,7 +915,9 @@
     '<div class="rt">Los reglamentos de la casa</div><div class="rgs">' +
     REGLAS.map(function (r) { return '<button type="button" data-rg="' + r[0] + '">' + esc(r[1]) + '</button>'; }).join("") + '</div>' +
     '<div class="bts"><a class="r" href="' + wa("¡Hola! Quiero reservar una mesa para el Jueves de Juegos") + '">Reservá tu mesa</a>' +
-    '<a class="t" href="reglamentos/">Ver todos ›</a></div></div>';
+    '<a class="t" href="reglamentos/">Ver todos ›</a></div></div>' +
+    // 2/12 (Marcos): ranking y jugadores, guardados en la planilla del historial (juegos/historial.js)
+    '<div class="jhist" id="jhist"></div>';
   seccion("juegos", "Juegos para la mesa", hj, "¡" + JUEGOS_LISTA.length + " juegos!", 1);
 
   document.getElementById("carta").innerHTML = html;
@@ -941,17 +967,57 @@
   var velo = document.getElementById("velo"), hoja = document.getElementById("hoja");
   var LINK = location.origin + location.pathname, pila = 0; // pila: cuántos #enlaces de la hoja se agregaron al historial
   function idEv(e) { return "evento-" + slug(e.t) + "-" + ddmm(e.dia).replace("/", "-"); }
+  var tCierre = 0;
   function mostrarHoja(html, hash) {
-    hoja.innerHTML = '<button class="x" type="button" aria-label="Cerrar">×</button>' + html;
-    hoja.scrollTop = 0;
+    clearTimeout(tCierre);
+    hoja.innerHTML = '<div class="tira"><span class="manija"></span><span class="agarre"></span><button class="x" type="button" aria-label="Cerrar">×</button></div>' + html;
+    hoja.scrollTop = 0; hoja.style.transform = ""; hoja.classList.remove("arrastra");
+    var yaVisible = velo.classList.contains("vis");
     velo.classList.add("on");
+    if (!yaVisible) { void hoja.offsetHeight; velo.classList.add("vis"); }
     document.body.style.overflow = "hidden";
     if (location.hash !== "#" + hash) { history.pushState(null, "", "#" + hash); pila++; }
   }
   function cerrarHoja() {
-    velo.classList.remove("on");
+    if (!velo.classList.contains("on")) return;
+    hoja.style.transform = ""; hoja.classList.remove("arrastra");
+    velo.classList.remove("vis");
     document.body.style.overflow = "";
+    clearTimeout(tCierre);
+    tCierre = setTimeout(function () { if (!velo.classList.contains("vis")) velo.classList.remove("on"); }, 330);
   }
+  // Deslizar la hoja para abajo para cerrarla (desde la manija, o desde cualquier lado si la hoja está arriba de todo).
+  // Dentro de un juego solo se arrastra desde la manija, para no molestar al dado, las piezas o el pincel.
+  (function () {
+    var y0 = null, dy = 0, t0 = 0, desdeManija = false;
+    function empieza(y, target) {
+      desdeManija = !!target.closest(".agarre");
+      if (!desdeManija && (hoja.scrollTop > 0 || target.closest("#juego, .grilla, input, textarea, select, .evc"))) return;
+      y0 = y; dy = 0; t0 = Date.now();
+    }
+    function mueve(y, ev) {
+      if (y0 === null) return;
+      dy = y - y0;
+      if (dy <= 0 && !desdeManija) { if (dy < -6) y0 = null; return; }
+      if (hoja.scrollTop > 0 && !desdeManija) { y0 = null; return; }
+      if (ev.cancelable) ev.preventDefault();
+      hoja.classList.add("arrastra");
+      hoja.style.transform = "translateY(" + Math.max(0, dy) + "px)";
+    }
+    function suelta() {
+      if (y0 === null) return;
+      var v = dy / Math.max(1, Date.now() - t0);
+      y0 = null; hoja.classList.remove("arrastra");
+      if (dy > Math.min(140, hoja.offsetHeight * 0.25) || (dy > 30 && v > 0.6)) { hoja.style.transform = "translateY(100%)"; pedirCierre(); }
+      else hoja.style.transform = "";
+    }
+    hoja.addEventListener("touchstart", function (e) { if (e.touches.length === 1) empieza(e.touches[0].clientY, e.target); }, { passive: true });
+    hoja.addEventListener("touchmove", function (e) { if (e.touches.length === 1) mueve(e.touches[0].clientY, e); }, { passive: false });
+    hoja.addEventListener("touchend", suelta); hoja.addEventListener("touchcancel", suelta);
+    hoja.addEventListener("mousedown", function (e) { if (e.target.closest(".agarre")) { empieza(e.clientY, e.target); e.preventDefault(); } });
+    document.addEventListener("mousemove", function (e) { if (y0 !== null) mueve(e.clientY, e); });
+    document.addEventListener("mouseup", suelta);
+  })();
   function pedirCierre() {
     if (pila > 0) { var n = pila; pila = 0; history.go(-n); } else { cerrarHoja(); history.replaceState(null, "", LINK); }
   }
@@ -1157,10 +1223,11 @@
       JUEGOS.alAbrir = function (jid, cc) { var h = cc.querySelector("h3"); if (h && LOGO[jid] && !cc.querySelector(".jlogo")) h.insertAdjacentHTML("beforebegin", '<div class="jlogo">' + LOGO[jid] + '</div>'); };
       JUEGOS.abrir(id, c);
       JUEGOS.alAbrir(id, c);
+      if (window.HISTORIAL) HISTORIAL.abrio(id); // 2/12: se cuenta (anónimo) en la planilla del historial
     }
     if (window.JUEGOS) return dibujarJuego();
     var s = document.createElement("script");
-    s.src = "juegos/juegos.js?v=6"; s.onload = dibujarJuego;
+    s.src = "juegos/juegos.js?v=7"; s.onload = dibujarJuego;
     s.onerror = function () { var c = document.getElementById("juego"); if (c) c.innerHTML = '<div class="jg" style="padding:40px 16px;text-align:center">No se pudo cargar el juego. Probá de nuevo.</div>'; };
     document.head.appendChild(s);
   }
@@ -1227,6 +1294,7 @@
   if (location.hash && !/^#(evento-|plato-|juego-|regla-|calendario$|pet-friendly$)/.test(location.hash)) irASeccion(location.hash.slice(1));
 </script>
 <!-- Temporada (1/12/2026): tarjeta y gotas los días que llueve en Tigre (Open-Meteo) y animaciones de Navidad del 1/12 al 6/1. -->
-<script src="temporada.js?v=2"></script>
+<script src="temporada.js?v=3"></script>
+<script src="juegos/historial.js?v=1" onload="HISTORIAL.montar(document.getElementById('jhist'))"></script>
 </body>
 </html>
