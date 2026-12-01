@@ -81,11 +81,13 @@
 
   var FALSOS = ["Pizza Libre", "El Chacal", "Rolo", "Cocho", "Vitico", "Casaló"];
   function dibujar(box, r) {
-    var y = yo(), h = '<div class="k">🏆 Jueves de Juegos · Ranking</div><h4>Jugadores de La Serena</h4>';
-    if (y) h += '<div class="yo">🍀 Jugás como <b>' + esc(y.alias) + '</b> · Socio N° ' + esc(y.socio) + ' <button type="button" class="lin" data-a="salir">No soy yo</button></div>';
-    else h += '<div class="soc">🍀 <b>El ranking es solo para socios del Club La Serena.</b> ¿Querés pelear el primer puesto? ' +
-      '<b>Hablá con alguien del equipo y date de alta</b>: es un minuto.' +
-      '<div class="bb"><button type="button" data-a="anotarme">Estoy con alguien del equipo</button><a href="#club">¿No sos socio? Asociate gratis ›</a></div></div>';
+    var y = yo(), h = '<div class="k">🏆 Jueves de Juegos</div><h4>Ranking de Socios Jugadores</h4>';
+    marcarBoton(y);
+    if (y) h += '<div class="yo">🍀 Jugás como <b>' + esc(y.alias) + '</b> · Socio N° ' + esc(y.socio) + ' <button type="button" class="lin" data-a="salir">Salir</button></div>';
+    else h += '<div class="soc">🍀 <b>El ranking es solo para socios del Club La Serena.</b> Si ya sos jugador, ingresá con tu usuario. ' +
+      'Si todavía no, <b>hablá con alguien del equipo y date de alta</b>: es un minuto.' +
+      '<div class="bb"><button type="button" data-a="ingresar">Ingresar</button><button type="button" data-a="alta">Darme de alta</button></div>' +
+      '<div class="bb"><a href="#club">¿No sos socio? Asociate gratis ›</a></div></div>';
     h += '<div class="fa"></div>';
     if (r && r.ok) {
       if (r.socio) {
@@ -115,8 +117,9 @@
     var fa = box.querySelector(".fa");
     box.querySelectorAll("[data-a]").forEach(function (b) {
       b.addEventListener("click", function () {
-        if (b.getAttribute("data-a") === "salir") { guardarYo(null); box._r = null; return cargar(box, true); }
-        formAlta(fa, box);
+        var a = b.getAttribute("data-a");
+        if (a === "salir") { guardarYo(null); box._r = null; return cargar(box, true); }
+        formAlta(fa, box, a === "ingresar");
       });
     });
     var fo = box.querySelector(".fo"), err = fo.querySelector(".err");
@@ -137,18 +140,26 @@
       });
     });
   }
-  function formAlta(fa, box) {
-    fa.innerHTML = '<form><div class="nota" style="margin-top:4px">Esto lo completa alguien del equipo, con el código.</div>' +
-      '<input name="alias" maxlength="24" placeholder="Alias (así aparecés en el ranking)" autocomplete="off" required>' +
+  // Ranking de Socios Jugadores (2/12, noche): «Ingresar» para los que ya están dados de alta y «Darme de alta» para los nuevos.
+  // Los dos piden el usuario, el N° de socio y el código del equipo. El usuario va en minúscula y todo junto, solo letras y números.
+  function aUsuario(s) { return String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]/g, "").slice(0, 16); }
+  function marcarBoton(y) { var d = document.querySelector(".jbot.rank .jd"); if (d) d.textContent = y ? "Jugás como " + y.alias + " 🍀" : "Solo para socios 🍀"; }
+  function formAlta(fa, box, ingreso) {
+    fa.innerHTML = '<form><div class="nota" style="margin-top:4px">' + (ingreso ? '<b>Ingresar</b> · para socios que ya se dieron de alta. Pedile el código a alguien del equipo.' : '<b>Darme de alta</b> · lo completa alguien del equipo, con el código.') + '</div>' +
+      '<input name="alias" maxlength="16" placeholder="Usuario (ej.: rolo23)" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required>' +
+      '<div class="nota">' + (ingreso ? 'El usuario con el que te diste de alta.' : 'Así aparecés en el ranking. En minúscula y todo junto: solo letras y números, de 3 a 16.') + '</div>' +
       '<input name="socio" inputmode="numeric" maxlength="6" placeholder="N° de socio del Club La Serena" autocomplete="off" required>' +
       '<input name="pin" inputmode="numeric" placeholder="Código del equipo" autocomplete="off" required>' +
-      '<div class="err"></div><div class="dos"><button type="submit">Dar de alta</button><button type="button" class="lin" data-x>Cancelar</button></div>' +
-      '<div class="nota">Solo guardamos el alias y el N° de socio. Nada de teléfonos ni mails. Si ya estabas anotado en otro celu, poné tu N° de socio y listo.</div></form>';
+      '<div class="err"></div><div class="dos"><button type="submit">' + (ingreso ? 'Ingresar' : 'Dar de alta') + '</button><button type="button" class="lin" data-x>Cancelar</button></div>' +
+      '<div class="nota">Solo guardamos el usuario y el N° de socio. Nada de teléfonos ni mails.</div></form>';
     var f = fa.querySelector("form"), err = f.querySelector(".err");
+    f.alias.addEventListener("input", function () { var v = aUsuario(f.alias.value); if (v !== f.alias.value) f.alias.value = v; });
     f.querySelector("[data-x]").addEventListener("click", function () { fa.innerHTML = ""; });
     f.addEventListener("submit", function (e) {
-      e.preventDefault(); err.className = "err"; err.textContent = "Guardando…";
-      post({ accion: "alta", alias: f.alias.value.trim(), socio: f.socio.value.replace(/\D/g, ""), pin: f.pin.value.trim() }).then(function (d) {
+      e.preventDefault(); err.className = "err"; err.textContent = (ingreso ? "Ingresando…" : "Guardando…");
+      var u = aUsuario(f.alias.value);
+      if (!ingreso && u.length < 3) { err.textContent = "El usuario tiene que tener al menos 3 letras o números."; return; }
+      post({ accion: ingreso ? "ingresar" : "alta", alias: u, socio: f.socio.value.replace(/\D/g, ""), pin: f.pin.value.trim() }).then(function (d) {
         if (!d.ok) { err.textContent = d.error || "No se pudo guardar."; return; }
         guardarYo({ id: d.id, alias: d.alias, socio: d.socio }); box._r = null; cargar(box, true);
       });
@@ -166,7 +177,7 @@
     if (!URL) { box.style.display = "none"; return; } // hasta que el programa de la planilla esté publicado
     if ("IntersectionObserver" in window) {
       var io = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { io.disconnect(); cargar(box); } });
-      io.observe(box); dibujar(box, null);
+      io.observe(box); dibujar(box, null); marcarBoton(yo());
     } else cargar(box);
   };
 })();
