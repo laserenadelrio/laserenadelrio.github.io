@@ -11,6 +11,7 @@
 //     Retos: una línea en RETOS. Efectos: número, "turno", "tira" o "trebol".
 (function () {
   var U = JUEGOS.util;
+  // 2/12 (Marcos: se avanzaba mucho más de lo que se retrocedía): mitad buenas y mitad malas, y casi ninguna da trébol.
   var HISTORIAS = [
     ["Pasó Vitico a saludar y se quedó a tocar un tema en el deck. Todos aplauden.", "tira"],
     ["Vitico pasó a saludar y te dedicó una canción.", 2],
@@ -18,30 +19,45 @@
     ["Cargaste el pedido de muzzarella dos veces. ¡Casaló!", -2],
     ["Llegó el chacal de la cabaña, otra vez con una acompañante nueva. Te distraés mirando.", -2],
     ["El chacal de la cabaña dejó buena propina.", 2],
-    ["Te mandaron al rancho a buscar servilletas y volviste con todo lo que faltaba.", 3],
+    ["Te mandaron al rancho a buscar servilletas y volviste con todo lo que faltaba.", 2],
     ["Fuiste al rancho a buscar la sal y no la encontrás por ningún lado.", "turno"],
-    ["En el rancho encontraste un trébol de cuatro hojas entre las cajas.", "trebol"],
     ["Otra reseña de cinco estrellas que nombra a Nazarena.", 3],
-    ["Horacio llegó con las papas.", 2],
+    ["Horacio llegó con las papas.", 1],
     ["Joaco cantó envido desde la caja y ganó la mano.", "tira"],
-    ["Gaby sacó una Mila La Serena perfecta.", 3],
+    ["Gaby sacó una Mila La Serena perfecta.", 2],
     ["Se terminó la muzzarella en pleno servicio: compra de emergencia.", -2],
     ["Se cortó el gas y hubo que cerrar la noche.", "turno"],
-    ["Llegó la cocina nueva de seis hornallas: ¡ahora sí se da abasto!", 3],
-    ["Se pintó el deck con Cetol y quedó brillando. Todos quieren mesa afuera.", 2],
+    ["Llegó la cocina nueva de seis hornallas: ¡ahora sí se da abasto!", 2],
+    ["Se pintó el deck con Cetol y no se puede pisar hasta mañana.", -2],
     ["Feriado sorpresa por la visita del Papa: abrimos igual.", "tira"],
-    ["Hoy se cocina con equipo reducido: se apagan platos en Fudo.", -1],
+    ["Hoy se cocina con equipo reducido: se apagan platos en Fudo.", -2],
     ["Se llenó el deck un domingo de sol.", 2],
-    ["Un turista se sacó una foto con la tetera gigante de la vereda.", 1],
-    ["Martes de vermut: un Kit Vermutero para la mesa.", 1],
+    ["Un turista se sacó una foto con la tetera gigante de la vereda… y vos saliste cortado.", -1],
     ["Pasó Checho en bicicleta a usar el baño y dejó cambio. Buen augurio.", "trebol"],
     ["Caipi, la Jefa, se escapó al deck y saliste a buscarla.", "turno"],
     ["Caipi se robó una medialuna de una mesa. Caos total.", -2],
-    ["Lucky, el duende de la cabaña, te guiñó un ojo desde atrás del horno.", "trebol"],
-    ["Se armó el arbolito con luces y la cabaña quedó de película.", 2],
-    ["Se te resbaló una pila de platos. Desde la caja se escucha: «¡Rompé con cuidado!»", -2],
-    ["Se cayó una copa en el deck y todo el salón grita a coro: «¡Rompé con cuidado!»", -1],
-    ["Cruzaste el salón con la bandeja llena de copas y no se rompió nada.", 2]
+    ["Se te resbaló una pila de platos. Desde la caja se escucha: «¡Rompé con cuidado!»", -3],
+    ["Se cayó una copa en el deck y todo el salón grita a coro: «¡Rompé con cuidado!»", -2],
+    ["Cruzaste el salón con la bandeja llena de copas y no se rompió nada.", 2],
+    ["Sudestada: el agua llegó a la calle y hay que levantar los almohadones del deck.", -3],
+    ["Se quemó una pizza en el horno de barro. A empezar de nuevo.", -2],
+    ["Una mesa de doce pidió la cuenta separada. Uno por uno.", "turno"],
+    ["Te tocó lavar la pila de copas del sábado.", -2]
+  ];
+  // Casillas de suerte (🃏): puede tocar algo bueno o algo malo.
+  var SUERTE = [
+    ["Te cruzaste a Joaco con la bandeja y te convidó una empanada.", 2],
+    ["Te sentaron en la mejor mesa del deck, mirando el río.", 3],
+    ["Te ganaste el último pastelito de membrillo.", 2],
+    ["Te tocó el brindis ¡Sláinte! de la casa.", "tira"],
+    ["Encontraste un trébol de cuatro hojas entre las macetas.", "trebol"],
+    ["Viene la sudestada y corrés a guardar los almohadones.", -2],
+    ["Se cortó la luz y la carta QR no carga.", "turno"],
+    ["Un mosquito del Delta te persigue por todo el deck.", -2],
+    ["La tetera gigante se llenó de turistas para la foto: hacés fila.", -2],
+    ["Llegaste a las 20:01: se terminó el happy hour.", -3],
+    ["Se volcó la jarra de limonada sobre la mesa.", -1],
+    ["Domingo a las 21 y sin reserva: esperás mesa.", "turno"]
   ];
   var TRIVIA = [
     ["¿Qué día es la PIZZA LIBRE en La Serena?", ["Martes", "Miércoles", "Jueves"], 1],
@@ -86,7 +102,18 @@
     return o;
   })();
   var CEL = 100, LADO = 76; // en el viewBox: cada celda mide 100 y cada casilla 76 (el sendero, 82, se ve alrededor)
-  function cen(i) { return [GRID[i][0] * CEL + CEL / 2, GRID[i][1] * CEL + CEL / 2]; }
+  // 2/12 (Marcos): el sendero no tan recto: cada casilla se corre y se gira un poquito (siempre igual, no al azar en cada carga)
+  // y el camino entre casillas hace una curvita, como un sendero de tierra de verdad.
+  function ru(i) { var s = Math.sin(i * 12.9898 + 4.1) * 43758.5453; return s - Math.floor(s); }
+  function cen(i) {
+    var dx = i === META ? 0 : (ru(i) - .5) * 9, dy = i === META ? 0 : (ru(i + 77) - .5) * 9;
+    return [GRID[i][0] * CEL + CEL / 2 + dx, GRID[i][1] * CEL + CEL / 2 + dy];
+  }
+  function giro(i) { return i === META ? 0 : ((ru(i + 191) - .5) * 7).toFixed(1); }
+  function curva(i) { // punto de control de la curvita entre la casilla i-1 y la i
+    var A = cen(i - 1), B = cen(i), dx = B[0] - A[0], dy = B[1] - A[1], l = Math.hypot(dx, dy), w = (ru(i + 333) - .5) * 16;
+    return [(A[0] + B[0]) / 2 - dy / l * w, (A[1] + B[1]) / 2 + dx / l * w];
+  }
   // Las 54 casillas. ef: "tetera" (avanza por el sendero hasta la próxima tetera y tira), número, {a: casilla, pu: 1} (puente:
   // cruza a la casilla pegada de la vuelta de al lado), "tira", "turno", "trebol", "hist", "chacal", "caipi", "reto".
   // malo: 1 = casilla roja (un trébol te salva). pl: plato de Fudo (va su foto).
@@ -94,7 +121,7 @@
     { ic: "⚓", t: "Salida", d: "El muelle de la Victorica. ¡Arranca el viaje hacia el horno!" },                                   // 1
     { ic: "☕", t: "Promo café", pl: "PROMO CAFE", d: "Arrancás con café y medialunas de la promo. ¡Energía para el viaje!", ef: 1 },
     { ic: "⭐", t: "Historia", ef: "hist" },
-    { ic: "🍀", t: "Trébol", d: "Encontraste un trébol en el cantero de la vereda.", ef: "trebol" },
+    { ic: "🪙", t: "Moneda al río", d: "Tirás una moneda al río y pedís un deseo: si sale cara avanzás 3, si sale cruz retrocedés 3.", ef: "moneda" },
     { ic: "🫖", t: "Tetera", ef: "tetera" },                                                                                       // 5
     { ic: "🥟", t: "Empanada", pl: "EMPANADA CARNE CUCHILLO", d: "Empanada de carne a cuchillo, recién salida del horno de barro.", ef: "tira" },
     { ic: "🎸", t: "Vitico", ef: "tira", v: ["Pasó Vitico a saludar y armó una zapada en el deck.", "Vitico trajo la guitarra y el deck entero terminó cantando.", "Vitico pidió lo de siempre y te dedicó un tema."] },
@@ -110,35 +137,35 @@
     { ic: "⭐", t: "Historia", ef: "hist" },
     { ic: "🔒", t: "Lunes cerrado", d: "Llegaste un lunes y está cerrado.", ef: "turno", malo: 1 },
     { ic: "🥩", t: "Mila La Serena", pl: "MILA LA SERENA", d: "¡La Mila La Serena! La especialidad de la casa.", ef: 3 },
-    { ic: "🍀", t: "Trébol", d: "Te tocó el trébol de la suerte.", ef: "trebol" },                                                 // 20
+    { ic: "🃏", t: "Suerte de la cabaña", d: "Sacás una carta de la suerte: puede tocarte algo bueno… o algo malo.", ef: "suerte" },                                                 // 20
     { ic: "⛵", t: "Lancha colectiva", d: "Te subís a la lancha colectiva: cruzás de muelle a muelle, y tiro porque me lleva la corriente.", ef: { a: 40, pu: 1, tira: 1 } },
     { ic: "⭐", t: "Historia", ef: "hist" },
     { ic: "🫖", t: "Tetera", ef: "tetera" },
     { ic: "🍟", t: "Papas y birra", pl: "PAPAS FRITAS CON CHEDDAR Y BACON", d: "Papas con cheddar y bacon y dos latas: sábado de papas y birra.", ef: 2 },
     { ic: "❓", t: "Trivia o reto", ef: "reto" },                                                                                  // 25
-    { ic: "🍺", t: "Happy hour", d: "Happy hour de 17 a 20: dos Imperial y a seguir.", ef: 3 },
+    { ic: "🍺", t: "Happy hour", d: "Happy hour de 17 a 20: dos Imperial y a seguir.", ef: 2 },
     { ic: "🐺", t: "El chacal", d: "El chacal de la cabaña te cambia de mesa: cambiás de lugar con el que va último (y si el último sos vos, con el que va primero).", ef: "chacal" },
     { ic: "🌯", t: "Wrap", pl: "WRAP DE BONDIOLA", d: "Wrap de bondiola, de los platos estrella.", ef: 2 },
     { ic: "⭐", t: "Historia", ef: "hist" },
-    { ic: "🍫", t: "Submarino", pl: "SUBMARINO", d: "Submarino calentito: afuera llueve y desde la cabaña se disfruta.", ef: "tira" },   // 30
+    { ic: "🍫", t: "Submarino", pl: "SUBMARINO", d: "Submarino calentito: afuera llueve y desde la cabaña se disfruta.", ef: 1 },   // 30
     { ic: "🌉", t: "Puente del Paseo", d: "Cruzás el puentecito del Paseo Victorica y te ahorrás la vuelta.", ef: { a: 46, pu: 1 } },
     { ic: "🫖", t: "Tetera", ef: "tetera" },
     { ic: "❓", t: "Trivia o reto", ef: "reto" },
     { ic: "🐶", t: "Caipi", ef: "caipi", v: ["Llegó Caipi, la Jefa del negocio, y desordenó todo.", "Caipi persiguió a una paloma por todo el deck.", "Caipi se subió a una silla a controlar el servicio. Todos se cuadran."] },
     { ic: "🦑", t: "Rabas", pl: "RABAS", d: "Rabas para compartir en el deck, mirando el río.", ef: 2 },                              // 35
     { ic: "⭐", t: "Historia", ef: "hist" },
-    { ic: "🍀", t: "Trébol", d: "Un trébol más para la colección.", ef: "trebol" },
+    { ic: "📵", t: "Sin reserva", d: "Domingo a las 21 y sin reserva: esperás mesa en la vereda.", ef: "turno", malo: 1 },
     { ic: "🧀", t: "Provoleta", pl: "PROVOLETA LA SERENA", d: "Provoleta La Serena para abrir la mesa.", ef: 1 },
-    { ic: "⚓", t: "Muelle", d: "Llega la lancha justo cuando llegás vos.", ef: "tira" },
+    { ic: "⚓", t: "Muelle", d: "La lancha colectiva se fue sin vos: volvés caminando por la costanera.", ef: -2, malo: 1 },
     { ic: "❓", t: "Trivia o reto", ef: "reto" },                                                                                  // 40
     { ic: "🫖", t: "La tetera gigante", d: "La tetera gigante de la vereda: foto obligada y tirás de nuevo.", ef: "tira" },
     { ic: "🍝", t: "Ñoquis", pl: "ÑOQUIS", d: "Ñoquis caseros del 29, con el billete bajo el plato. ¡Suerte!", ef: "trebol" },
-    { ic: "⭐", t: "Historia", ef: "hist" },
+    { ic: "🃏", t: "Suerte de la cabaña", d: "Sacás una carta de la suerte: puede tocarte algo bueno… o algo malo.", ef: "suerte" },
     { ic: "🌊", t: "Crecida", d: "El agua tapó la costanera: volvés a la vuelta de afuera.", ef: { a: 25, pu: 1 }, malo: 1 },
     { ic: "🍮", t: "Flan", pl: "FLAN CON DULCE DE LECHE", d: "Flan con dulce de leche: el postre que no falla.", ef: 2 },             // 45
     { ic: "❓", t: "Trivia o reto", ef: "reto" },
     { ic: "🌧️", t: "Sudestada", d: "Se largó la sudestada y te volaron las servilletas: volvés a la vuelta de afuera.", ef: { a: 32, pu: 1 }, malo: 1 },
-    { ic: "☕", t: "Cafecito", pl: "CAFE DOBLE", d: "Un café doble para el último tramo.", ef: "tira" },
+    { ic: "☕", t: "Cafecito", pl: "CAFE DOBLE", d: "Un café doble para el último tramo.", ef: 1 },
     { ic: "⭐", t: "Historia", ef: "hist" },
     { ic: "💥", t: "¡Rompé con cuidado!", d: "Se cayó una bandeja entera. Desde la caja: «¡Rompé con cuidado!»", ef: -3, malo: 1 },  // 50
     { ic: "🍀", t: "Trébol", d: "Lucky te dejó un trébol al lado del horno.", ef: "trebol" },
@@ -146,28 +173,31 @@
     { ic: "🔥", t: "Se apagó el horno", d: "Se apagó el horno de barro justo antes de sacar la pizza.", ef: { a: 48, pu: 1 }, malo: 1 },
     { ic: "🍕", t: "¡Llegada!", d: "¡La pizza sale del horno de barro!" }                                                            // 54
   ];
-  var MAXT = 3, TETERAS = [5, 14, 23, 32, 41];
+  var LINK_JUEGO = "https://laserenadelrio.github.io/#juego-oca";
+  var TEXTO_COMPARTIR = "¡Gané El Juego de la Tetera de La Serena! 🫖🍕\n¿Te animás a ganarme? Jugalo gratis desde la carta, acá:\n" + LINK_JUEGO + "\n\nY si querés la revancha en persona, te espero en la cabaña junto al río 🍀";
+  var MAXT = 2, TETERAS = [5, 14, 23, 32, 41];
   var FICHAS = [["🛖", "Cabaña", "#23402e"], ["🍕", "Pizza", "#a8502a"], ["🍔", "Hamburguesa", "#b8862b"], ["🥟", "Empanada", "#4a7a8c"]];
-  var COLOR = { sa: "#fffaf0", te: "#f3d987", hi: "#fff1c9", tr: "#cfe5c6", bu: "#e6efe0", ma: "#f1b9a8", pl: "#fffaf0", re: "#d9e6f2", pu: "#f6e3b4", me: "#b8862b", tm: "#f7cfc4", cl: "#cfe3f0" };
+  var COLOR = { sa: "#fffaf0", te: "#f3d987", hi: "#fff1c9", tr: "#cfe5c6", bu: "#e6efe0", ma: "#f1b9a8", pl: "#fffaf0", re: "#d9e6f2", pu: "#f6e3b4", me: "#b8862b", tm: "#f7cfc4", cl: "#cfe3f0", su: "#e4d6ef" };
   // ---------- Temporadas del año (casilla 29) y clima real de Tigre (casillas 26 y 39) · 2/12/2026 ----------
   // La casilla 29 cambia según la temporada. Si hoy llueve en Tigre (dato real de temporada.js), la 39 pasa a "Llueve en Tigre";
   // si es día de sol y calorcito, la 26 pasa a "Sol en Tigre".
   var BASE = { 26: CAS[26], 29: CAS[29], 39: CAS[39] };
-  var TEMPORADAS = [ // [desde MMDD, hasta MMDD, nombre de la temporada, casilla]
-    [1201, 1231, "Navidad", { ic: "🎅", t: "Papá Noel", ef: "noel" }],
-    [101, 106, "Navidad", { ic: "🎅", t: "Papá Noel", ef: "noel" }],
-    [107, 228, "Verano", { ic: "🏖️", t: "Verano en el deck", d: "Sol, río y limonada: el deck explota de gente y vos tenés mesa.", ef: 3 }],
-    [301, 331, "San Patricio", { ic: "☘️", t: "San Patricio", d: "Guiso irlandés, café irlandés y un ¡Sláinte! con toda la mesa.", ef: "trebol" }],
-    [401, 620, "Otoño", { ic: "🍷", t: "Otoño y Malbec", d: "Semana del Malbec: una copa al lado del horno y a seguir.", ef: 2 }],
-    [621, 920, "Invierno", { ic: "🧣", t: "Invierno junto al horno", d: "Afuera hace frío; vos te calentás al lado del horno de barro.", ef: "tira" }],
-    [921, 930, "Primavera", { ic: "🌸", t: "Llegó la primavera", d: "Llegó la primavera y el deck se llena de flores.", ef: 2 }],
-    [1001, 1031, "Halloween y Oktoberfest", { ic: "🎃", t: "¿Truco o trato?", ef: "truco" }],
-    [1101, 1130, "Primavera", { ic: "🌸", t: "Primavera en el deck", d: "Tarde de primavera en el deck, mirando el río.", ef: 2 }]
-  ];
+  // 2/12 (Marcos): las temporadas son un continuo, una detrás de otra y sin baches. Las fechas están en temporada.js
+  // (window.TEMPORADA, la misma para toda la carta); acá va la casilla de cada una. Todas pueden salir bien o mal.
+  var TEMP_CAS = {
+    navidad: ["Navidad y fiestas", { ic: "🎅", t: "Papá Noel", ef: "noel" }],
+    verano: ["Verano", { ic: "🏖️", t: "Verano en el deck", ef: "azar", bien: ["Sol, río y limonada: el deck explota de gente y vos tenés mesa.", 3], mal: ["Cuarenta grados a la sombra: te quedás tirado abajo del ventilador.", "turno"] }],
+    patricio: ["San Patricio", { ic: "☘️", t: "San Patricio", ef: "azar", bien: ["¡Sláinte! Brindis irlandés con toda la mesa: el trébol es tuyo.", "trebol"], mal: ["Te tomaste un café irlandés de más y perdiste el rumbo.", -2] }],
+    otono: ["Otoño y Malbec", { ic: "🍷", t: "Otoño y Malbec", ef: "azar", bien: ["Semana del Malbec: una copa al lado del horno y a seguir.", 2], mal: ["Se volcó la copa de Malbec en la camisa blanca.", -2] }],
+    invierno: ["Invierno", { ic: "🧣", t: "Invierno junto al horno", ef: "azar", bien: ["Afuera hace frío; vos te calentás al lado del horno de barro y tirás de nuevo.", "tira"], mal: ["Helada en el Delta: no hay quien salga de abajo de la frazada.", "turno"] }],
+    primavera: ["Primavera", { ic: "🌸", t: "Llegó la primavera", ef: "azar", bien: ["Llegó la primavera y el deck se llena de flores.", 2], mal: ["Alergia de primavera: estornudás sobre la pizza.", -2] }],
+    octubre: ["Oktoberfest y Halloween", { ic: "🎃", t: "¿Truco o trato?", ef: "truco" }],
+    deck: ["Deck y despedidas", { ic: "🥂", t: "Despedida de fin de año", ef: "azar", bien: ["Brindis de la despedida de fin de año: ¡Sláinte!", 2], mal: ["La despedida de la oficina de al lado ocupó todo el deck.", -2] }]
+  };
   function temporada() {
-    var d = new Date(), h = (d.getMonth() + 1) * 100 + d.getDate();
-    for (var i = 0; i < TEMPORADAS.length; i++) if (h >= TEMPORADAS[i][0] && h <= TEMPORADAS[i][1]) return TEMPORADAS[i];
-    return null;
+    var t = window.TEMPORADA, k = t && t.clave;
+    if (!k) { var d = new Date(), h = (d.getMonth() + 1) * 100 + d.getDate(); k = h >= 1201 || h < 107 ? "navidad" : h < 301 ? "verano" : h < 321 ? "patricio" : h < 621 ? "otono" : h < 901 ? "invierno" : h < 1001 ? "primavera" : h < 1101 ? "octubre" : "deck"; }
+    var c = TEMP_CAS[k]; return c ? [0, 0, c[0], c[1]] : null;
   }
   function climaHoy() { var c = window.CLIMA; return c && c.modo ? c : null; }
   function prepararTablero() {
@@ -182,7 +212,7 @@
     if (i === 1) return "sa"; if (i === META) return "me";
     if (q.tem) return "tm"; if (q.clima) return "cl";
     if (q.ef === "tetera" || i === 41) return "te"; if (q.ef === "hist") return "hi"; if (q.ef === "reto") return "re";
-    if (q.pl) return "pl"; if (q.ef === "trebol") return "tr";
+    if (q.pl) return "pl"; if (q.ef === "trebol") return "tr"; if (q.ef === "suerte" || q.ef === "moneda") return "su";
     if (q.malo) return "ma"; if (q.ef && q.ef.pu) return "pu";
     return "bu";
   }
@@ -209,10 +239,11 @@
     '<li>🍽️ <b>Platos de la carta</b>: las casillas con foto son platos de La Serena y casi siempre te empujan para adelante.</li>' +
     '<li>🫖 <b>Teteras</b>: de tetera en tetera y tiro porque me toca: corrés por el sendero hasta la próxima y tirás otra vez.</li>' +
     '<li>🌉 <b>Puentes</b>: cruzan a la vuelta de al lado. Los dorados te adelantan; los rojos te devuelven para afuera.</li>' +
-    '<li>❓ <b>Trivia o reto de la cabaña</b>: si acertás o cumplís el reto, ganás un trébol.</li>' +
-    '<li>🍀 <b>Tréboles</b> (hasta 3): te salvan de las casillas rojas.</li>' +
-    '<li>⭐ <b>Historias de La Serena</b>: cosas que pasaron de verdad en la cabaña.</li>' +
-    '<li>🎩 <b>Lucky</b>: el duende anda escondido en alguna casilla. El que lo encuentra se lleva dos tréboles.</li>' +
+    '<li>❓ <b>Trivia o reto de la cabaña</b>: si acertás, avanzás 2; si le errás, retrocedés 2. Si pasás el reto, perdés un turno.</li>' +
+    '<li>🍀 <b>Tréboles</b> (hasta 2, y son pocos): te salvan de las casillas rojas y de las malas noticias.</li>' +
+    '<li>⭐ <b>Historias de La Serena</b>: cosas que pasaron de verdad en la cabaña. Algunas ayudan y otras no tanto.</li>' +
+    '<li>🃏 <b>Suerte</b> y 🪙 <b>moneda al río</b>: puede tocarte algo bueno… o algo malo.</li>' +
+    '<li>🎩 <b>Lucky</b>: el duende anda escondido en alguna casilla. El que lo encuentra gana un trébol y tira de nuevo.</li>' +
     '<li>🗓️ <b>Temporada y clima</b>: una casilla cambia según la época del año, y si hoy llueve o hay sol en Tigre, el tablero también cambia.</li>' +
     '<li>🍕 <b>Llegada</b>: hay que caer justo en el ' + META + '; si te pasás, rebotás.</li>' +
     '<li>Tocá cualquier casilla para ver qué hace.</li></ul>';
@@ -265,7 +296,7 @@
       var v = sv.querySelector(".lucky"); if (v) v.remove();
       if (!lucky || !window.DUENDE || !sv.querySelector(".fichas")) return;
       var p = cen(lucky), h2 = LADO / 2;
-      sv.querySelector(".fichas").insertAdjacentHTML("beforebegin", '<g class="lucky" transform="translate(' + (p[0] - 6) + ' ' + (p[1] - h2 - 22) + ')"><g class="lk">' +
+      sv.querySelector(".fichas").insertAdjacentHTML("beforebegin", '<g class="lucky" transform="translate(' + (p[0] - 6) + ' ' + (p[1] - h2 - 22) + ')"><g class="lk"><animateTransform attributeName="transform" type="translate" values="0 0;0 0;0 5;0 -2;0 0" keyTimes="0;.6;.72;.84;1" dur="3.2s" repeatCount="indefinite"/>' +
         DUENDE.svg({ parte: "asoma", attrs: ' x="0" y="0" width="58" height="36"' }) + '</g></g>');
     }
     // ---------- dibujo del tablero ----------
@@ -278,7 +309,7 @@
         '<rect width="' + W + '" height="' + H + '" rx="26" fill="url(#oc-pasto)"/>';
       // el sendero en caracol: tierra con borde, línea punteada que avanza y flechitas entre casillas
       var d = "M" + cen(1).join(" ");
-      for (var k = 2; k <= META; k++) d += " L" + cen(k).join(" ");
+      for (var k = 2; k <= META; k++) d += " Q" + curva(k).map(function (v) { return v.toFixed(1); }).join(" ") + " " + cen(k).map(function (v) { return v.toFixed(1); }).join(" ");
       // 2/12 (Marcos): el contorno del sendero bien marcado: un borde oscuro a cada lado del camino, que entre vuelta y vuelta
       // forma una "pared" (con un hilo de pasto al medio), así se lee clarito el caracol.
       s += '<path d="' + d + '" fill="none" stroke="#3d2a12" stroke-width="96" stroke-linecap="square" stroke-linejoin="miter"/>' +
@@ -286,13 +317,19 @@
         '<path d="' + d + '" fill="none" stroke="#c9a873" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>';
       var fle = "";
       for (var i = 2; i <= META; i++) {
-        var A = cen(i - 1), B = cen(i), ang = Math.atan2(B[1] - A[1], B[0] - A[0]) * 180 / Math.PI;
-        fle += '<path d="M-5 -8 L5 0 L-5 8" transform="translate(' + ((A[0] + B[0]) / 2) + ' ' + ((A[1] + B[1]) / 2) + ') rotate(' + ang.toFixed(0) + ')"/>';
+        var A = cen(i - 1), B = cen(i), C = curva(i), ang = Math.atan2(B[1] - A[1], B[0] - A[0]) * 180 / Math.PI;
+        var mx = (A[0] + B[0]) / 4 + C[0] / 2, my = (A[1] + B[1]) / 4 + C[1] / 2; // el medio de la curvita
+        fle += '<path d="M-5 -8 L5 0 L-5 8" transform="translate(' + mx.toFixed(1) + ' ' + my.toFixed(1) + ') rotate(' + ang.toFixed(0) + ')"/>';
       }
+      // detrás de la llegada: un sol de rayos dorados que gira despacito (se dibuja antes que las casillas)
+      var mL = cen(META), rayos = "";
+      for (var r = 0; r < 16; r++) rayos += '<path d="M0 0 L' + (-9).toFixed(0) + ' -86 L9 -86 Z" transform="rotate(' + (r * 22.5) + ')"/>';
+      s += '<g transform="translate(' + mL[0] + ' ' + mL[1] + ')"><circle r="74" fill="#f3d27a" opacity=".35"><animate attributeName="r" values="66;78;66" dur="2.4s" repeatCount="indefinite"/></circle>' +
+        '<g fill="#ffe9a8" opacity=".55">' + rayos + '<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="24s" repeatCount="indefinite"/></g></g>';
       // casillas
       for (var i2 = 1; i2 < META; i2++) {
         var q = CAS[i2], p = cen(i2), tp = tipo(i2), f = q.pl && fotoP(q.pl), h2 = LADO / 2;
-        s += '<g class="ca ' + tp + '" data-i="' + i2 + '" transform="translate(' + p[0] + ' ' + p[1] + ')">' +
+        s += '<g class="ca ' + tp + '" data-i="' + i2 + '" transform="translate(' + p[0].toFixed(1) + ' ' + p[1].toFixed(1) + ') rotate(' + giro(i2) + ')">' +
           (tp === "te" ? '<rect class="brillo" x="' + (-h2 - 5) + '" y="' + (-h2 - 5) + '" width="' + (LADO + 10) + '" height="' + (LADO + 10) + '" rx="20" fill="none" stroke="#f3d27a" stroke-width="5"/>' : '') +
           '<rect x="' + (-h2) + '" y="' + (-h2) + '" width="' + LADO + '" height="' + LADO + '" rx="16" fill="' + COLOR[tp] + '" stroke="' + (tp === "ma" ? "#c0503a" : tp === "pl" || tp === "pu" ? "#b8862b" : "#fffaf0") + '" stroke-width="4"/>' +
           (f ? '<image href="' + f + '" x="' + (-h2 + 4) + '" y="' + (-h2 + 4) + '" width="' + (LADO - 8) + '" height="' + (LADO - 8) + '" clip-path="url(#oc-cl)" preserveAspectRatio="xMidYMid slice"/>'
@@ -304,11 +341,22 @@
       }
       s += '<g class="chev" fill="none" stroke="#5a3a14" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">' + fle + '</g>';
       // la llegada: el horno de barro con la pizza
+      // 2/12 (Marcos): la llegada más llamativa y apenas más grande: horno de barro con fuego que titila, humito,
+      // la pizza que asoma, chispitas y la cinta dorada de LLEGADA.
       var m = cen(META);
-      s += '<g class="ca me" data-i="' + META + '" transform="translate(' + m[0] + ' ' + m[1] + ')"><rect x="-46" y="-46" width="92" height="92" rx="18" fill="#f6e6c4" stroke="#b8862b" stroke-width="5"/>' +
-        '<path d="M-34 18 Q-34 -30 0 -32 Q34 -30 34 18 Z" fill="#b5653a"/><path d="M-36 18 H36" stroke="#7d3b20" stroke-width="5" stroke-linecap="round"/>' +
-        '<path class="boca" d="M-15 18 Q-15 -5 0 -6 Q15 -5 15 18 Z" fill="url(#oc-fuego)"/><text y="4" font-size="18" text-anchor="middle" dominant-baseline="central">🍕</text>' +
-        '<text y="34" font-size="13" font-weight="700" fill="#7d3b20" text-anchor="middle" font-family="Georgia, serif" letter-spacing="1">LLEGADA</text></g>';
+      s += '<g class="ca me" data-i="' + META + '" transform="translate(' + m[0] + ' ' + m[1] + ')">' +
+        '<rect x="-56" y="-56" width="112" height="112" rx="22" fill="#fbecc8" stroke="#b8862b" stroke-width="6"/>' +
+        '<rect x="-49" y="-49" width="98" height="98" rx="17" fill="none" stroke="#e9b949" stroke-width="2" stroke-dasharray="4 5"/>' +
+        '<g fill="none" stroke="#efe6d2" stroke-width="3.5" stroke-linecap="round" opacity=".9"><path d="M-6 -40 q-6 -6 0 -12 q6 -6 0 -12"><animate attributeName="opacity" values="0;.9;0" dur="2.2s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 4;0 -4" dur="2.2s" repeatCount="indefinite"/></path>' +
+        '<path d="M8 -42 q-6 -6 0 -12 q6 -6 0 -12"><animate attributeName="opacity" values="0;.9;0" dur="2.2s" begin="1.1s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 4;0 -4" dur="2.2s" begin="1.1s" repeatCount="indefinite"/></path></g>' +
+        '<path d="M-42 20 Q-42 -36 0 -38 Q42 -36 42 20 Z" fill="#b5653a" stroke="#7d3b20" stroke-width="3"/>' +
+        '<path d="M-30 -14 q8 -14 22 -18 M14 -30 q10 4 16 14" stroke="#cf8558" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+        '<path d="M-45 20 H45" stroke="#7d3b20" stroke-width="6" stroke-linecap="round"/>' +
+        '<path class="boca" d="M-19 20 Q-19 -8 0 -9 Q19 -8 19 20 Z" fill="url(#oc-fuego)"><animate attributeName="opacity" values="1;.7;1;.85;1" dur="1.3s" repeatCount="indefinite"/></path>' +
+        '<text y="6" font-size="24" text-anchor="middle" dominant-baseline="central">🍕<animateTransform attributeName="transform" type="translate" values="0 2;0 -3;0 2" dur="1.6s" repeatCount="indefinite"/></text>' +
+        '<g fill="#ffe08a"><circle cx="-34" cy="-40" r="3"><animate attributeName="opacity" values="0;1;0" dur="1.8s" repeatCount="indefinite"/></circle><circle cx="36" cy="-34" r="2.6"><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin=".6s" repeatCount="indefinite"/></circle><circle cx="40" cy="4" r="2.2"><animate attributeName="opacity" values="0;1;0" dur="1.8s" begin="1.2s" repeatCount="indefinite"/></circle></g>' +
+        '<path d="M-52 30 H52 L46 39 L52 48 H-52 L-46 39 Z" fill="#b8862b" stroke="#7d5a14" stroke-width="2"/>' +
+        '<text y="40" font-size="15" font-weight="700" fill="#fffaf0" text-anchor="middle" dominant-baseline="central" font-family="Georgia, serif" letter-spacing="2">LLEGADA</text></g>';
       // puentes: cruzan entre casillas pegadas de dos vueltas (dorados para adelante, rojos para atrás)
       var pts = "";
       for (var i3 = 1; i3 < META; i3++) {
@@ -322,22 +370,50 @@
       s += '<g class="puentes">' + pts + '</g><g class="fichas"></g>';
       sv.innerHTML = s;
       var g = sv.querySelector(".fichas"), h = "";
-      for (var j = 0; j < n; j++) h += '<g class="tk" data-j="' + j + '"><circle r="24" fill="' + FICHAS[j][2] + '" stroke="#fffaf0" stroke-width="4.5"/><text y="2" font-size="25" text-anchor="middle" dominant-baseline="central">' + FICHAS[j][0] + '</text></g>';
+      // 2/12 (Marcos): tótems más grandes y fáciles de encontrar: sombra, borde blanco grueso con contorno oscuro y, el que
+      // juega, un halo dorado que late (con animación SVG nativa, que en el iPhone no hace saltar la ficha).
+      for (var j = 0; j < n; j++) h += '<g class="tk" data-j="' + j + '">' +
+        '<circle class="halo" r="34" fill="none" stroke="#ffd54a" stroke-width="7" visibility="hidden"><animate attributeName="r" values="32;50" dur="1.1s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur="1.1s" repeatCount="indefinite"/></circle>' +
+        '<ellipse cx="2" cy="27" rx="25" ry="8" fill="rgba(0,0,0,.38)"/>' +
+        '<circle r="32" fill="#1d1a14"/><circle r="29" fill="#fffaf0"/><circle r="24" fill="' + FICHAS[j][2] + '"/>' +
+        '<text y="2" font-size="30" text-anchor="middle" dominant-baseline="central">' + FICHAS[j][0] + '</text></g>';
       g.innerHTML = h;
+      tkPos = {};
       dibujarLucky();
+    }
+    // Las fichas se mueven con el atributo transform del SVG y una animación en JS (antes era una transición CSS, y en el
+    // iPhone la ficha arrancaba siempre desde la esquina del tablero y se quedaba "bailando").
+    var tkPos = {}, tkAnim = {}, vuelo = {};
+    function ponTk(el, x, y, s) { el.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") scale(" + s + ")"); }
+    function moverTk(j, x, y, s) {
+      var el = sv.querySelector('.tk[data-j="' + j + '"]'); if (!el) return;
+      var a = tkPos[j];
+      cancelAnimationFrame(tkAnim[j]);
+      if (!a || (Math.abs(a[0] - x) < .5 && Math.abs(a[1] - y) < .5)) { tkPos[j] = [x, y]; ponTk(el, x, y, s); return; }
+      var dur = vuelo[j] ? 620 : 150, t0 = performance.now(), x0 = a[0], y0 = a[1], alto = vuelo[j] ? Math.min(140, Math.hypot(x - x0, y - y0) * 0.6) : 0;
+      vuelo[j] = false;
+      (function paso(now) {
+        var t = Math.min(1, (now - t0) / dur), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        var cx = x0 + (x - x0) * e, cy = y0 + (y - y0) * e - alto * 4 * t * (1 - t);
+        tkPos[j] = [cx, cy]; ponTk(el, cx, cy, alto ? s * (1 + .35 * 4 * t * (1 - t)) : s);
+        if (t < 1) tkAnim[j] = requestAnimationFrame(paso);
+      })(t0);
     }
     function pintar() {
       var grupos = {};
       for (var j = 0; j < n; j++) (grupos[pos[j]] = grupos[pos[j]] || []).push(j);
-      var off = [[0, 0], [-18, -16], [18, -16], [-18, 18], [18, 18]];
+      var off = [[0, 0], [-20, -18], [20, -18], [-20, 20], [20, 20]];
       Object.keys(grupos).forEach(function (k) {
         var js = grupos[k], p = cen(+k);
         js.forEach(function (j, idx) {
-          var o = js.length > 1 ? off[idx + 1] : off[0], el = sv.querySelector('.tk[data-j="' + j + '"]');
-          el.style.transform = "translate(" + (p[0] + o[0]) + "px," + (p[1] + o[1]) + "px)";
-          el.classList.toggle("ya", j === turno && !fin);
+          var o = js.length > 1 ? off[idx + 1] : off[0], el = sv.querySelector('.tk[data-j="' + j + '"]'), ya = j === turno && !fin;
+          if (!el) return;
+          el.querySelector(".halo").setAttribute("visibility", ya ? "visible" : "hidden");
+          moverTk(j, p[0] + o[0], p[1] + o[1] - (js.length > 1 ? 0 : 6), ya ? (js.length > 1 ? .95 : 1.12) : (js.length > 1 ? .78 : .92));
         });
       });
+      // la ficha que juega, siempre arriba de las demás
+      var tg = sv.querySelector('.tk[data-j="' + turno + '"]'); if (tg && tg.nextSibling) tg.parentNode.appendChild(tg);
       jugEl.innerHTML = pos.map(function (p, j) {
         return '<span class="' + (j === turno && !fin ? "on" : "") + '" style="--c:' + FICHAS[j][2] + '"><em>' + FICHAS[j][0] + '</em><b>' + p + '</b>' +
           '<i>' + (treb[j] ? "🍀".repeat(treb[j]) : "") + (espera[j] ? "⏸" : "") + '</i></span>';
@@ -378,8 +454,7 @@
     }
     // Cruzar un puente: la ficha vuela directo a la casilla pegada de la otra vuelta.
     function saltar(j, a, luego) {
-      var el = sv.querySelector('.tk[data-j="' + j + '"]'); if (el) el.classList.add("vuela");
-      setTimeout(function () { pos[j] = a; pintar(); setTimeout(function () { if (el) el.classList.remove("vuela"); luego(); }, 650); }, 150);
+      setTimeout(function () { vuelo[j] = true; pos[j] = a; pintar(); setTimeout(luego, 680); }, 150);
     }
     // ---------- dado: se toca (cae girando) o se agarra y se revolea (rebota dentro del tablero), como en el PEXA ----------
     function libre() { return !fin && !ocupado && !ov.classList.contains("on") && !(bot && turno === 1); }
@@ -472,19 +547,21 @@
         ov.querySelector(".mn").addEventListener("click", function () { ov.classList.remove("on"); mostrar("menu"); });
         msg.innerHTML = "🍕 ¡La pizza sale del horno!";
         if (!(bot && j === 1)) U.festejo();
+        // si jugás contra la casa y ganás, queda en el historial (solo si te anotaste como jugador)
+        if (bot && j === 0 && window.HISTORIAL) HISTORIAL.gano("oca", tir[j] + " tiradas", "La casa");
         return;
       }
       // Lucky: el que cae en su casilla lo encuentra y se lleva dos tréboles (y Lucky desaparece del tablero).
       if (p === lucky) {
         lucky = 0; luckyDe = j; dibujarLucky();
-        var antes = treb[j]; treb[j] = Math.min(MAXT, treb[j] + 2);
+        var antes = treb[j]; treb[j] = Math.min(MAXT, treb[j] + 1);
         ov.innerHTML = '<div class="tj tr"><span class="cs">Casilla ' + p + ' · ' + FICHAS[j][0] + ' ' + nombre(j) + '</span>' +
           (window.DUENDE ? '<div class="lkg">' + DUENDE.svg({ cara: "guino", boca: "trebol" }) + '</div>' : '<i>🎩</i>') +
           '<h4>¡Encontraste a Lucky!</h4><p>El duende de la cabaña estaba escondido acá. Te guiña un ojo y te deja su suerte.</p><b>' +
-          (treb[j] - antes ? "Ganás " + (treb[j] - antes) + (treb[j] - antes > 1 ? " tréboles" : " trébol") + " 🍀." : "Ya tenías 3 tréboles: igual, ¡qué suerte!") + '</b>' +
+          (treb[j] - antes ? "Ganás un trébol 🍀 y tirás de nuevo." : "Ya tenías " + MAXT + " tréboles: tirás de nuevo.") + '</b>' +
           (bot && j === 1 ? '' : '<button type="button" class="ok">¡Gracias, Lucky!</button>') + '</div>';
         ov.classList.add("on");
-        var listo = false, sigue = function () { if (listo) return; listo = true; ov.classList.remove("on"); fin_(j, false); };
+        var listo = false, sigue = function () { if (listo) return; listo = true; ov.classList.remove("on"); fin_(j, true); };
         if (bot && j === 1) setTimeout(sigue, 2400); else ov.querySelector(".ok").addEventListener("click", sigue);
         return;
       }
@@ -499,11 +576,17 @@
         if (Math.random() < 0.5) { ef = "trebol"; texto = "¡Trato! Te dan un caramelo y un trébol."; }
         else { ef = -2; texto = "¡Truco! Un fantasma en el deck te hace volver corriendo."; }
       }
-      if (ef === "hist") { var h = HISTORIAS[Math.floor(Math.random() * HISTORIAS.length)]; ef = h[1]; titulo = "Historias de La Serena"; texto = h[0]; }
+      if (ef === "azar") { var az = Math.random() < 0.5 ? q.bien : q.mal; ef = az[1]; texto = az[0]; }
+      if (ef === "moneda") {
+        if (Math.random() < 0.5) { ef = 3; titulo = "Moneda al río: ¡cara!"; texto = "La moneda cayó de cara y el deseo se cumple."; }
+        else { ef = -3; titulo = "Moneda al río: cruz"; texto = "Salió cruz y la moneda se la llevó la corriente."; }
+      }
+      if (ef === "suerte") { var su = saca("suerte", SUERTE); ef = su[1]; titulo = "Suerte de la cabaña"; texto = su[0]; }
+      if (ef === "hist") { var h = saca("hist", HISTORIAS); ef = h[1]; titulo = "Historias de La Serena"; texto = h[0]; }
       if (ef === "tetera") { var prox = TETERAS[TETERAS.indexOf(p) + 1]; ef = { a: prox, tira: 1 }; corre = true; titulo = "Tetera"; texto = "De tetera en tetera y tiro porque me toca: corrés por el sendero hasta la " + prox + "."; }
       if (ef === "reto") return Math.random() < 0.68 ? trivia(j, q) : reto(j, q);
-      var malo = q.malo || ef === "turno" || (typeof ef === "number" && ef < 0);
-      if (malo && treb[j] > 0) {
+      var malo = q.malo || ef === "turno" || ef === "pierdeT" || (typeof ef === "number" && ef < 0);
+      if (malo && treb[j] > 0 && ef !== "pierdeT") {
         treb[j]--;
         return tarjeta(j, q, titulo, texto, "¡Usaste un trébol 🍀 y te salvaste!", function () { fin_(j, false); });
       }
@@ -568,33 +651,53 @@
         rr(ox + c2[0] * cw + 7, oy + c2[1] * cw + 7, cw - 14, cw - 14, 6); x.fill();
       }
       var mc = GRID[META]; x.beginPath(); x.arc(ox + mc[0] * cw + cw / 2, oy + mc[1] * cw + cw / 2, 19, 0, Math.PI * 2); x.fillStyle = FICHAS[j][2]; x.fill(); x.lineWidth = 4; x.strokeStyle = "#fffaf0"; x.stroke();
-      txt("Jugalo en la carta de La Serena", 540, 1720, "italic 400 40px Georgia, serif", "#f3d27a");
-      txt("Av. Victorica 708 · Tigre · @laserenadelrio", 540, 1782, "600 34px 'Segoe UI', system-ui, sans-serif", "#f6f0e4");
+      txt("¿Te animás a ganarme? Jugalo en la carta", 540, 1700, "italic 400 40px Georgia, serif", "#f3d27a");
+      txt("laserenadelrio.github.io", 540, 1760, "600 36px 'Segoe UI', system-ui, sans-serif", "#f6f0e4");
+      txt("Av. Victorica 708 · Tigre · @laserenadelrio", 540, 1812, "400 30px 'Segoe UI', system-ui, sans-serif", "#c9b98f");
       cv.toBlob(function (b) {
         if (!b) return;
         var nombreArch = "la-serena-gane-el-juego-de-la-tetera.png", f = null;
         try { f = new File([b], nombreArch, { type: "image/png" }); } catch (e) {}
         if (f && navigator.canShare && navigator.canShare({ files: [f] })) {
-          navigator.share({ files: [f], text: "¡Gané El Juego de la Tetera en @laserenadelrio! 🍕" }).catch(function () {});
+          // 2/12 (Marcos): el texto que acompaña la imagen (en WhatsApp) invita a jugar y trae el link directo al juego.
+          navigator.share({ files: [f], text: TEXTO_COMPARTIR }).catch(function () {});
         } else {
           var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = nombreArch; document.body.appendChild(a); a.click(); a.remove();
         }
       }, "image/png");
     }
     window._ocaCompartir = compartir; // (para probarla)
-    function premio(j) { if (treb[j] < MAXT) { treb[j]++; return "Ganás un trébol 🍀."; } return "Ya tenés 3 tréboles: avanzás 2."; }
+    // 2/12 (Marcos): los tréboles salían muy fácil. Ahora acertar la trivia o cumplir el reto te hace avanzar 2,
+    // y errarle te hace retroceder 2 (un trébol te salva).
+    function premio(j) { return "Avanzás 2."; }
+    // Mazos: cada pregunta, reto, historia o carta sale una sola vez hasta que se terminan, y recién ahí se mezclan de nuevo
+    // (sin repetir la última). Así no aparece dos veces seguidas la misma pregunta.
+    var MAZOS = {};
+    function saca(k, lista) {
+      var m = MAZOS[k];
+      if (!m || !m.c.length) {
+        var c = lista.map(function (x, i) { return i; });
+        for (var i = c.length - 1; i > 0; i--) { var r = Math.floor(Math.random() * (i + 1)), t = c[i]; c[i] = c[r]; c[r] = t; }
+        if (m && c.length > 1 && c[c.length - 1] === m.u) { var t2 = c[0]; c[0] = c[c.length - 1]; c[c.length - 1] = t2; }
+        m = MAZOS[k] = { c: c, u: m ? m.u : -1 };
+      }
+      m.u = m.c.pop(); return lista[m.u];
+    }
     function trivia(j, q) {
-      var t = TRIVIA[Math.floor(Math.random() * TRIVIA.length)], esBot = bot && j === 1;
+      var t = saca("trivia", TRIVIA), esBot = bot && j === 1;
       var ops = t[1].map(function (o, i) { return '<button type="button" class="op" data-k="' + i + '">' + o + '</button>'; }).join("");
       tarjeta(j, q, "Trivia de la cabaña", t[0], "", function () {}, '<div class="ops">' + ops + '</div>');
       function responder(k) {
         ov.querySelectorAll(".op").forEach(function (b) { b.disabled = true; var kk = +b.getAttribute("data-k"); b.classList.toggle("bien", kk === t[2]); b.classList.toggle("mal", kk === k && k !== t[2]); });
-        var bien = k === t[2], tx = bien ? "¡Correcto! " + premio(j) : "¡No! Era: " + t[1][t[2]] + ".";
+        var bien = k === t[2], salva = !bien && treb[j] > 0;
+        if (salva) treb[j]--;
+        var tx = bien ? "¡Correcto! Avanzás 2." : "¡No! Era: " + t[1][t[2]] + ". " + (salva ? "Usaste un trébol 🍀 y te salvaste." : "Retrocedés 2.");
         var tj = ov.querySelector(".tj"); tj.insertAdjacentHTML("beforeend", '<b>' + tx + '</b>' + (esBot ? '' : '<button type="button" class="ok">Seguir</button>'));
         var hecho = false;
         function ok() {
           if (hecho) return; hecho = true; ov.classList.remove("on");
-          if (bien && tx.indexOf("avanzás 2") > -1) return mover(j, Math.min(META - 1, pos[j] + 2), function () { fin_(j, false); });
+          if (bien) return mover(j, Math.min(META - 1, pos[j] + 2), function () { fin_(j, false); });
+          if (!salva) return mover(j, Math.max(1, pos[j] - 2), function () { fin_(j, false); });
           fin_(j, false);
         }
         if (esBot) setTimeout(ok, 2000); else tj.querySelector(".ok").addEventListener("click", ok);
@@ -603,15 +706,14 @@
       else ov.querySelectorAll(".op").forEach(function (b) { b.addEventListener("click", function () { responder(+b.getAttribute("data-k")); }); });
     }
     function reto(j, q) {
-      var r = RETOS[Math.floor(Math.random() * RETOS.length)], esBot = bot && j === 1;
-      if (esBot) return tarjeta(j, q, "Reto de la cabaña", "La casa no puede brindar… ¡pero brinda igual! ¡Sláinte! 🍀", premio(j), function () { fin_(j, false); });
-      tarjeta(j, q, "Reto de la cabaña", r, "", function () {}, '<div class="bt2"><button type="button" class="ok si">¡Hecho! 🍀</button><button type="button" class="ok2 no">Paso</button></div>');
+      var r = saca("reto", RETOS), esBot = bot && j === 1;
+      if (esBot) return tarjeta(j, q, "Reto de la cabaña", "La casa no puede brindar… ¡pero brinda igual! ¡Sláinte! 🍀", "Avanza 2.", function () { mover(j, Math.min(META - 1, pos[j] + 2), function () { fin_(j, false); }); });
+      tarjeta(j, q, "Reto de la cabaña", r, "Si lo cumplís, avanzás 2. Si pasás, perdés un turno.", function () {}, '<div class="bt2"><button type="button" class="ok si">¡Hecho!</button><button type="button" class="ok2 no">Paso</button></div>');
       ov.querySelector(".si").addEventListener("click", function () {
-        var tx = premio(j); ov.classList.remove("on"); msg.innerHTML = FICHAS[j][0] + " " + nombre(j) + " cumplió el reto. " + tx;
-        if (tx.indexOf("avanzás 2") > -1) return mover(j, Math.min(META - 1, pos[j] + 2), function () { fin_(j, false); });
-        fin_(j, false);
+        ov.classList.remove("on"); msg.innerHTML = FICHAS[j][0] + " " + nombre(j) + " cumplió el reto y avanza 2.";
+        mover(j, Math.min(META - 1, pos[j] + 2), function () { fin_(j, false); });
       });
-      ov.querySelector(".no").addEventListener("click", function () { ov.classList.remove("on"); msg.innerHTML = FICHAS[j][0] + " " + nombre(j) + " pasó el reto."; fin_(j, false); });
+      ov.querySelector(".no").addEventListener("click", function () { ov.classList.remove("on"); espera[j] = 1; msg.innerHTML = FICHAS[j][0] + " " + nombre(j) + " pasó el reto y pierde un turno."; fin_(j, false); });
     }
     function fin_(j, otra) {
       ocupado = false;
@@ -630,7 +732,10 @@
       var g = e.target.closest(".ca"); if (!g || ocupado || ov.classList.contains("on")) return;
       var i = +g.getAttribute("data-i"), q = CAS[i], ef = q.ef, d = q.d || (q.v ? q.v[0] : "");
       if (ef === "hist") d = "Sacás una historia de algo que pasó de verdad en La Serena.";
-      if (ef === "reto") d = "Te toca una trivia o un reto de la cabaña: si acertás o lo cumplís, ganás un trébol.";
+      if (ef === "reto") d = "Te toca una trivia o un reto de la cabaña: si acertás o lo cumplís, avanzás 2.";
+      if (ef === "azar") d = "Temporada de " + (temporada() || [0, 0, ""])[2] + ": puede tocarte algo bueno o algo malo.";
+      if (ef === "noel") d = "Papá Noel puede dejarte un trébol bajo el arbolito… o comerse tu porción.";
+      if (ef === "truco") d = "¿Truco o trato? Puede tocarte un trébol o un susto.";
       if (ef === "tetera") d = "De tetera en tetera y tiro porque me toca: corrés hasta la " + TETERAS[TETERAS.indexOf(i) + 1] + " y tirás de nuevo.";
       var e2 = ef === "chacal" || ef === "hist" || ef === "tetera" || ef === "reto" ? "" : ef === "caipi" ? "Todos los demás retroceden 2." : efTexto(ef);
       msg.innerHTML = q.ic + " <b>" + i + " · " + q.t + "</b>: " + d + (e2 ? " " + e2 : "") + (q.malo ? " <i>(un trébol te salva)</i>" : "");
@@ -661,8 +766,6 @@
     ".oc3 .vsc { margin-top: 8px; font-size: 13px; color: var(--gris); }",
     ".oc3 .clm { margin: 10px auto 0; max-width: 340px; font-size: 13px; line-height: 1.4; background: #fff3d6; border-radius: 12px; padding: 8px 10px; text-align: left; }",
     ".oc3 .clm div + div { margin-top: 3px; }",
-    ".oc3 .tsv .lucky .lk { animation: oc3Lk 3.2s ease-in-out infinite; }",
-    "@keyframes oc3Lk { 0%, 60%, 100% { transform: translateY(0); } 72% { transform: translateY(5px); } 84% { transform: translateY(-2px); } }",
     ".oc3 .tj .lkg svg { width: 110px; height: 110px; display: block; margin: 4px auto 0; }",
     ".oc3 .tj button.sh { display: block; margin: 10px auto 0; background: linear-gradient(180deg, #d9a640, var(--oro)); color: #1d2e22; }",
     ".oc3 .tj .shx { display: block; margin-top: 4px; font-size: 12px; color: var(--gris); }",
@@ -687,17 +790,12 @@
     ".oc3 .tab { position: relative; }",
     ".oc3 .tsv { width: 100%; height: 100%; display: block; }",
     ".oc3 .tsv .ca { cursor: pointer; }",
+    ".oc3 .tsv .tk { pointer-events: none; }",
     ".oc3 .tsv .ca.te .brillo { animation: oc3Br 1.8s ease-in-out infinite; }",
     "@keyframes oc3Br { 50% { opacity: .25; } }",
     ".oc3 .tsv .pu { stroke-dasharray: 12 9; animation: oc3Pu 1s linear infinite; }",
     ".oc3 .tsv .pu.ad { stroke: #e9b949; } .oc3 .tsv .pu.at { stroke: #e0664d; }",
     "@keyframes oc3Pu { to { stroke-dashoffset: -21; } }",
-    ".oc3 .tsv .boca { animation: oc3Fu 1.4s ease-in-out infinite; }",
-    "@keyframes oc3Fu { 50% { opacity: .75; } }",
-    ".oc3 .tsv .tk { transition: transform .14s linear; filter: drop-shadow(0 3px 3px rgba(0,0,0,.45)); }",
-    ".oc3 .tsv .tk.vuela { transition: transform .6s cubic-bezier(.4,-0.4,.4,1.4); }",
-    ".oc3 .tsv .tk.ya circle { animation: oc3Tk .8s ease-in-out infinite; }",
-    "@keyframes oc3Tk { 50% { stroke: #f3d27a; stroke-width: 8; } }",
     ".oc3 .msg { font-size: 13.5px; line-height: 1.3; min-height: 2.6em; margin-top: 4px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }",
     ".oc3 .bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 8px; padding: 4px 0 6px; }",
     ".oc3 .bar .b-ayu, .oc3 .bar .b-men { font: inherit; font-size: 13px; font-weight: 700; color: var(--verde); background: #fffaf0; border: 1.5px solid var(--verde); border-radius: 12px; padding: 8px 6px; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; }",
@@ -713,7 +811,7 @@
     ".oc3 .ocv { position: absolute; inset: 0; z-index: 7; display: none; align-items: center; justify-content: center; background: rgba(20,32,24,.5); border-radius: 16px; }",
     ".oc3 .ocv.on { display: flex; }",
     ".oc3 .tj { width: 88%; max-height: 96%; overflow-y: auto; background: #fffaf0; border-radius: 16px; padding: 12px 14px 14px; text-align: center; box-shadow: 0 10px 28px rgba(0,0,0,.4); animation: pone .3s ease-out; border-top: 8px solid var(--verde); }",
-    ".oc3 .tj.ma { border-top-color: #c0503a; } .oc3 .tj.te, .oc3 .tj.me, .oc3 .tj.pl, .oc3 .tj.pu { border-top-color: var(--oro); } .oc3 .tj.tr { border-top-color: #6aa55a; } .oc3 .tj.hi { border-top-color: #e9b949; } .oc3 .tj.re { border-top-color: #4a7a8c; }",
+    ".oc3 .tj.su { border-top-color: #8a6bb0; } .oc3 .tj.ma { border-top-color: #c0503a; } .oc3 .tj.te, .oc3 .tj.me, .oc3 .tj.pl, .oc3 .tj.pu { border-top-color: var(--oro); } .oc3 .tj.tr { border-top-color: #6aa55a; } .oc3 .tj.hi { border-top-color: #e9b949; } .oc3 .tj.re { border-top-color: #4a7a8c; }",
     ".oc3 .tj .cs { display: block; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--gris); font-weight: 700; }",
     ".oc3 .tj > i { display: block; font-style: normal; font-size: 34px; line-height: 1.1; margin-top: 4px; }",
     ".oc3 .tj img.ft { width: 96px; height: 96px; border-radius: 18px; object-fit: cover; display: block; margin: 6px auto 0; box-shadow: 0 0 0 4px var(--oro); }",
