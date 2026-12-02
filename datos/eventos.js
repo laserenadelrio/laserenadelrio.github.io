@@ -59,7 +59,7 @@ var EVENTOS = [
 var ABRIMOS = ["2026-11-09", "2026-11-23", "2026-12-07", "2026-12-28"];
 // Horarios especiales para el cartelito "Abierto ahora" de la portada: [abre, cierra] en horas (25 = la 01 h del día siguiente).
 // 2/12: se cierra a las 20 h por la crecida (Marcos). 8/12: feriado, hasta las 00 h (como en Google Maps).
-var HORARIOS = { "2026-12-02": [10, 20], "2026-12-08": [10, 24] };
+var HORARIOS = { "2026-12-02": [10, 17], "2026-12-08": [10, 24] };
 var CERRAMOS = ["2026-11-10", "2026-11-24", "2026-12-09", "2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"];
 
 // La semana fija: va en "Se viene", una columna por día. "desde": si todavía no arrancó, se muestra la fecha de estreno.
