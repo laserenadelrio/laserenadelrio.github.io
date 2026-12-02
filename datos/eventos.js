@@ -57,6 +57,9 @@ var EVENTOS = [
 
 // Para el calendario: lunes feriados en los que abrimos y días que cerramos (el franco después del feriado).
 var ABRIMOS = ["2026-11-09", "2026-11-23", "2026-12-07", "2026-12-28"];
+// Horarios especiales para el cartelito "Abierto ahora" de la portada: [abre, cierra] en horas (25 = la 01 h del día siguiente).
+// 2/12: se cierra a las 20 h por la crecida (Marcos). 8/12: feriado, hasta las 00 h (como en Google Maps).
+var HORARIOS = { "2026-12-02": [10, 20], "2026-12-08": [10, 24] };
 var CERRAMOS = ["2026-11-10", "2026-11-24", "2026-12-09", "2026-12-24", "2026-12-25", "2026-12-31", "2027-01-01"];
 
 // La semana fija: va en "Se viene", una columna por día. "desde": si todavía no arrancó, se muestra la fecha de estreno.
@@ -85,7 +88,8 @@ var CLUB = {
     { ic: "☕", t: "Café, té o limonada de cortesía", s: "En cada visita, cuando el socio consume $25.000 (el mínimo puede actualizarse)." },
     { ic: "🌧", t: "Cartón Sudestada", s: "Te damos un cartoncito para sellar: los días de lluvia, un sello y un pastelito por visita con consumo. Al quinto sello, pizza + Heineken de litro." },
     { ic: "🎂", t: "Tu cumple en La Serena", s: "Postre con vela de regalo la semana de tu cumpleaños, con consumo en la mesa." },
-    { ic: "🃏", t: "Primero en la Copa", s: "Prioridad para anotarte en el Torneo Bimestral de Truco." }
+    // 2/12 (Marcos): reemplaza a "Primero en la Copa" (la Copa todavía no se organizó).
+    { ic: "🏆", t: "Ranking de Socios Jugadores", s: "Acceso al ranking del Jueves de Juegos: cada partida oficial que ganás suma un punto. Solo lo ven los socios.", hub: "juegos" }
   ],
   wa: "¡Hola! Quiero hacerme socio del Club La Serena. Mi nombre es: "
 };
