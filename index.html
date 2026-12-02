@@ -16,7 +16,7 @@
   .serif { font-family: Georgia, "Times New Roman", serif; }
 
   header { background: var(--verde); color: var(--papel); text-align: center; padding: 24px 16px 20px; }
-  header svg { display: block; margin: 0 auto 8px; }
+  header > svg { display: block; margin: 0 auto 8px; }
   header h1 { font-family: Georgia, serif; font-weight: 400; font-size: 34px; letter-spacing: 0.22em; }
   header .hb { font-family: Georgia, serif; letter-spacing: 0.34em; font-size: 12px; color: var(--oro); text-transform: uppercase; margin-top: 4px; }
   header .lema { font-family: Georgia, serif; font-style: italic; color: #d9c79f; font-size: 15px; margin-top: 8px; }
@@ -27,13 +27,50 @@
   .hoja .petg figure { margin: 0; border-radius: 12px; overflow: hidden; background: #ece2cd; position: relative; }
   .hoja .petg img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
   .hoja .petg figcaption { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(31,58,43,.82); color: var(--papel); font-size: 12px; padding: 4px 6px; text-align: center; }
-  header .acc { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px auto 0; max-width: 420px; }
-  header .acc a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; color: var(--papel); text-decoration: none; border: 1px solid rgba(246,240,228,.4); border-radius: 12px; padding: 9px 4px 8px; font-size: 13.5px; line-height: 1.2; font-weight: 600; }
-  header .acc a svg { width: 24px; height: 24px; display: block; }
-  header .acc a.oro { background: var(--oro); border-color: var(--oro); color: #1d2e22; }
-  header .acc a.soc { border-color: var(--oro); }
-  header .acc a.soc svg { color: var(--oro); }
-
+  /* 2/12 (Marcos): la carta es el hub de La Serena. Abre con la portada verde a pantalla completa (sin bajar):
+     links que llevan afuera, Nuestra Carta en el medio y abajo Club, Calendario y Juegos.
+     Cada botón abre su panel pegado a él, como una extensión del botón; tocándolo de nuevo se cierra. */
+  header { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 18px 14px 20px; }
+  header > svg { width: clamp(50px, 8vh, 70px); height: auto; }
+  header h1 { font-size: clamp(28px, 4.6vh, 34px); }
+  header .estado { display: inline-flex; align-self: center; align-items: center; gap: 7px; margin-top: 8px; font-size: 13px; color: #e8dcc2; }
+  header .estado:empty { display: none; }
+  header .estado i { width: 9px; height: 9px; border-radius: 50%; background: #7bd389; box-shadow: 0 0 0 3px rgba(123,211,137,.22); animation: latidoE 2.2s ease-in-out infinite; }
+  header .estado.cerrado i { background: #e08a6e; box-shadow: 0 0 0 3px rgba(224,138,110,.2); animation: none; }
+  @keyframes latidoE { 50% { box-shadow: 0 0 0 6px rgba(123,211,137,0); } }
+  header .acc { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: clamp(10px, 2.2vh, 18px) 0 0; }
+  header .acc a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; color: var(--papel); text-decoration: none; border: 1px solid rgba(246,240,228,.4); border-radius: 12px; padding: 8px 2px 7px; font-size: 12.5px; line-height: 1.15; font-weight: 600; min-height: 64px; }
+  header .acc a svg { width: 22px; height: 22px; display: block; margin: 0; flex: none; }
+  header .hubb button, header .nuestra { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  header .nuestra { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; margin: clamp(10px, 2vh, 16px) 0 0; background: var(--oro); color: #1d2e22; border: 0; border-radius: 16px; padding: clamp(14px, 2.6vh, 20px) 10px; font-family: Georgia, serif; font-size: 22px; letter-spacing: .06em; box-shadow: 0 3px 0 #8a6420; transition: transform .15s, border-radius .2s, background .2s; position: relative; z-index: 1; }
+  header .nuestra svg { width: 28px; height: 28px; flex: none; margin: 0; }
+  header .nuestra .fl { font-family: "Segoe UI", sans-serif; font-size: 15px; transition: transform .25s; }
+  header .nuestra.on { background: var(--papel); color: var(--verde); border-radius: 16px 16px 0 0; box-shadow: none; }
+  header .nuestra.on svg { color: var(--oro); }
+  header .nuestra.on .fl { transform: rotate(180deg); }
+  header .hubb { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: clamp(10px, 2vh, 16px) 0 0; }
+  header .hubb button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--papel); background: rgba(184,134,43,.14); border: 1.5px solid var(--oro); border-radius: 14px; padding: 12px 4px 10px; font-size: 14px; font-weight: 600; line-height: 1.15; transition: background .2s, color .2s; position: relative; z-index: 1; }
+  header .hubb button svg { width: 30px; height: 30px; display: block; color: var(--oro); margin: 0; }
+  header .hubb button:active, header .nuestra:active { transform: scale(.98); }
+  /* el botón abierto se estira hacia abajo y se pega a su panel */
+  header .hubb button.on { background: var(--papel); color: var(--verde); border-color: var(--papel); border-radius: 14px 14px 0 0; padding-bottom: 20px; margin-bottom: -10px; }
+  header a.pfr { position: absolute; right: 12px; top: 12px; z-index: 5; width: 44px; height: 44px; border-radius: 50%; background: var(--papel); color: var(--verde); display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,.3); border: 2px solid var(--oro); text-decoration: none; }
+  header a.pfr svg { width: 24px; height: 24px; display: block; margin: 0; }
+  header a.pfr::after { content: "Pet friendly"; position: absolute; top: 100%; margin-top: 3px; font-size: 9.5px; color: #d9c79f; white-space: nowrap; letter-spacing: .02em; }
+  header.conArbol a.pfr { top: 92px; }
+  .hubp { display: none; text-align: left; color: var(--tinta); background: var(--papel); }
+  .hubp.on { display: block; animation: fundido .3s ease-out both; }
+  @keyframes fundido { from { opacity: 0; } }
+  #nuestra-carta { border-radius: 0 0 16px 16px; padding-bottom: 6px; }
+  #nuestra-carta main { padding: 0 12px 6px; }
+  #nuestra-carta .barra { border-radius: 0; }
+  #nuestra-carta .leyenda { margin: 10px 12px 6px; padding-top: 10px; border-top: 1px solid var(--linea); font-size: 12.5px; line-height: 1.5; color: var(--gris); text-align: center; }
+  #hub .hubp { border-radius: 14px; padding: 4px 12px 14px; }
+  #hub.p0 .hubp { border-top-left-radius: 0; }
+  #hub.p2 .hubp { border-top-right-radius: 0; }
+  #hub section { padding-top: 4px; }
+  .hubp.on .jhero { animation: aparece .4s ease-out both; }
+  .hubp.on .jcard { animation: aparece .45s ease-out both; animation-delay: calc(80ms + var(--i) * 60ms); }
   .barra { position: sticky; top: 0; z-index: 3; background: var(--papel); border-bottom: 1px solid var(--linea); }
   .buscar { padding: 10px 16px; }
   .buscar input { width: 100%; font: inherit; font-size: 16px; padding: 9px 14px; border: 1px solid var(--linea); border-radius: 999px; background: var(--crema2); color: var(--tinta); outline: none; }
@@ -501,26 +538,36 @@
   <h1>LA SERENA</h1>
   <div class="hb">Horno de barro</div>
   <div class="lema">La cabaña junto al río</div>
-  <!-- Botones de arriba (29/11: se suman Pet friendly, que abre una hoja con detalles y fotos, el Canal de WhatsApp e Instagram) -->
+  <div class="estado" id="estado"></div>
+  <!-- 2/12 (Marcos): la carta es el hub de La Serena y abre con la portada verde a pantalla completa.
+       Pet friendly va redondito, con la huellita. Arriba, los links que llevan a otras páginas (Reservas, Canal, Instagram, Cómo llegar);
+       en el medio, Nuestra Carta; abajo, Club, Calendario y Juegos. Cada botón abre su panel pegado a él, como una extensión, y se cierra tocándolo de nuevo.
+       La carta de vinos se abre desde la categoría Vinos. -->
+  <a class="pfr" href="#pet-friendly" aria-label="Somos pet friendly"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="10" cy="5.8" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="5.8" rx="2.2" ry="2.8"/><ellipse cx="18.4" cy="10" rx="2.2" ry="2.8"/><path d="M12.2 11c-2.6 0-5.8 3.6-5.8 6.3 0 1.8 1.4 2.7 3 2.7 1.1 0 1.8-.5 2.8-.5s1.7.5 2.8.5c1.6 0 3-.9 3-2.7 0-2.7-3.2-6.3-5.8-6.3z"/></svg></a>
+  <div id="avisos"></div>
   <div class="acc">
-    <a class="oro" href="vinos/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M10 2h4v4.5l1.6 2.6c.3.5.4 1 .4 1.5V21a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V10.6c0-.5.1-1 .4-1.5L10 6.5z"/><path d="M8 13h8v5H8z"/></svg>Carta de vinos</a>
     <a href="https://wa.me/5491153349375?text=%C2%A1Hola!%20Quiero%20reservar%20una%20mesa."><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M21.5 16.4v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 2.6 4.7 2 2 0 0 1 4.6 2.5h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.6 10.3a16 16 0 0 0 5.1 5.1l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Reservas</a>
-    <a class="soc" href="#club"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8.6" cy="8.6" r="3.9"/><circle cx="15.4" cy="8.6" r="3.9"/><circle cx="8.6" cy="15.4" r="3.9"/><circle cx="15.4" cy="15.4" r="3.9"/><path d="M13.2 13.2c2 2.6 3.6 5.6 4.3 8.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Club La Serena</a>
-    <a class="pf" href="#pet-friendly"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="6" cy="10" rx="2.2" ry="2.8"/><ellipse cx="10" cy="5.8" rx="2.2" ry="2.8"/><ellipse cx="14.5" cy="5.8" rx="2.2" ry="2.8"/><ellipse cx="18.4" cy="10" rx="2.2" ry="2.8"/><path d="M12.2 11c-2.6 0-5.8 3.6-5.8 6.3 0 1.8 1.4 2.7 3 2.7 1.1 0 1.8-.5 2.8-.5s1.7.5 2.8.5c1.6 0 3-.9 3-2.7 0-2.7-3.2-6.3-5.8-6.3z"/></svg>Pet friendly</a>
     <a href="https://whatsapp.com/channel/0029Vb9djBYDjiOZkeMTCH1S" id="btnCanal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Canal de WhatsApp</a>
     <a href="https://instagram.com/laserenadelrio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram</a>
+    <a href="https://g.page/r/CQ9DtrWkzZs1EAE"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 21.5s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9.5" r="2.6"/></svg>Cómo llegar</a>
   </div>
+  <button type="button" class="nuestra" data-hub="nuestra-carta" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="6.5"/><circle cx="12" cy="13" r="3.6"/><path d="M2.5 4v5.5a2 2 0 0 0 2 2M4.5 4v16M21 4c-1.6 1.2-2.4 3-2.4 5.5v2.5h2.4V20"/></svg>Nuestra Carta<span class="fl">▾</span></button>
+  <div id="nuestra-carta" class="hubp">
+    <div class="barra"><div class="buscar"><input id="q" type="search" placeholder="Buscar en la carta…" aria-label="Buscar en la carta"></div></div>
+    <main id="carta"></main>
+    <p class="vacio" id="vacio">No encontramos nada con esa búsqueda.</p>
+    <div class="leyenda"><span class="stc" style="margin:0">*</span> Sin TACC en sus ingredientes. En nuestra cocina se trabaja con harinas, por eso no podemos asegurar que no haya contaminación cruzada.<br>
+      <span style="color:var(--oro)">★</span> Los preferidos de la casa.</div>
+  </div>
+  <div class="hubb">
+    <button type="button" data-hub="club"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8.6" cy="8.6" r="3.9"/><circle cx="15.4" cy="8.6" r="3.9"/><circle cx="8.6" cy="15.4" r="3.9"/><circle cx="15.4" cy="15.4" r="3.9"/><path d="M13.2 13.2c2 2.6 3.6 5.6 4.3 8.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Club<br>La Serena</button>
+    <button type="button" data-hub="se-viene"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="8" cy="14.5" r="1.1" fill="currentColor"/><circle cx="12" cy="14.5" r="1.1" fill="currentColor"/><circle cx="16" cy="14.5" r="1.1" fill="currentColor"/><circle cx="8" cy="18" r="1.1" fill="currentColor"/></svg>Calendario</button>
+    <button type="button" data-hub="juegos"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-12 9 14)"><rect x="2.5" y="8" width="12" height="12" rx="2.8" fill="currentColor"/><g fill="#23402e"><circle cx="5.8" cy="11.3" r="1.2"/><circle cx="8.5" cy="14" r="1.2"/><circle cx="11.2" cy="16.7" r="1.2"/></g></g><g transform="rotate(14 16 9)"><rect x="10.5" y="3" width="11" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="13.6" cy="6.1" r="1.1" fill="currentColor"/><circle cx="18.4" cy="10.9" r="1.1" fill="currentColor"/><circle cx="18.4" cy="6.1" r="1.1" fill="currentColor"/><circle cx="13.6" cy="10.9" r="1.1" fill="currentColor"/></g></svg>Juegos</button>
+  </div>
+  <div id="hub"></div>
 </header>
-<div class="barra">
-  <div class="buscar"><input id="q" type="search" placeholder="Buscar en la carta…" aria-label="Buscar en la carta"></div>
-</div>
-<main id="carta"></main>
-<p class="vacio" id="vacio">No encontramos nada con esa búsqueda.</p>
 <footer>
   <div class="sl">¡Gracias por venir!</div>
-  <span class="stc" style="margin:0">*</span> Sin TACC en sus ingredientes. En nuestra cocina se trabaja con harinas, por eso no podemos asegurar que no haya contaminación cruzada.<br>
-  <span style="color:var(--oro)">★</span> Los preferidos de la casa.<br>
-  🐾 Somos pet friendly: tu mascota es bienvenida en toda la cabaña y le damos un bowlcito con agua.<br><br>
   Martes a domingo de 10 a 01 h · cocina hasta las 00:30<br>Lunes cerrado, salvo feriados<br>
   Av. Victorica 708, Tigre · <a href="https://instagram.com/laserenadelrio">@laserenadelrio</a><br>
   Reservas y takeaway: <a href="https://wa.me/5491153349375">+54 9 11 5334-9375</a>
@@ -624,7 +671,7 @@
 
   var html = "";
   // Ícono de cada categoría (por palabra del título; el orden importa: "ensaladas" antes que "saladas").
-  var ICONOS = [["JUEGOS", "🎲"], ["SE VIENE", "📅"], ["PROMO", "🏷️"], ["CLUB", "☘️"], ["ENTRADA", "🧀"], ["PRINCIPAL", "🍖"], ["PASTA", "🍝"], ["PIZZA", "🍕"],
+  var ICONOS = [["JUEGOS", "🎲"], ["SE VIENE", "📅"], ["CALENDARIO", "📅"], ["RISOTTO", "🍚"], ["CALZON", "🫓"], ["PROMO", "🏷️"], ["CLUB", "☘️"], ["ENTRADA", "🧀"], ["PRINCIPAL", "🍖"], ["PASTA", "🍝"], ["PIZZA", "🍕"],
     ["EMPANADA", "🥟"], ["MILANESA", "🥩"], ["HAMBURGUESA", "🍔"], ["WRAP", "🌯"], ["ENSALADA", "🥗"], ["INFANTIL", "🧒"], ["CAFE", "☕"],
     ["SALADA", "🥐"], ["DULCE", "🍰"], ["POSTRE", "🍰"], ["BEBIDA", "🍋"], ["CERVEZA", "🍺"], ["TRAGO", "🍸"], ["VINO", "🍷"]];
   function icono(titulo) {
@@ -632,14 +679,20 @@
     for (var i = 0; i < ICONOS.length; i++) if (t.indexOf(ICONOS[i][0]) >= 0) return ICONOS[i][1];
     return "🍽️";
   }
+  var hubHtml = "";
   function seccion(id, titulo, cuerpo, nota, especial) {
-    // Todas las secciones son desplegables, de a una abierta (desde el 14/11 también Se viene y el Club).
-    // Se viene y el Club (especial) no entran en el buscador.
-    html += '<section id="' + id + '" class="pleg' + (especial ? ' noBusca' : '') + '"><h2 role="button" tabindex="0" aria-expanded="false"><span class="tt"><span class="ci" aria-hidden="true">' + icono(titulo) + '</span>' + titulo + '</span>' + (nota ? '<small>' + nota + '</small>' : '') + '</h2>' +
+    // 2/12 (Marcos): Calendario (se-viene), Club y Juegos salen de la lista de categorías: cada uno es un panel que abre su botón de arriba.
+    if (especial) {
+      // 2/12, tarde (Marcos): sin título ni "Cerrar": el panel es la continuación de su botón, que lo abre y lo cierra.
+      hubHtml += '<section id="' + id + '" class="hubp noBusca" aria-label="' + esc(titulo) + '"><div class="cuerpo">' + cuerpo + '</div></section>';
+      return;
+    }
+    // Las categorías de la carta son desplegables, de a una abierta. 2/12 (Marcos): sin el textito a la derecha del título.
+    html += '<section id="' + id + '" class="pleg"><h2 role="button" tabindex="0" aria-expanded="false"><span class="tt"><span class="ci" aria-hidden="true">' + icono(titulo) + '</span>' + titulo + '</span></h2>' +
       '<div class="cuerpo">' + cuerpo + '</div></section>';
   }
 
-  // La ayuda va arriba de todo, antes de Se viene (29/11, Marcos).
+  // La ayuda va arriba de todo (29/11, Marcos).
   html += '<p class="tip arriba noBusca">Tocá una categoría para abrirla, y cualquier plato o bebida para ver la foto grande y todos los detalles.</p>';
 
   // 1. Lo que se viene
@@ -680,7 +733,7 @@
     h += '</div>' + (evs.length > 1 ? '<div class="puntos">' + evs.map(function () { return '<i></i>'; }).join("") + '</div>' : '');
   }
   h += '<button class="vercal" type="button" id="vercal">📅 Ver el calendario de las próximas semanas</button>';
-  seccion("se-viene", "Se viene", h, "la semana y las fechas especiales", 1);
+  seccion("se-viene", "Calendario", h, "", 1);
 
   // 2. Promos
   var promoCat = FUDO.categorias.filter(function (c) { return /PROMO/i.test(c.nombre); })[0];
@@ -738,8 +791,10 @@
 
   // 4. La carta, categoría por categoría
   var hechas = {};
+  // 2/12: una categoría de Fudo puede ir partida en dos (Principales y Risottos, Pizzas y Calzones): solo / excluir en carta.js.
+  function entra(conf, k) { return (!conf.solo || new RegExp(conf.solo).test(k)) && (!conf.excluir || !new RegExp(conf.excluir).test(k)); }
   function renderCat(c, conf) {
-    var nom = nombreCategoria(c), id = slug(nom), h = "", cn = norm(c.nombre);
+    var nom = conf.titulo || nombreCategoria(c), id = slug(nom), h = "", cn = norm(c.nombre);
     hechas[cn] = 1;
     if (conf.vinos) h += '<a class="avisovinos" href="vinos/"><span><b>Carta de vinos</b><span>Tintos, blancos, rosados, dulces y espumantes, con fotos</span></span><span class="fl">→</span></a>';
     if (conf.vermut) {
@@ -772,7 +827,7 @@
       h += '<div class="emp mos">';
       c.productos.forEach(function (p) {
         var k = norm(p.nombre), v = producto(c.nombre, p);
-        if (!v) return;
+        if (!v || !entra(conf, k)) return;
         usados[k] = 1;
         var n = v.nombre.replace(/^Pizza (?!individual)/i, ""), nota = (conf.notas || {})[k] || "";
         n = (n.charAt(0).toUpperCase() + n.slice(1).toLowerCase()).replace(/^Rucula/, "Rúcula");
@@ -833,7 +888,7 @@
     // Productos nuevos de Fudo que no están en carta.js: aparecen al final, con su texto de Fudo.
     if (!conf.soloFilas) c.productos.forEach(function (p) {
       var k = norm(p.nombre), v = producto(c.nombre, p);
-      if (usados[k] || !v) return;
+      if (usados[k] || !v || !entra(conf, k)) return;
       h += dibujar({ items: [[v.nombre, p.nombre]], d: corto(v.nota || descFudo(v.desc)), largo: v.nota || descFudo(v.desc) }, nom, conf, null);
     });
     if (conf.mosaico) h += '</div>';
@@ -948,9 +1003,37 @@
     '<a class="t" href="reglamentos/">Ver todos ›</a></div></div></div>' +
     // 2/12 (Marcos): ranking y jugadores, guardados en la planilla del historial (juegos/historial.js)
     '<div class="jpanel" id="jp-rank"><div class="jhist" id="jhist"></div></div>';
-  seccion("juegos", "Juegos para la mesa", hj, "¡" + JUEGOS_LISTA.length + " juegos!", 1);
+  seccion("juegos", "Juegos para la mesa", hj, "", 1);
 
   document.getElementById("carta").innerHTML = html;
+  document.getElementById("hub").innerHTML = hubHtml;
+
+  // 2/12 (Marcos): en la portada, si estamos abiertos ahora (martes a domingo de 10 a 01 h, lunes cerrado salvo feriados,
+  // los días de CERRAMOS cerrados y los horarios especiales de HORARIOS en eventos.js).
+  (function () {
+    var el = document.getElementById("estado"); if (!el) return;
+    var DS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+    function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+    function abre(d) { var s = iso(d); return CERRAMOS.indexOf(s) < 0 && (d.getDay() !== 1 || ABRIMOS.indexOf(s) >= 0); }
+    function horas(d) { var e = typeof HORARIOS !== "undefined" && HORARIOS[iso(d)]; return e || [10, 25]; } // 25 = la 01 h del día siguiente
+    function hTxt(h) { h = h % 24; return (h === 1 ? "la 01" : h === 0 ? "las 00" : "las " + h) + " h"; }
+    function pintar() {
+      var ahora = new Date(), h = ahora.getHours() + ahora.getMinutes() / 60, hoy = new Date(ahora), ayer = new Date(ahora);
+      ayer.setDate(ayer.getDate() - 1);
+      var hh = horas(hoy), ha = horas(ayer), txt, abierto = false;
+      if (abre(ayer) && ha[1] > 24 && h < ha[1] - 24) { abierto = true; txt = "Abierto ahora · hasta " + hTxt(ha[1]); }
+      else if (abre(hoy) && h >= hh[0] && h < hh[1]) { abierto = true; txt = "Abierto ahora" + (hh[1] !== 25 ? " · hoy hasta " + hTxt(hh[1]) : ""); }
+      else if (abre(hoy) && h < hh[0]) txt = "Abrimos hoy a las " + hh[0] + " h";
+      else {
+        var d = new Date(ahora);
+        for (var i = 1; i < 10; i++) { d.setDate(d.getDate() + 1); if (abre(d)) break; }
+        txt = "Cerrado · abrimos " + (i === 1 ? "mañana" : "el " + DS[d.getDay()]) + " a las " + horas(d)[0] + " h";
+      }
+      el.className = "estado" + (abierto ? "" : " cerrado");
+      el.innerHTML = '<i aria-hidden="true"></i>' + esc(txt);
+    }
+    pintar(); setInterval(pintar, 60 * 1000);
+  })();
   document.getElementById("act").textContent = "Precios actualizados al " + FUDO.actualizado.split(" ")[0] + ".";
   if (CANAL_WHATSAPP) document.getElementById("canal").innerHTML = '<br>Novedades y promos: <a href="' + CANAL_WHATSAPP + '">Canal de WhatsApp</a>';
 
@@ -1325,17 +1408,46 @@
     h.addEventListener("click", function () { abrirCat(h.parentNode); });
     h.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); abrirCat(h.parentNode); } });
   });
-  // Links a una sección (el botón "Club La Serena" de arriba): la abren y la llevan arriba.
-  function irASeccion(id) { var s = document.getElementById(id); if (s && s.classList.contains("pleg")) { abrirCat(s, true); return true; } return false; }
+  // 2/12 (Marcos): el hub. Club, Calendario, Juegos y Nuestra Carta abren su panel, de a uno por vez; tocando de nuevo se cierra.
+  function abrirHub(id, forzar, sinScroll) {
+    var p = document.getElementById(id); if (!p || !p.classList.contains("hubp")) return false;
+    var abrir = forzar || !p.classList.contains("on"), boton = null;
+    document.querySelectorAll(".hubp").forEach(function (x) { x.classList.toggle("on", x === p && abrir); });
+    var hub = document.getElementById("hub"); hub.className = "";
+    document.querySelectorAll("[data-hub]").forEach(function (b, i) {
+      var esa = b.getAttribute("data-hub") === id, on = esa && abrir;
+      if (esa) boton = b;
+      b.classList.toggle("on", on); b.setAttribute("aria-expanded", on ? "true" : "false");
+    });
+    // la esquina del panel que toca al botón abierto va recta (izquierda, medio o derecha)
+    var fila = [].slice.call(document.querySelectorAll(".hubb [data-hub]")), pos = fila.indexOf(boton);
+    if (abrir && pos >= 0) hub.className = "p" + pos;
+    if (abrir) p.querySelectorAll("#evs").forEach(function (e) { e.dispatchEvent(new Event("scroll")); });
+    else if (id === "nuestra-carta" && document.getElementById("q").value) { var q = document.getElementById("q"); q.value = ""; q.dispatchEvent(new Event("input")); }
+    // el botón queda arriba de la pantalla, con su panel abajo (al cerrar, si quedó arriba, vuelve a verse)
+    if (boton && !sinScroll) {
+      var r = boton.getBoundingClientRect();
+      if (abrir || r.top < 0) setTimeout(function () { window.scrollTo({ top: window.scrollY + boton.getBoundingClientRect().top - 10, behavior: "smooth" }); }, 30);
+    }
+    return true;
+  }
+  document.querySelectorAll("[data-hub]").forEach(function (b) { b.addEventListener("click", function () { abrirHub(b.getAttribute("data-hub")); }); });  // Links a una sección (#club, #juegos, #calendario de la semana, o una categoría): abren su panel y la llevan arriba.
+  function irASeccion(id) {
+    if (id === "carta") id = "nuestra-carta";
+    var s = document.getElementById(id); if (!s) return false;
+    if (s.classList.contains("hubp")) return abrirHub(id, true);
+    if (s.classList.contains("pleg")) { abrirHub("nuestra-carta", true, true); abrirCat(s, true); return true; }
+    return false;
+  }
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
-    var id = a.getAttribute("href").slice(1);
-    if (!document.getElementById(id) || !document.getElementById(id).classList.contains("pleg")) return;
+    var id = a.getAttribute("href").slice(1), s = document.getElementById(id);
+    if (!s || !(s.classList.contains("pleg") || s.classList.contains("hubp"))) return;
     a.addEventListener("click", function (e) { e.preventDefault(); history.replaceState(null, "", "#" + id); irASeccion(id); });
   });
   if (location.hash && !/^#(evento-|plato-|juego-|regla-|calendario$|pet-friendly$)/.test(location.hash)) irASeccion(location.hash.slice(1));
 </script>
 <!-- Temporada (1/12/2026): tarjeta y gotas los días que llueve en Tigre (Open-Meteo) y animaciones de Navidad del 1/12 al 6/1. -->
-<script src="temporada.js?v=3"></script>
-<script src="juegos/historial.js?v=4" onload="HISTORIAL.montar(document.getElementById('jhist'))"></script>
+<script src="temporada.js?v=5"></script>
+<script src="juegos/historial.js?v=5" onload="HISTORIAL.montar(document.getElementById('jhist'))"></script>
 </body>
 </html>
