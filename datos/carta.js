@@ -7,7 +7,8 @@
 //   solo1: de los productos de la fila, usa solo el primero que exista en Fudo (para nombres que pueden cambiar)
 //   entera: la foto se ve completa, sin recortar · en una fila { sub: "...", desp: 1 } la subcategoría es desplegable (hasta el próximo sub); abierta: 1 = arranca abierta; ic: emoji de la subcategoría
 //   tf: título de la ficha, si no alcanza con el de la fila (ej. "Milanesa napolitana") · largo: descripción completa para la ficha que se abre al tocar el producto (si no está, va "d" o el texto de Fudo)
-// En la categoría, mosaico: 1 la muestra en baldosas con foto en vez de renglones.
+// En la categoría, mosaico: 1 la muestra en baldosas con foto en vez de renglones (de a dos); mosaico: 3, de a tres (desde el 2/12, todas).
+// titulo: nombre propio de la categoría · solo / excluir: expresiones con los nombres de Fudo que entran o no (para partir una categoría de Fudo en dos).
 // Al tocar una fila con varios productos, la ficha muestra cada uno con su foto y su precio (por ejemplo, la línea Coca-Cola).
 // Si un producto se saca de Fudo, desaparece solo de su fila. Si se agrega uno nuevo, aparece al final de su categoría.
 
@@ -38,7 +39,7 @@ var VERMUT = { desde: "2026-11-17", vasoMartes: 7000, vasoFudo: "VERMUT ROSSO CO
 var GUARNICIONES = "Papas fritas, puré de papas, calabazas asadas, ensalada mixta o coleslaw";
 
 var CARTA = [
-  { fudo: "ENTRADAS", mosaico: 1, filas: [
+  { fudo: "ENTRADAS", mosaico: 3, filas: [
     { items: [["Tabla de picada", "TABLA DE PICADA"]], d: "Fiambres y quesos. Comen 2, pican 4", star: 1, largo: "Tabla de fiambres y quesos seleccionados. Comen 2, pican 4." },
     { items: [["Provoleta La Serena", "PROVOLETA LA SERENA"]], d: "Rellena con jamón crudo y tomates confitados", star: 1, largo: "Nuestra provoleta especial, rellena con jamón crudo y tomates confitados." },
     { items: [["Provoleta", "PROVOLETA"]], d: "Cherry, rúcula y orégano", largo: "Provoleta con tomates cherry, rúcula y orégano." },
@@ -51,7 +52,7 @@ var CARTA = [
     { items: [["Panera extra", "PANERA EXTRA"]], d: "Con salsita del día", largo: "Por si te gustaron los pancitos de la recepción: hay más. Sale con la salsita del día." }
   ] },
   // 29/11 (Marcos): "Del horno de barro" y "Carnes y aves" van juntas; el sándwich de cuadril tiene TACC (va sin asterisco, ver sinTacc en ajustes.js).
-  { fudo: "PRINCIPALES", nota: "* Sin TACC en sus ingredientes, salvo el sándwich", mosaico: 1, filas: [
+  { fudo: "PRINCIPALES", excluir: "^RISOTTO", nota: "* Sin TACC en sus ingredientes, salvo el sándwich", mosaico: 3, filas: [
     { sub: "Carnes y aves", ic: "🥩" },
     { items: [["Bondiola a la mostaza", "BONDIOLA A LA MOSTAZA"]], d: "Braseada a fuego lento, con batatas fritas", star: 1, largo: "Bondiola braseada a fuego lento en el horno de barro, con salsa de mostaza. Sale con batatas fritas." },
     { items: [["Tapa de nalga", "TAPA DE NALGA"]], d: "A fuego lento, con papas fritas y coleslaw", largo: "Tapa de nalga cocinada a fuego lento en el horno de barro. Sale con papas fritas y coleslaw." },
@@ -63,15 +64,18 @@ var CARTA = [
     { items: [["Pollo al verdeo", "POLLO AL VERDEO CON PAPAS ESPANOLAS"]], d: "Con papas españolas", largo: "Pollo con salsa de cebolla de verdeo. Sale con papas españolas." },
     { items: [["Chicken grill al limón", "CHICKEN GRILL AL LIMON"]], d: "Con calabazas asadas", largo: "Pechuga grillada al limón, con calabazas asadas." },
     { items: [["Sándwich de cuadril completo", "SANDWICH DE CUADRIL COMPLETO"]], d: "Lechuga, tomate, jamón, queso y huevo", largo: "Sándwich de cuadril con lechuga, tomate, jamón, queso y huevo. Sale con papas fritas." },
-    { items: [["Sugerencia del chef", "SUGERENCIA DEL CHEF"]], d: "Cada día algo distinto, consultá", largo: "Todos los días tenemos algo distinto. Preguntá qué hay hoy." },
-    { sub: "Risottos", ic: "🍚" },
+    { items: [["Sugerencia del chef", "SUGERENCIA DEL CHEF"]], d: "Cada día algo distinto, consultá", largo: "Todos los días tenemos algo distinto. Preguntá qué hay hoy." }
+  ] },
+  // 2/12 (Marcos): los risottos, categoría aparte (en Fudo siguen en PRINCIPALES). solo/excluir: qué productos de la categoría de Fudo van en cada una.
+  { fudo: "PRINCIPALES", titulo: "Risottos", solo: "^RISOTTO", nota: "* Sin TACC en sus ingredientes", mosaico: 3, filas: [
     // Desde nov/2026 en Fudo cada risotto es un producto. Los nombres viejos (RISOTTO, RISOTTO ESPECIAL) quedan por si vuelven.
-    { t: "Risotto", items: [["de pollo", "RISOTTO DE POLLO"], ["de calabaza", "RISOTTO DE CALABAZA"]], lista: 1 },
+    { items: [["Risotto de pollo", "RISOTTO DE POLLO"]] },
+    { items: [["Risotto de calabaza", "RISOTTO DE CALABAZA"]] },
     { items: [["Risotto cuatro quesos", "RISOTTO 4 QUESOS"]] },
     { items: [["Risotto de pollo o calabaza", "RISOTTO"]], largo: "A elección: de pollo o de calabaza." },
     { items: [["Risotto especial", "RISOTTO ESPECIAL"]], d: "Champi o cuatro quesos", largo: "A elección: de champiñones o de cuatro quesos." }
   ] },
-  { fudo: "PASTAS CASERAS", mosaico: 1, filas: [
+  { fudo: "PASTAS CASERAS", mosaico: 3, filas: [
     { items: [["Sorrentinos de jamón y queso", "SORRENTINOS CASEROS"]], d: "Con salsa rosa", largo: "Sorrentinos caseros rellenos de jamón y queso, con salsa rosa." },
     { items: [["Raviolones de verdura y ricota", "RAVIOLONES DE VERDURA"]], d: "Con fileto o mixta", largo: "Raviolones caseros rellenos de verdura y ricota, con salsa fileto o mixta." },
     { items: [["Canelones de verdura y muzzarella", "CANELONES DE VERDURA Y MUZZARELLA"]], d: "Fileto, crema o rosa", largo: "Dos canelones rellenos de verdura y muzzarella, con salsa fileto, crema o rosa." },
@@ -79,11 +83,14 @@ var CARTA = [
     { items: [["Fideos cinta especiales", "FIDEOS CINTA ESPECIALES"]], d: "Champis, bolognesa, cuatro quesos o parisienne", star: 1, largo: "Fideos cinta caseros con una de nuestras salsas especiales: champiñones, bolognesa, cuatro quesos o parisienne." },
     { items: [["Ñoquis", "ÑOQUIS"]], d: "Bolognesa, fileto, crema o rosa", largo: "Ñoquis caseros con salsa bolognesa, fileto, crema o rosa." }
   ] },
-  { fudo: "PIZZA", nota: "Al horno de barro", modo: "mosaico", estrellas: ["PIZZA RUCULA Y JAMON CRUDO"],
-    notas: { "PIZZA MITAD Y MITAD": "Dos gustos en una", "CALZONE NAPOLITANO": "Queso, tomate, morrón y huevo", "CALZONE CAPRESSE": "Queso, tomate y albahaca" } },
+  { fudo: "PIZZA", titulo: "Pizzas", excluir: "^CALZONE", nota: "Al horno de barro", modo: "mosaico", estrellas: ["PIZZA RUCULA Y JAMON CRUDO"],
+    notas: { "PIZZA MITAD Y MITAD": "Dos gustos en una" } },
+  // 2/12 (Marcos): los calzones, categoría aparte (en Fudo siguen en PIZZA).
+  { fudo: "PIZZA", titulo: "Calzones", solo: "^CALZONE", nota: "Al horno de barro", modo: "mosaico",
+    notas: { "CALZONE NAPOLITANO": "Queso, tomate, morrón y huevo", "CALZONE CAPRESSE": "Queso, tomate y albahaca" } },
   { fudo: "EMPANADAS", modo: "empanadas", estrellas: ["EMPANADA CARNE CUCHILLO"] },
   // sinGuarnicion: ese plato no entra en la guarnición a elección (la Mila La Serena ya viene con fideos; 14/11, Marcos).
-  { fudo: "MILANESAS", nota: "Con guarnición a elección", guarnicion: 1, guarnicionNota: "La Mila La Serena va con sus fideos a la crema, sin otra guarnición.", mosaico: 1, filas: [
+  { fudo: "MILANESAS", nota: "Con guarnición a elección", guarnicion: 1, guarnicionNota: "La Mila La Serena va con sus fideos a la crema, sin otra guarnición.", mosaico: 3, filas: [
     { items: [["Mila La Serena", "MILA LA SERENA"]], d: "Nuestra especialidad: de ternera, con fideos a la crema y parmesano", star: 1, sinGuarnicion: 1,
       largo: "Nuestra especialidad: milanesa de ternera con fideos a la crema y queso parmesano." },
     { cols: ["Ternera", "Pollo"] },
@@ -95,7 +102,7 @@ var CARTA = [
     { sub: "Al pan", ic: "🥖" },
     { items: [["Sándwich de milanesa completo", "SANDWICH DE MILANESA COMPLETO"]], d: "Lechuga, tomate, jamón, queso y huevo", largo: "En pan ciabattiggia, con lechuga, tomate, jamón, queso y huevo frito." }
   ] },
-  { fudo: "HAMBURGUESAS", nota: "En pan de papa, con papas fritas", mosaico: 1, filas: [
+  { fudo: "HAMBURGUESAS", nota: "En pan de papa, con papas fritas", mosaico: 3, filas: [
     { cols: ["Simple", "Doble"] },
     { t: "Cheeseburger", items: [["", "CHEESEBURGER SIMPLE"], ["", "CHEESEBURGER DOBLE"]], d: "Cheddar fundido", cols: 1 },
     { t: "Classic", items: [["", "CLASSIC BURGER SIMPLE"], ["", "CLASSIC BURGER DOBLE"]], d: "Jamón, queso, lechuga y tomate", cols: 1 },
@@ -105,7 +112,7 @@ var CARTA = [
     { t: "Cochiloca", items: [["", "COCHILOCA BURGER SIMPLE"], ["", "COCHILOCA BURGER DOBLE"]], d: "Bondiola braseada, cheddar, bacon y ketchup", star: 1, cols: 1 },
     { items: [["Medallón adicional", "ADICIONAL MEDALLON"]], d: "Solo para valientes" }
   ] },
-  { fudo: "WRAPS", nota: "Con guarnición a elección", guarnicion: 1, mosaico: 1, filas: [
+  { fudo: "WRAPS", nota: "Con guarnición a elección", guarnicion: 1, mosaico: 3, filas: [
     { items: [["Wrap de bondiola", "WRAP DE BONDIOLA"]], d: "Cebolla caramelizada, barbacoa y muzzarella", star: 1, largo: "Bondiola, cebolla caramelizada, salsa barbacoa y muzzarella." },
     { items: [["Wrap de pollo", "WRAP DE POLLO"]], d: "Suprema, morrón, cebolla, verdeo y muzzarella", largo: "Suprema, morrón, cebolla, cebolla de verdeo y muzzarella." },
     { items: [["Wrap Caesar", "WRAP CAESAR"]], d: "Suprema, lechuga, parmesano y aderezo caesar", largo: "Suprema, lechuga, queso parmesano y aderezo caesar." },
@@ -114,7 +121,7 @@ var CARTA = [
     { items: [["Wrap vegetariano", "WRAP VEGETARIANO"]], d: "Acelga, morrón, zanahoria y muzzarella", largo: "Acelga, morrón, cebolla, cebolla de verdeo, zanahoria y muzzarella." },
     { items: [["Wrap vegano", "WRAP VEGANO"]], d: "Zucchini, berenjena, zanahoria, morrón y cebolla" }
   ] },
-  { fudo: "ENSALADAS", nota: "* Sin TACC en sus ingredientes, salvo la Caesar", mosaico: 1, filas: [
+  { fudo: "ENSALADAS", nota: "* Sin TACC en sus ingredientes, salvo la Caesar", mosaico: 3, filas: [
     { items: [["Ensalada La Serena", "ENSALADA LA SERENA 🌱"]], d: "Rúcula, calabaza, sardo, cajú y mostaza dulce", star: 1, largo: "Rúcula, calabaza, queso sardo, castañas de cajú y mostaza dulce." },
     { items: [["Pollos Hermanos", "ENSALADA POLLOS HERMANOS"]], d: "Verdes, cherry, rabanito, hinojo y chicken grill", largo: "Mix de verdes, tomates cherry, rabanito, hinojo y chicken grill." },
     { items: [["Vegetariana", "ENSALADA VEGETARIANA"]], d: "Verdes, calabaza, naranja, rabanitos y tomate", largo: "Mix de verdes, calabaza, naranja, rabanitos y tomate." },
@@ -171,7 +178,7 @@ var CARTA = [
     { t: "Jamón y queso", tf: "Tostado árabe de jamón y queso", items: [["", "TOSTADO ARABE DE JAMON Y QUESO"]] },
     { t: "Caprese", tf: "Tostado árabe caprese", items: [["", "TOSTADO ARABE CAPRESSE"], ["", "TOSTADO ARABE CAPRESE"], ["", "TOSTADO XL CAPRESSE"]], solo1: 1 }
   ] },
-  { fudo: "COSAS DULCES Y POSTRES", mosaico: 1, filas: [
+  { fudo: "COSAS DULCES Y POSTRES", mosaico: 3, filas: [
     { items: [["Pastelito", "PASTELITOS"]], d: "Membrillo o batata", largo: "Pastelitos caseros de membrillo o de batata." },
     { items: [["Budín del día", "BUDIN DEL DIA"]], largo: "Una porción del budín del día." },
     { items: [["Flan con dulce de leche", "FLAN CON DULCE DE LECHE"]], star: 1 },
@@ -181,7 +188,7 @@ var CARTA = [
     { items: [["Brownie", "BROWNIE"], ["con helado", "BROWNIE CON HELADO"]] },
     { items: [["Bocha de helado", "BOCHA DE HELADO"]], d: "Crema americana" }
   ] },
-  { fudo: "BEBIDAS", mosaico: 1, filas: [
+  { fudo: "BEBIDAS", mosaico: 3, filas: [
     // 29/11: foto propia recortada de la de Fudo, con el zoom justo para que se vea la jarra entera (Marcos no quiso el fondo difuminado).
     { items: [["Jarra de limonada", "JARRA DE LIMONADA"]], d: "Con menta y jengibre", star: 1, foto: "fotos/bebidas/jarra-limonada.jpg" },
     { items: [["Vaso de limonada", "VASO DE LIMONADA"]], d: "Con menta y jengibre" },
@@ -197,7 +204,7 @@ var CARTA = [
     { t: "Smartwater · 591 ml", items: [["sin gas", "AGUA SMARTWATER S/ GAS 591ML"], ["con gas", "AGUA SMARTWATER C/ GAS 591ML"]], lista: 1 },
     { items: [["Soda en sifón", "SODA EN SIFON"]] }
   ] },
-  { fudo: "CERVEZA", mosaico: 1, filas: [
+  { fudo: "CERVEZA", mosaico: 3, filas: [
     { sub: "De litro", ic: "🍺" },
     { items: [["Heineken", "CERVEZA HEINEKEN DE LITRO"]] },
     { items: [["Grolsch", "CERVEZA GROLSCH DE LITRO"], ["Miller", "CERVEZA MILLER DE LITRO"], ["Imperial Golden", "CERVEZA IMPERIAL GOLDEN DE LITRO"], ["Imperial Lager", "CERVEZA IMPERIAL LAGER DE LITRO"]], sep: ", ", foto: "CERVEZA IMPERIAL LAGER DE LITRO" },
