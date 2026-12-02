@@ -75,13 +75,32 @@
     ".jhist .cont b { display: block; font-family: Bahnschrift, sans-serif; font-size: 22px; color: var(--verde); }",
     ".jhist details { margin-top: 12px; font-size: 13.5px; }",
     ".jhist summary { cursor: pointer; color: var(--gris); font-weight: 600; }",
-    ".jhist .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }"
+    ".jhist .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }",
+    // 2/12 (Marcos): un ranking más lindo y fácil. Podio para los tres primeros, tu puesto marcado y cómo se suman puntos.
+    ".jhist .mes { font-size: 13px; color: var(--gris); margin: -2px 0 8px; }",
+    ".jhist .podio { display: grid; grid-template-columns: 1fr 1.15fr 1fr; align-items: end; gap: 6px; margin-top: 12px; }",
+    ".jhist .podio div { text-align: center; border-radius: 12px 12px 4px 4px; padding: 8px 4px 7px; background: #efe5cf; color: var(--verde); font-size: 13px; line-height: 1.2; min-width: 0; }",
+    ".jhist .podio div i { display: block; font-style: normal; font-size: 24px; line-height: 1.1; }",
+    ".jhist .podio div b { display: block; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 3px; }",
+    ".jhist .podio div em { display: block; font-style: normal; font-weight: 800; font-size: 12px; color: var(--gris); margin-top: 2px; }",
+    ".jhist .podio .p1 { background: linear-gradient(170deg, #e5c27a, var(--oro)); color: #1d2e22; padding-top: 14px; min-height: 108px; }",
+    ".jhist .podio .p1 em { color: #3a2a10; }",
+    ".jhist .podio .p2 { min-height: 92px; }",
+    ".jhist .podio .p3 { min-height: 80px; }",
+    ".jhist .podio .vos, .jhist .rk li.vos { box-shadow: inset 0 0 0 2px var(--verde); }",
+    ".jhist .rk li.vos { background: #f3ead6; border-radius: 8px; padding-left: 6px; padding-right: 6px; }",
+    ".jhist .tuyo { margin-top: 10px; text-align: center; font-size: 14px; background: #f3ead6; border-radius: 12px; padding: 8px 10px; color: var(--verde); }",
+    ".jhist .tuyo b { font-size: 17px; }",
+    ".jhist .como { margin-top: 12px; display: grid; gap: 6px; counter-reset: cm; }",
+    ".jhist .como div { display: flex; gap: 9px; align-items: center; font-size: 13.5px; line-height: 1.35; }",
+    ".jhist .como div::before { counter-increment: cm; content: counter(cm); flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--oro); color: #1d2e22; font-weight: 800; font-size: 13px; display: flex; align-items: center; justify-content: center; }"
   ].join("\n");
   document.head.appendChild(css);
 
   var FALSOS = ["Pizza Libre", "El Chacal", "Rolo", "Cocho", "Vitico", "Casaló"];
   function dibujar(box, r) {
-    var y = yo(), h = '<div class="k">🏆 Jueves de Juegos</div><h4>Ranking de Socios Jugadores</h4>';
+    var y = yo(), MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+    var h = '<div class="k">🏆 Jueves de Juegos</div><h4>Ranking de Socios Jugadores</h4><div class="mes">Ranking de ' + MESES[new Date().getMonth()] + ' · cada partida oficial ganada suma un punto</div>';
     marcarBoton(y);
     if (y) h += '<div class="yo">🍀 Jugás como <b>' + esc(y.alias) + '</b> · Socio N° ' + esc(y.socio) + ' <button type="button" class="lin" data-a="salir">Salir</button></div>';
     else h += '<div class="soc">🍀 <b>El ranking es solo para socios del Club La Serena.</b> Si ya sos jugador, ingresá con tu usuario. ' +
@@ -92,8 +111,16 @@
     if (r && r.ok) {
       if (r.socio) {
         if (r.noche && r.noche.campeones.length) h += '<div class="camp">🍺 Campeón de la última noche de juegos (' + r.noche.fecha.slice(8, 10) + '/' + r.noche.fecha.slice(5, 7) + '): <b>' + r.noche.campeones.map(esc).join(", ") + '</b>, con ' + r.noche.ganadas + (r.noche.ganadas > 1 ? ' partidas ganadas' : ' partida ganada') + '.</div>';
-        h += r.ranking.length ? '<ol class="rk">' + r.ranking.map(function (x) { return '<li><span>' + esc(x.alias) + (x.socio ? ' 🍀' : '') + '</span><em>' + x.ganadas + '</em></li>'; }).join("") + '</ol><div class="nota">Partidas oficiales ganadas este mes. 🍀 = socio del Club.</div>'
-          : '<div class="nota" style="margin-top:8px">Todavía no hay partidas oficiales este mes. ¡Vení el jueves y estrená el ranking!</div>';
+        if (r.ranking.length) {
+          var soy = function (x) { return y && String(x.alias).toLowerCase() === String(y.alias).toLowerCase(); };
+          var pts = function (n) { return n + (n === 1 ? ' punto' : ' puntos'); };
+          var top = r.ranking.slice(0, 3), med = ["🥇", "🥈", "🥉"];
+          // el podio: el segundo a la izquierda, el primero en el medio (más alto) y el tercero a la derecha
+          h += '<div class="podio">' + [1, 0, 2].map(function (i) { var x = top[i]; return x ? '<div class="p' + (i + 1) + (soy(x) ? ' vos' : '') + '"><i>' + med[i] + '</i><b>' + esc(x.alias) + '</b><em>' + pts(x.ganadas) + '</em></div>' : '<span></span>'; }).join("") + '</div>';
+          if (r.ranking.length > 3) h += '<ol class="rk" start="4" style="counter-reset: rk 3">' + r.ranking.slice(3).map(function (x) { return '<li' + (soy(x) ? ' class="vos"' : '') + '><span>' + esc(x.alias) + '</span><em>' + x.ganadas + '</em></li>'; }).join("") + '</ol>';
+          var pos = -1; r.ranking.forEach(function (x, i) { if (pos < 0 && soy(x)) pos = i; });
+          h += '<div class="tuyo">' + (pos >= 0 ? 'Vas <b>' + (pos + 1) + '.º</b> en ' + MESES[new Date().getMonth()] + (pos ? ': ¡a buscar el primer puesto!' : ': ¡defendé la punta! 🍀') : 'Todavía no sumaste puntos este mes. <b>¡Te esperamos el jueves!</b>') + '</div>';
+        } else h += '<div class="tuyo">Todavía no hay partidas oficiales este mes. <b>¡Vení el jueves y estrená el ranking!</b></div>';
       } else {
         // los que no son socios ven el ranking tapado: que dé ganas de saber quién va primero
         var n = r.enRanking || 0;
@@ -103,6 +130,7 @@
           (r.hayNoche ? '<br>Y ya hay campeón de la última noche de juegos.' : '') + '<br>Solo lo ven los socios.</div></div>';
       }
       h += '<div class="cont"><div><b>' + r.semana + '</b>partidas en la carta esta semana</div><div><b>' + r.jugadores + '</b>socios anotados como jugadores</div></div>';
+      if (!y) h += '<div class="como"><div>Asociate al Club La Serena: es gratis.</div><div>Pedile a alguien del equipo que te dé de alta como jugador. Es un minuto.</div><div>Jugá el Jueves de Juegos: cada partida oficial que ganás suma un punto.</div></div>';
     } else if (URL) h += '<div class="nota" style="margin-top:8px">Cargando el ranking…</div>';
     h += '<details><summary>Para el equipo: anotar una partida oficial</summary><form class="fo">' +
       '<select name="juego">' + OFICIALES.map(function (o) { return '<option>' + o + '</option>'; }).join("") + '</select>' +
