@@ -19,7 +19,7 @@
   var reducido = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var css = document.createElement("style");
   css.textContent = [
-    "header{position:relative;overflow:hidden}",
+    "header{position:relative;overflow:hidden;overflow:clip}", /* clip: no rompe la barra de búsqueda fija (sticky) de Nuestra Carta, que ahora va adentro del encabezado */
     "header>*{position:relative;z-index:2}",
     ".fx{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}",
     ".fx i.gota{position:absolute;top:-20px;width:1.5px;height:16px;border-radius:1px;background:linear-gradient(rgba(214,232,246,0),rgba(214,232,246,.55));transform:rotate(10deg);animation:gota linear infinite}",
@@ -82,6 +82,28 @@
     ".nav-gl.on{opacity:1;transform:none}",
     ".nav-gl.der{left:auto;right:58px;border-radius:10px 10px 2px 10px}",
     "header .fiestas{font-family:Georgia,serif;font-size:13px;color:#e5c27a;margin-top:6px;letter-spacing:.04em}",
+    /* Caipi-Rudolph tirando del trineo con comida (2/12, Marcos): cruza el pie del encabezado */
+    "header.conTrineo{padding-bottom:72px}",
+    "header.conTrineo::after{content:\"\";position:absolute;left:0;right:0;bottom:0;height:16px;z-index:1;background:radial-gradient(ellipse at 20% 100%,rgba(246,240,228,.22) 0 40%,transparent 41%),radial-gradient(ellipse at 65% 100%,rgba(246,240,228,.18) 0 45%,transparent 46%),linear-gradient(transparent,rgba(246,240,228,.12))}",
+    ".nav-tr{position:absolute;z-index:3;left:0;bottom:8px;width:150px;height:50px;cursor:pointer;-webkit-tap-highlight-color:transparent;background:none;border:0;padding:0;animation:trineo 24s linear infinite;animation-delay:-3s}",
+    ".nav-tr svg{width:100%;height:100%;display:block;overflow:visible}",
+    "@keyframes trineo{0%{transform:translateX(-160px)}58%,100%{transform:translateX(calc(min(100vw,640px) + 10px))}}",
+    ".nav-tr .sube{animation:bote .32s ease-in-out infinite alternate}",
+    "@keyframes bote{to{transform:translateY(-1.6px)}}",
+    ".nav-tr .pata{transform-box:fill-box;transform-origin:50% 0;animation:pata .32s ease-in-out infinite alternate}",
+    ".nav-tr .pata.b{animation-delay:-.16s}",
+    "@keyframes pata{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}",
+    ".nav-tr .cola{transform-box:fill-box;transform-origin:100% 100%;animation:cola .25s ease-in-out infinite alternate}",
+    "@keyframes cola{from{transform:rotate(-18deg)}to{transform:rotate(14deg)}}",
+    ".nav-tr .brillo{animation:brillo 1.1s ease-in-out infinite}",
+    "@keyframes brillo{0%,100%{opacity:.15}50%{opacity:.65}}",
+    ".nav-tr.ladra .brillo{animation:none;opacity:.9}",
+    ".nav-tr.ladra .cab{animation:ladra .3s ease-out 2}",
+    "@keyframes ladra{50%{transform:translate(1px,-2px) rotate(-6deg)}}",
+    ".nav-tr .cab{transform-box:fill-box;transform-origin:30% 80%}",
+    ".nav-tr .bub{position:absolute;bottom:100%;left:70px;margin-bottom:2px;background:#f6f0e4;color:#1f3a2b;font-size:11.5px;line-height:1.25;font-weight:600;padding:5px 8px;border-radius:10px 10px 10px 2px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:0;transition:opacity .25s;pointer-events:none}",
+    ".nav-tr .bub.on{opacity:1}",
+    "@media (prefers-reduced-motion:reduce){.nav-tr{animation:none;left:12px}.nav-tr .pata,.nav-tr .cola,.nav-tr .sube,.nav-tr .brillo{animation:none}}",
     "@media (max-width:360px){.nav-sn{width:62px;height:62px}.nav-ar{width:42px;height:58px}}",
     "@media (prefers-reduced-motion:reduce){.fx,.tclima .nube i{display:none}.tclima .solcito,.nav-sn .pz,.nav-sn .boca,.nav-ar .lz{animation:none}}"
   ].join("\n");
@@ -170,10 +192,11 @@
     if (modo !== "normal") f.querySelectorAll(".copo").forEach(function (x) { if (x.style.animationIterationCount !== "1") x.remove(); });
   }
   function tarjeta(clase, html) {
-    var carta = document.getElementById("carta"); if (!carta) return null;
+    // 2/12: la tarjeta va arriba de los paneles del hub (#avisos), así se ve aunque la carta esté cerrada.
+    var cont = document.getElementById("avisos") || document.getElementById("carta"); if (!cont) return null;
     var d = document.createElement("section");
     d.className = "tclima " + clase + " noBusca"; d.id = "tclima"; d.innerHTML = html;
-    carta.insertBefore(d, carta.firstChild); linkClub(d); return d;
+    cont.insertBefore(d, cont.firstChild); linkClub(d); return d;
   }
   function mostrarLluvia() {
     var hora = new Date().getHours();
@@ -262,6 +285,30 @@
     '<circle class="lz" style="animation-delay:.8s" cx="16" cy="48" r="2.2" fill="#8fd0f0"/><circle class="lz" style="animation-delay:1.2s" cx="33" cy="52" r="2.2" fill="#f3d27a"/>' +
     '<circle class="lz" style="animation-delay:.6s" cx="25" cy="44" r="2.2" fill="#fbf7ee"/><circle class="lz" style="animation-delay:1s" cx="24" cy="22" r="2" fill="#e8655a"/></g>' +
     '<path class="est" d="M25 1 L26.9 5.2 L31.4 5.6 L28 8.6 L29 13 L25 10.7 L21 13 L22 8.6 L18.6 5.6 L23.1 5.2 Z" fill="#e5c27a"/></svg>';
+  // Caipi (la Jack Russell de Marcos, pelo corto y cola cortita) de Rudolph: nariz roja, astas y el trineo cargado de comida de La Serena.
+  var TRINEO = '<svg viewBox="0 0 170 56" aria-hidden="true"><g class="sube">' +
+    // trineo
+    '<path d="M3 47 H62 Q71 47 71 38" fill="none" stroke="#e5c27a" stroke-width="2.6" stroke-linecap="round"/><path d="M18 40 V47 M52 40 V47" stroke="#e5c27a" stroke-width="2"/>' +
+    '<path d="M14 9 L25 26 H6 Z" fill="#f2c14e"/><path d="M14 9 L25 26" stroke="#b8642a" stroke-width="3" stroke-linecap="round"/><circle cx="14" cy="19" r="1.8" fill="#c0392b"/><circle cx="18" cy="23" r="1.7" fill="#c0392b"/><circle cx="11" cy="23.5" r="1.5" fill="#c0392b"/>' +
+    '<path d="M27 21 Q27 13 34.5 13 Q42 13 42 21 Z" fill="#d9934a"/><rect x="26.5" y="21" width="16" height="2.2" fill="#6fb24c"/><rect x="27" y="23" width="15" height="3.2" rx="1.4" fill="#6b3a22"/>' +
+    '<path d="M44 26 Q45 16 52 16 Q59 16 60 26 Z" fill="#e3a24f"/><path d="M44 26 Q45 16 52 16 Q59 16 60 26" fill="none" stroke="#c98536" stroke-width="1.8" stroke-dasharray="1.6 1.2"/>' +
+    '<rect x="33" y="5" width="9" height="8" rx="1" fill="#2f6b45"/><path d="M37.5 5 V13 M33 9 H42" stroke="#e5c27a" stroke-width="1.4"/>' +
+    '<path d="M6 26 H62 Q67 26 65 33 L61 40 H14 Q6 40 6 26 Z" fill="#c0392b" stroke="#7d1f17" stroke-width="1.2"/><path d="M8 30.5 H63" stroke="#e5c27a" stroke-width="1.4"/>' +
+    // arnés
+    '<path d="M64 31 L121 30" stroke="#e5c27a" stroke-width="1.3"/>' +
+    // Caipi
+    '<path class="cola" d="M119 25 L115 17" stroke="#fbf7ee" stroke-width="4" stroke-linecap="round"/>' +
+    '<rect class="pata" x="121" y="33" width="3.8" height="13" rx="1.8" fill="#efe6d2"/><rect class="pata b" x="141" y="33" width="3.8" height="13" rx="1.8" fill="#efe6d2"/>' +
+    '<ellipse cx="133" cy="29" rx="16" ry="8.5" fill="#fbf7ee" stroke="#d8ccb6" stroke-width=".8"/><ellipse cx="125" cy="26" rx="6" ry="4.6" fill="#b8743a"/>' +
+    '<rect class="pata b" x="125.5" y="33" width="3.8" height="13" rx="1.8" fill="#fbf7ee"/><rect class="pata" x="145.5" y="33" width="3.8" height="13" rx="1.8" fill="#fbf7ee"/>' +
+    '<path d="M145 21 q3 6 -.5 11" stroke="#c0392b" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="146.5" cy="29" r="2" fill="#e5c27a"/>' +
+    '<g class="cab"><path d="M149 11 L146 3.5 M147.5 6.5 L143.8 5.6 M155 11 L157.5 3.5 M156.6 6.5 L160.4 5.6" stroke="#7a4a26" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<circle cx="153" cy="18" r="8.5" fill="#fbf7ee"/><ellipse cx="151" cy="15.5" rx="6.3" ry="5.8" fill="#b8743a"/>' +
+    '<path d="M145 11.5 L151.5 9.5 L150.5 17 Z" fill="#8a5226"/><ellipse cx="161" cy="21" rx="6.3" ry="4" fill="#fbf7ee"/>' +
+    '<circle cx="155.5" cy="16" r="1.4" fill="#2a2520"/><path d="M160 24.2 q2.5 1.2 5 0" stroke="#5a1f1a" stroke-width=".9" fill="none" stroke-linecap="round"/>' +
+    '<circle class="brillo" cx="167" cy="20" r="6.5" fill="#ff5a4a"/><circle cx="167" cy="20" r="3" fill="#e0322b"/><circle cx="166" cy="19" r=".9" fill="#ffd2cc"/></g>' +
+    '</g></svg>';
+  var FRASES_CAIPI = ["¡Guau! Llevo el pedido de Papá Noel 🍕", "Soy Caipi, la Jefa. Hoy hago de Rudolph 🔴", "Pizza, hamburguesa y empanada: ¡a domicilio al Polo Norte! 🎁", "¡Guau, guau! Pet friendly hasta en el trineo 🐾"];
   var FRASES_ARBOL = ["¡Felices fiestas! 🎄", "En la cabaña ya armamos el arbolito ✨", "¡Que nieve en Tigre, aunque sea acá!"];
   function globo(txt, der) {
     var g = header.querySelector(".nav-gl");
@@ -289,6 +336,15 @@
     var sn = document.createElement("button"); sn.type = "button"; sn.className = "nav-sn"; sn.setAttribute("aria-label", "Papá Noel comiendo"); sn.innerHTML = SANTA;
     var ar = document.createElement("button"); ar.type = "button"; ar.className = "nav-ar"; ar.setAttribute("aria-label", "Arbolito de Navidad"); ar.innerHTML = ARBOL;
     header.appendChild(sn); header.appendChild(ar);
+    header.classList.add("conArbol", "conTrineo");
+    var tr = document.createElement("button"); tr.type = "button"; tr.className = "nav-tr"; tr.setAttribute("aria-label", "Caipi, la perrita de la casa, tirando del trineo");
+    tr.innerHTML = TRINEO + '<span class="bub"></span>'; header.appendChild(tr);
+    var fraseC = 0;
+    tr.addEventListener("click", function () {
+      var b = tr.querySelector(".bub"); b.textContent = FRASES_CAIPI[fraseC++ % FRASES_CAIPI.length];
+      b.classList.add("on"); clearTimeout(b._t); b._t = setTimeout(function () { b.classList.remove("on"); }, 2600);
+      tr.classList.remove("ladra"); void tr.offsetWidth; tr.classList.add("ladra");
+    });
     var ci = 0, bocados = 0, fraseA = 0;
     function servir(i) {
       var c = COMIDAS[i], g = sn.querySelector(".com");
@@ -296,7 +352,9 @@
       g.style.animation = "none"; void g.getBoundingClientRect(); g.style.animation = "";
     }
     servir(0);
-    sn.addEventListener("click", function () {
+    // 2/12, tarde (Marcos): Papá Noel avanza solo (un bocado cada unos segundos y, al terminar, pide otra comida);
+    // si lo tocás, avanza al toque y dice su frase. Solo, habla únicamente cuando cambia de comida.
+    function bocado(manual) {
       var c = COMIDAS[ci], m = sn.querySelector(".mordidas");
       if (bocados >= 3) {
         ci = (ci + 1) % COMIDAS.length; bocados = 0; servir(ci); globo(COMIDAS[ci].ver); return;
@@ -305,8 +363,12 @@
       if (c.te) sn.querySelector(".sorbos").innerHTML = sorbo(bocados);
       else m.insertAdjacentHTML("beforeend", '<circle cx="' + c.m[bocados - 1][0] + '" cy="' + c.m[bocados - 1][1] + '" r="5.6" fill="#000"/>');
       sn.classList.remove("mordio"); void sn.offsetWidth; sn.classList.add("mordio");
-      globo(c.f[bocados - 1] + (bocados === 3 ? " (tocame de nuevo)" : ""));
-    });
+      if (manual) globo(c.f[bocados - 1]);
+    }
+    var tAuto = 0;
+    function auto() { clearTimeout(tAuto); tAuto = setTimeout(function () { if (!document.hidden) bocado(false); auto(); }, bocados >= 3 ? 2600 : 3300); }
+    sn.addEventListener("click", function () { bocado(true); auto(); });
+    if (!reducido) auto();
     ar.addEventListener("click", function () {
       ar.classList.remove("giro"); void ar.offsetWidth; ar.classList.add("giro");
       copos(26, true); globo(FRASES_ARBOL[fraseA++ % FRASES_ARBOL.length], true);
