@@ -83,8 +83,15 @@
   header .gracias { font-family: Georgia, serif; font-style: italic; color: var(--oro); font-size: 19px; margin-top: clamp(12px, 2.4vh, 20px); }
   /* 3/12 (Marcos): Juegos. Cerrado, lleva bailando los logos de los 9 juegos (menos la Tetera); al abrirlo,
      los logos bajan y se ordenan en la fila del panel. El panel es la extensión del botón, con sus mismos colores. */
-  header .hubb button[data-hub="juegos"] { background: #384a2e; }
-  header .hubb button[data-hub="juegos"].on { background: #384a2e; color: var(--papel); border-color: var(--oro); border-bottom-color: #384a2e; }
+  /* 3/12, noche (Marcos): el botón Juegos, cerrado, lleva el mismo fondo lindo que su desplegable. Abierto, baja hasta el panel
+     (que queda separado de Club y Calendario) sin ninguna línea dorada entre los dos. */
+  header { --patJ: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23e2b14a' fill-opacity='.07' font-family='Georgia' font-size='18'%3E%3Ctext x='8' y='26'%3E%E2%99%A3%3C/text%3E%3Ctext x='70' y='48'%3E%E2%99%A6%3C/text%3E%3Ctext x='28' y='92'%3E%E2%99%A5%3C/text%3E%3Ctext x='88' y='110'%3E%E2%99%A0%3C/text%3E%3C/g%3E%3Crect x='92' y='8' width='14' height='14' rx='3' fill='none' stroke='%23e2b14a' stroke-opacity='.08' stroke-width='1.5' transform='rotate(18 99 15)'/%3E%3Crect x='46' y='66' width='12' height='12' rx='3' fill='none' stroke='%23e2b14a' stroke-opacity='.08' stroke-width='1.5' transform='rotate(-14 52 72)'/%3E%3C/svg%3E"); }
+  header .hubb button[data-hub="juegos"] { background: radial-gradient(130% 80% at 50% 0%, rgba(226,177,74,.3), transparent 70%), var(--patJ), linear-gradient(180deg, #384a2e, #23402e); }
+  header .hubb button[data-hub="juegos"].on { background: linear-gradient(0deg, #384a2e 0, rgba(56,74,46,0) 26px), radial-gradient(130% 80% at 50% 0%, rgba(226,177,74,.3), transparent 70%), var(--patJ), #384a2e; color: var(--papel); border-color: var(--oro); border-bottom-width: 0; padding-bottom: 34px; margin-bottom: -24px; z-index: 2; }
+  #hub #juegos.hubp, header .hubb button[data-hub="juegos"] { background-origin: border-box; }
+  header .hubb { z-index: 3; }
+  #hub.p2 #juegos.hubp { margin-top: 14px; border-top-color: transparent; }
+  #hub.p2 #juegos.hubp::before { content: ""; position: absolute; top: -1.5px; left: -1.5px; height: 1.5px; background: var(--oro); width: calc((100% + 3px - 16px) * 2 / 3 + 16px + 1.5px); }
   header .hubb button .jbaila { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; width: 93px; }
   header .hubb button .jbaila i { width: 17px; height: 17px; border-radius: 5px; background: #13251a; box-shadow: inset 0 0 0 1px rgba(184,134,43,.6); display: flex; align-items: center; justify-content: center;
     animation: bailaJ 1.5s ease-in-out infinite; animation-delay: calc(var(--i) * -.17s); }
@@ -95,10 +102,11 @@
   .jvuela svg { width: 86%; height: 86%; display: block; }
   /* 3/12, noche (Marcos): todo el desplegable llamativo, de punta a punta: verde profundo con brillo dorado,
      un fondito de palos de cartas y dados, y todas las tarjetas en el mismo estilo oscuro con dorado. */
-  #hub #juegos.hubp { position: relative; overflow: hidden; color: var(--papel); border: 1.5px solid var(--oro); padding: 6px 10px 12px;
+  #hub #juegos.hubp { position: relative; color: var(--papel); border: 1.5px solid var(--oro); padding: 6px 10px 12px;
     background:
+      linear-gradient(180deg, #384a2e 0, rgba(56,74,46,0) 36px),
       radial-gradient(120% 60% at 50% 0%, rgba(226,177,74,.28), transparent 70%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cg fill='%23e2b14a' fill-opacity='.07' font-family='Georgia' font-size='18'%3E%3Ctext x='8' y='26'%3E%E2%99%A3%3C/text%3E%3Ctext x='70' y='48'%3E%E2%99%A6%3C/text%3E%3Ctext x='28' y='92'%3E%E2%99%A5%3C/text%3E%3Ctext x='88' y='110'%3E%E2%99%A0%3C/text%3E%3C/g%3E%3Crect x='92' y='8' width='14' height='14' rx='3' fill='none' stroke='%23e2b14a' stroke-opacity='.08' stroke-width='1.5' transform='rotate(18 99 15)'/%3E%3Crect x='46' y='66' width='12' height='12' rx='3' fill='none' stroke='%23e2b14a' stroke-opacity='.08' stroke-width='1.5' transform='rotate(-14 52 72)'/%3E%3C/svg%3E"),
+      var(--patJ),
       linear-gradient(180deg, #384a2e 0, #2c4a34 140px, #1a3022 100%); }
   #juegos .jhero { background: none; border: 0; border-radius: 0; padding: 10px 0 2px; overflow: visible; margin: 0; }
   #juegos .jhero::before { display: none; }
@@ -960,8 +968,11 @@
     '</div><div class="pasos-t">Asociarte es muy fácil<small>ES GRATIS · EN UN MINUTO</small></div><ol>' +
     '<li><span>Seguinos en Instagram: <a href="' + INSTAGRAM + '">@laserenadelrio</a></span></li>' +
     '<li><span>Seguí nuestro Canal de WhatsApp: ' + (CANAL_WHATSAPP ? '<a href="' + CANAL_WHATSAPP + '">La Serena del Río</a>' : '<b>La Serena del Río</b>') + '</span></li>' +
-    '<li><span>Mandanos un WhatsApp con tu nombre y te llega tu <b>credencial digital</b>.</span></li></ol>' +
-    '<a class="btn" href="' + wa(CLUB.wa) + '">' + (previa ? 'Quiero anotarme' : 'Quiero ser Sereno') + '</a>' +
+    // 3/12 (Marcos): el alta es con un formulario (sin ida y vuelta por WhatsApp). Si no hay formulario, queda el WhatsApp.
+    (CLUB.form ? '<li><span>Completá el formulario y te mandamos tu <b>credencial digital</b> por WhatsApp.</span></li></ol>' +
+      '<a class="btn asoc" href="' + CLUB.form + '" target="_blank" rel="noopener">☘ Asociate</a>'
+    : '<li><span>Mandanos un WhatsApp con tu nombre y te llega tu <b>credencial digital</b>.</span></li></ol>' +
+      '<a class="btn" href="' + wa(CLUB.wa) + '">' + (previa ? 'Quiero anotarme' : 'Quiero ser Sereno') + '</a>') +
     '<div class="letra">Los beneficios son con consumo en el local. Los premios son en productos, no en descuentos.</div></div>';
   seccion("club", "Club La Serena", h, "", 1);
 
