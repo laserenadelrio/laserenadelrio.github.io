@@ -1428,6 +1428,9 @@
   function abrirHub(id, forzar, sinScroll) {
     var p = document.getElementById(id); if (!p || !p.classList.contains("hubp")) return false;
     var abrir = forzar || !p.classList.contains("on"), boton = null;
+    // 3/12 (Marcos): al tocar un botón la página no se mueve. Se anota dónde estaba el botón tocado
+    // y, si un panel de arriba se cierra y corre todo, se compensa para que el botón quede en el mismo lugar.
+    var tocado = document.querySelector('[data-hub="' + id + '"]'), y0 = tocado ? tocado.getBoundingClientRect().top : null;
     document.querySelectorAll(".hubp").forEach(function (x) { x.classList.toggle("on", x === p && abrir); });
     var hub = p.parentNode; document.getElementById("hub").className = ""; document.getElementById("hub2").className = "";
     document.querySelectorAll("[data-hub]").forEach(function (b, i) {
@@ -1440,14 +1443,20 @@
     if (abrir && pos >= 0) hub.className = "p" + pos;
     if (abrir) p.querySelectorAll("#evs").forEach(function (e) { e.dispatchEvent(new Event("scroll")); });
     else if (id === "nuestra-carta" && document.getElementById("q").value) { var q = document.getElementById("q"); q.value = ""; q.dispatchEvent(new Event("input")); }
-    // el botón queda arriba de la pantalla, con su panel abajo (al cerrar, si quedó arriba, vuelve a verse)
-    if (boton && !sinScroll) {
-      var r = boton.getBoundingClientRect();
-      if (abrir || r.top < 0) setTimeout(function () { window.scrollTo({ top: window.scrollY + boton.getBoundingClientRect().top - 10, behavior: "smooth" }); }, 30);
+    if (boton && sinScroll === "quieto") {
+      // La portada está centrada en la pantalla: al crecer, todo sube. Si arriba de todo no alcanza con el scroll,
+      // se suma aire arriba de la portada (y se saca cuando no queda ningún panel abierto).
+      var cab = document.querySelector("header"); cab.style.paddingTop = "";
+      var meta = window.scrollY + boton.getBoundingClientRect().top - y0;
+      if (meta < 0 && abrir) { cab.style.paddingTop = (parseFloat(getComputedStyle(cab).paddingTop) - meta) + "px"; meta = 0; }
+      if (Math.abs(meta - window.scrollY) > 1) window.scrollTo({ top: Math.max(0, meta), behavior: "instant" });
+    } else if (boton && !sinScroll) {
+      // desde un link (#club, #juegos...): el botón queda arriba de la pantalla, con su panel abajo
+      setTimeout(function () { window.scrollTo({ top: window.scrollY + boton.getBoundingClientRect().top - 10, behavior: "smooth" }); }, 30);
     }
     return true;
   }
-  document.querySelectorAll("[data-hub]").forEach(function (b) { b.addEventListener("click", function () { abrirHub(b.getAttribute("data-hub")); }); });  // Links a una sección (#club, #juegos, #calendario de la semana, o una categoría): abren su panel y la llevan arriba.
+  document.querySelectorAll("[data-hub]").forEach(function (b) { b.addEventListener("click", function () { abrirHub(b.getAttribute("data-hub"), false, "quieto"); }); });  // Links a una sección (#club, #juegos, #calendario de la semana, o una categoría): abren su panel y la llevan arriba.
   function irASeccion(id) {
     if (id === "carta") id = "nuestra-carta";
     var s = document.getElementById(id); if (!s) return false;
