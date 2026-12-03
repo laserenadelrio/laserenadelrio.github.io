@@ -68,6 +68,13 @@
   #hub .hubp { border-radius: 14px; padding: 4px 12px 14px; }
   #hub.p0 .hubp { border-top-left-radius: 0; }
   #hub.p2 .hubp { border-top-right-radius: 0; }
+  header .hubb.dos { grid-template-columns: repeat(2, 1fr); margin-top: 8px; }
+  header .hubb.dos button { flex-direction: row; gap: 8px; padding: 10px 4px; font-size: 15px; }
+  header .hubb.dos button svg { width: 24px; height: 24px; }
+  header .hubb.dos button.on { padding-bottom: 18px; }
+  #hub2 .hubp { border-radius: 14px; padding: 4px 12px 14px; }
+  #hub2.p0 .hubp { border-top-left-radius: 0; }
+  #hub2.p1 .hubp { border-top-right-radius: 0; }
   #hub section { padding-top: 4px; }
   .hubp.on .jhero { animation: aparece .4s ease-out both; }
   .hubp.on .jcard { animation: aparece .45s ease-out both; animation-delay: calc(80ms + var(--i) * 60ms); }
@@ -565,6 +572,15 @@
     <button type="button" data-hub="juegos"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="rotate(-12 9 14)"><rect x="2.5" y="8" width="12" height="12" rx="2.8" fill="currentColor"/><g fill="#23402e"><circle cx="5.8" cy="11.3" r="1.2"/><circle cx="8.5" cy="14" r="1.2"/><circle cx="11.2" cy="16.7" r="1.2"/></g></g><g transform="rotate(14 16 9)"><rect x="10.5" y="3" width="11" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="13.6" cy="6.1" r="1.1" fill="currentColor"/><circle cx="18.4" cy="10.9" r="1.1" fill="currentColor"/><circle cx="18.4" cy="6.1" r="1.1" fill="currentColor"/><circle cx="13.6" cy="10.9" r="1.1" fill="currentColor"/></g></svg>Juegos</button>
   </div>
   <div id="hub"></div>
+  <!-- 3/12 (Marcos): segunda fila con Reseñas y El lugar; el contenido sale de datos/resenas.js. -->
+  <div class="hubb dos">
+    <button type="button" data-hub="resenas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-9l-5 4v-4H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M12 7.6l1.1 2.2 2.4.3-1.8 1.7.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.7 2.4-.3z" fill="currentColor" stroke="none"/></svg>Reseñas</button>
+    <button type="button" data-hub="el-lugar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.3l1.6-2.2h7.2L17.2 7h2.3A1.5 1.5 0 0 1 21 8.5v10a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><circle cx="12" cy="13.3" r="3.8"/></svg>El lugar</button>
+  </div>
+  <div id="hub2">
+    <section id="resenas" class="hubp noBusca" aria-label="Reseñas"><div class="cuerpo"></div></section>
+    <section id="el-lugar" class="hubp noBusca" aria-label="El lugar"><div class="cuerpo"></div></section>
+  </div>
 </header>
 <footer>
   <div class="sl">¡Gracias por venir!</div>
@@ -1413,14 +1429,14 @@
     var p = document.getElementById(id); if (!p || !p.classList.contains("hubp")) return false;
     var abrir = forzar || !p.classList.contains("on"), boton = null;
     document.querySelectorAll(".hubp").forEach(function (x) { x.classList.toggle("on", x === p && abrir); });
-    var hub = document.getElementById("hub"); hub.className = "";
+    var hub = p.parentNode; document.getElementById("hub").className = ""; document.getElementById("hub2").className = "";
     document.querySelectorAll("[data-hub]").forEach(function (b, i) {
       var esa = b.getAttribute("data-hub") === id, on = esa && abrir;
       if (esa) boton = b;
       b.classList.toggle("on", on); b.setAttribute("aria-expanded", on ? "true" : "false");
     });
     // la esquina del panel que toca al botón abierto va recta (izquierda, medio o derecha)
-    var fila = [].slice.call(document.querySelectorAll(".hubb [data-hub]")), pos = fila.indexOf(boton);
+    var fila = boton && boton.parentNode.classList.contains("hubb") ? [].slice.call(boton.parentNode.querySelectorAll("[data-hub]")) : [], pos = fila.indexOf(boton);
     if (abrir && pos >= 0) hub.className = "p" + pos;
     if (abrir) p.querySelectorAll("#evs").forEach(function (e) { e.dispatchEvent(new Event("scroll")); });
     else if (id === "nuestra-carta" && document.getElementById("q").value) { var q = document.getElementById("q"); q.value = ""; q.dispatchEvent(new Event("input")); }
@@ -1447,6 +1463,7 @@
   if (location.hash && !/^#(evento-|plato-|juego-|regla-|calendario$|pet-friendly$)/.test(location.hash)) irASeccion(location.hash.slice(1));
 </script>
 <!-- Temporada (1/12/2026): tarjeta y gotas los días que llueve en Tigre (Open-Meteo) y animaciones de Navidad del 1/12 al 6/1. -->
+<script src="datos/resenas.js?v=1"></script>
 <script src="temporada.js?v=5"></script>
 <script src="juegos/historial.js?v=5" onload="HISTORIAL.montar(document.getElementById('jhist'))"></script>
 </body>
