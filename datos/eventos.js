@@ -91,5 +91,8 @@ var CLUB = {
     // 2/12 (Marcos): reemplaza a "Primero en la Copa" (la Copa todavía no se organizó).
     { ic: "🏆", t: "Ranking de Socios Jugadores", s: "Acceso al ranking del Jueves de Juegos: cada partida oficial que ganás suma un punto. Solo lo ven los socios.", hub: "juegos" }
   ],
-  wa: "¡Hola! Quiero hacerme socio del Club La Serena. Mi nombre es: "
+  wa: "¡Hola! Quiero hacerme socio del Club La Serena. Mi nombre es: ",
+  // 3/12 (Marcos): el alta se hace con un Formulario de Google (Drive de mbarton1410). Las respuestas caen en la pestaña
+  // "Altas Club (formulario)" de la planilla de Reservas y el briefing de la mañana las pasa a Socios.
+  form: "https://docs.google.com/forms/d/e/1FAIpQLSd2-pLu8Lk4DtIvKSOaCf-5ahb5IfFhaYaTEAz2nH_ZVJ-ROA/viewform"
 };
