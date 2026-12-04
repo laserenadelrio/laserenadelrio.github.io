@@ -571,6 +571,38 @@
 
   .vacio { text-align: center; color: var(--gris); padding: 40px 0; display: none; }
   body.buscando .noBusca { display: none; }
+  /* 4/12 (Marcos): lo más pedido, Va bien con, ¿Lugar para el postre? y Ahora conviene */
+  .mp { display: inline-block; font-family: "Segoe UI", system-ui, sans-serif; font-size: 10.5px; font-weight: 700; letter-spacing: .04em; color: #fff7e6; background: var(--barro); border-radius: 999px; padding: 2px 8px 3px; margin-bottom: 3px; white-space: nowrap; }
+  .emp .e { position: relative; }
+  .emp .e .mp { position: absolute; top: 5px; left: 5px; z-index: 2; font-size: 9.5px; padding: 2px 6px; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+  .emp .e.top { border-color: var(--barro); box-shadow: 0 0 0 1px var(--barro); }
+  .postre, .hoja .vabien { margin-top: 16px; background: var(--verde); border: 1.5px solid var(--oro); border-radius: 14px; padding: 10px 10px 12px; color: var(--papel); }
+  .postre .pt, .hoja .vabien .pt { font-family: Georgia, serif; font-style: italic; font-size: 17px; color: var(--papel); text-align: center; margin-bottom: 8px; }
+  .postre .pg, .hoja .vabien .pg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .hoja .vabien .pg { grid-template-columns: 1fr; gap: 6px; }
+  .hoja .vabien .pk { flex-direction: row; align-items: center; text-align: left; }
+  .hoja .vabien .pk .ft { width: 58px; height: 58px; aspect-ratio: auto; flex: none; }
+  .hoja .vabien .pk b { justify-content: flex-start; font-size: 14px; padding: 0 10px; }
+  .hoja .vabien .pk span { padding: 0 12px 0 0; font-size: 15px; }
+  .pk { display: flex; flex-direction: column; background: #fffaf0; color: var(--tinta); border: 1px solid var(--oro); border-radius: 10px; overflow: hidden; padding: 0; font: inherit; text-align: center; cursor: pointer; }
+  .pk .ft { width: 100%; height: auto; aspect-ratio: 1.25; border-radius: 0; }
+  .pk b { font-size: 12.5px; line-height: 1.2; padding: 6px 4px 2px; flex: 1; display: flex; align-items: center; justify-content: center; }
+  .pk span { font-family: Bahnschrift, sans-serif; font-weight: 700; font-size: 13.5px; color: var(--verde); padding: 0 4px 7px; }
+  body.buscando .postre { display: none; }
+  .ahora { margin: 10px 12px 4px; background: var(--verde); border: 1.5px solid var(--oro); border-radius: 16px; padding: 8px 8px 8px; text-align: left; }
+  .ahora .k { display: flex; align-items: center; gap: 7px; font-size: 11.5px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--oro); margin: 2px 4px 6px; }
+  .ahora .k i { width: 8px; height: 8px; border-radius: 50%; background: #5fd47a; box-shadow: 0 0 0 0 rgba(95,212,122,.6); animation: latido 1.6s infinite; }
+  @keyframes latido { 70% { box-shadow: 0 0 0 7px rgba(95,212,122,0); } 100% { box-shadow: 0 0 0 0 rgba(95,212,122,0); } }
+  .ahora .ah { display: flex; align-items: center; gap: 10px; width: 100%; background: var(--papel); color: var(--tinta); border: 0; border-radius: 12px; padding: 7px 10px 7px 7px; font: inherit; text-align: left; cursor: pointer; }
+  .ahora .ah + .ah { margin-top: 6px; }
+  .ahora .ah img, .ahora .ah .sf { width: 54px; height: 54px; border-radius: 9px; object-fit: cover; flex: none; background: #ece2cd; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+  .ahora .ah .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+  .ahora .ah b { font-size: 15px; color: var(--verde); line-height: 1.2; }
+  .ahora .ah small { font-size: 12px; color: var(--gris); line-height: 1.3; }
+  .ahora .ah em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--barro); margin-top: 2px; }
+  .ahora .ah .p { font-family: Bahnschrift, sans-serif; font-weight: 700; font-size: 16px; color: var(--verde); text-align: right; flex: none; display: flex; flex-direction: column; }
+  .ahora .ah .p small { font-family: "Segoe UI", sans-serif; font-size: 10.5px; font-weight: 600; color: var(--gris); }
+  @media (prefers-reduced-motion: reduce) { .ahora .k i { animation: none; } }
 </style>
 </head>
 <body>
@@ -610,6 +642,7 @@
   <button type="button" class="nuestra" data-hub="nuestra-carta" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="6.5"/><circle cx="12" cy="13" r="3.6"/><path d="M2.5 4v5.5a2 2 0 0 0 2 2M4.5 4v16M21 4c-1.6 1.2-2.4 3-2.4 5.5v2.5h2.4V20"/></svg>Nuestra Carta<span class="fl">▾</span></button>
   <div id="nuestra-carta" class="hubp">
     <div class="barra"><div class="buscar"><input id="q" type="search" placeholder="Buscar en la carta…" aria-label="Buscar en la carta"></div></div>
+    <div id="ahoraCont"></div><!-- 4/12 (Marcos): Ahora conviene va adentro de Nuestra Carta, no en la portada -->
     <main id="carta"></main>
     <p class="vacio" id="vacio">No encontramos nada con esa búsqueda.</p>
     <div class="leyenda"><span class="stc" style="margin:0">*</span> Sin TACC en sus ingredientes. En nuestra cocina se trabaja con harinas, por eso no podemos asegurar que no haya contaminación cruzada.<br>
@@ -639,6 +672,8 @@
 <script src="datos/ajustes.js"></script>
 <script src="datos/carta.js"></script>
 <script src="datos/eventos.js"></script>
+<script src="datos/pedidos.js?v=1"></script>
+<script src="datos/vende.js?v=1"></script>
 <script>
   function sinAcento(s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, ""); }
   function norm(s) { return sinAcento(s).toUpperCase().replace(/\s+/g, " ").trim(); }
@@ -658,6 +693,75 @@
     c.productos.forEach(function (p) { var k = norm(p.nombre); P[k] = { p: p, cat: c.nombre }; });
   });
   function foto(k) { var x = P[norm(k)]; return x && x.p.foto; }
+
+  // ---------- 4/12 (Marcos): lo más pedido primero ----------
+  // PEDIDOS (datos/pedidos.js) tiene las unidades vendidas por producto según Fudo. Dentro de cada categoría
+  // (y de cada subcategoría) los platos van de más a menos pedido, y el primero lleva "Lo más pedido".
+  var PED = {};
+  if (typeof PEDIDOS !== "undefined") Object.keys(PEDIDOS).forEach(function (k) { PED[norm(k)] = PEDIDOS[k]; });
+  function pedidos(k) { return PED[norm(k)] || 0; }
+  function pedidosFila(f) { return (f.items || []).reduce(function (m, it) { return Math.max(m, pedidos(it[1])); }, 0); }
+  function separa(f) { return !!f.sub || (!!f.cols && !f.items); }
+  FUDO.categorias.forEach(function (c) {
+    var orden = c.productos.slice();
+    c.productos.sort(function (a, b) { return pedidos(b.nombre) - pedidos(a.nombre) || orden.indexOf(a) - orden.indexOf(b); });
+  });
+  CARTA.forEach(function (conf) {
+    if (conf.filas && !conf.vinos) {
+      var nuevas = [], tramo = [];
+      // 4/12 (Marcos): se respetan las variedades. Las filas con el mismo "g" (carne, pollo…) quedan juntas:
+      // el bloque entero se ordena por su plato más pedido y, adentro, de más a menos pedido.
+      function ordena(fs) { return fs.map(function (f, i) { return [f, i]; }).sort(function (a, b) { return pedidosFila(b[0]) - pedidosFila(a[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; }); }
+      function vuelca() {
+        var bloques = [], porG = {};
+        tramo.forEach(function (f) {
+          if (f.g) { if (!porG[f.g]) { porG[f.g] = []; bloques.push(porG[f.g]); } porG[f.g].push(f); }
+          else bloques.push([f]);
+        });
+        bloques = bloques.map(ordena);
+        bloques.map(function (b, i) { return [b, i]; }).sort(function (a, b) { return pedidosFila(b[0][0]) - pedidosFila(a[0][0]) || a[1] - b[1]; })
+          .forEach(function (x) { x[0].forEach(function (f) { nuevas.push(f); }); });
+        tramo = [];
+      }
+      // En mosaico la fila de columnas (Ternera · Pollo) no se ve: no corta el orden, pasa al principio del tramo.
+      conf.filas.forEach(function (f) {
+        if (conf.mosaico && !f.sub && f.cols && !f.items) { nuevas.push(f); return; }
+        if (separa(f)) { vuelca(); nuevas.push(f); } else tramo.push(f);
+      });
+      vuelca(); conf.filas = nuevas;
+      conf._top = conf.filas.reduce(function (m, f) { return Math.max(m, pedidosFila(f)); }, 0);
+    } else {
+      var c = FUDO.categorias.filter(function (x) { return norm(x.nombre) === norm(conf.fudo); })[0];
+      conf._top = c ? c.productos.reduce(function (m, p) { return entra(conf, norm(p.nombre)) && producto(c.nombre, p) ? Math.max(m, pedidos(p.nombre)) : m; }, 0) : 0;
+    }
+    if (conf._top < 10) conf._top = Infinity; // con pocas ventas no se marca nada
+  });
+  var MP = '<span class="mp">🔥 Lo más pedido</span>';
+
+  // ---------- 4/12 (Marcos): medir qué se mira en la carta ----------
+  // Anónimo: qué se abre (fichas, categorías, botones, búsquedas), con un número de visita al azar que dura lo que la pestaña.
+  // Se manda en tandas al programa de Google (el mismo del historial de juegos) y cae en la planilla, pestaña "Carta: qué se mira".
+  var MEDIR_URL = "https://script.google.com/macros/s/AKfycbzoIaQwAjmQGZopp_bdnVfv8u4kV90tv0IrvJ1WasEhOppq5oFyLtncqAKJFFU6jmbPpg/exec";
+  var MEDIR = (function () {
+    var cola = [], visita = "";
+    try { visita = sessionStorage.getItem("ls-visita") || ""; if (!visita) { visita = Math.random().toString(36).slice(2, 9); sessionStorage.setItem("ls-visita", visita); } } catch (e) { visita = Math.random().toString(36).slice(2, 9); }
+    var prueba = location.hostname !== "laserenadelrio.github.io" || /[?&]medir=0/.test(location.search);
+    function manda() {
+      if (!cola.length) return;
+      var cuerpo = JSON.stringify({ accion: "vistas", visita: visita, prueba: prueba ? 1 : 0, lista: cola.splice(0, 40) });
+      if (prueba && !/[?&]medir=1/.test(location.search)) { console.log("[medir, prueba: no se manda]", cuerpo); return; }
+      try { if (navigator.sendBeacon && navigator.sendBeacon(MEDIR_URL, new Blob([cuerpo], { type: "text/plain" }))) return; } catch (e) {}
+      try { fetch(MEDIR_URL, { method: "POST", body: cuerpo, keepalive: true, mode: "no-cors" }); } catch (e) {}
+    }
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "hidden") manda(); });
+    window.addEventListener("pagehide", manda);
+    setInterval(manda, 60000);
+    return function (tipo, que, extra) {
+      var d = new Date();
+      cola.push([("0" + d.getHours()).slice(-2) + ":" + ("0" + d.getMinutes()).slice(-2), tipo, String(que || "").slice(0, 60), String(extra || "").slice(0, 40)]);
+      if (cola.length >= 40) manda();
+    };
+  })();
   // Foto completa, sin recortar, sobre un fondo difuminado de la misma foto (para fotos verticales como la jarra).
   function marcoEntera(src) { return '<div class="ft entera"><i style="background-image:url(\'' + esc(src) + '\')"></i><img loading="lazy" alt="" src="' + esc(src) + '"></div>'; }
   function marcoFoto(src, clase) { return src ? '<div class="ft ' + (clase || "") + '"><img loading="lazy" alt="" src="' + esc(src) + '"></div>' : '<div class="ft vacia ' + (clase || "") + '">' + CABANA + '</div>'; }
@@ -700,7 +804,8 @@
     var r = { entera: f.entera, nombre: nombre, desc: desc, src: fotos[0], star: f.star, n: pres.length, lista: f.lista,
       stc: pres.some(function (i) { return sinTacc(norm(i.x.cat), i.k); }), pr: plata(pres.map(function (i) { return i.x.p.precio; })) };
     if (f.cols && cols) r.celdas = cols.map(function (c, j) { var i = pres.filter(function (q) { return q.col === j; })[0]; return { n: c, pr: i && i.x.p.precio > 0 ? i.x.p.precio : 0 }; });
-    r.fi = ficha({ sinGuarn: !!f.sinGuarnicion, t: f.tf || nombre, d: desc, largo: f.largo || (pres.length === 1 && !f.d ? descFudo(pres[0].v.desc) : ""), cat: cat, conf: conf, stc: r.stc, star: f.star, foto: fotos[0], pr: r.pr,
+    r.top = (conf || {})._top && pedidosFila(f) === conf._top;
+    r.fi = ficha({ keys: pres.map(function (i) { return i.k; }), sinGuarn: !!f.sinGuarnicion, t: f.tf || nombre, d: desc, largo: f.largo || (pres.length === 1 && !f.d ? descFudo(pres[0].v.desc) : ""), cat: cat, conf: conf, stc: r.stc, star: f.star, foto: fotos[0], pr: r.pr,
       vars: pres.length > 1 ? pres.map(function (i) { return { n: i.lab ? cap(i.lab) : cols ? cols[i.col] : i.v.nombre, pr: i.x.p.precio, foto: i.x.p.foto }; }) : [] });
     return r;
   }
@@ -710,15 +815,16 @@
     var r = datosFila(f, cat, conf, cols);
     if (!r) return "";
     // Cada producto en su columna (Simple · Doble, por ejemplo). Si falta uno, la columna queda vacía.
-    if (r.celdas) return item(r.nombre, r.desc, r.celdas.map(function (c) { return '<span>' + (c.pr ? precio(c.pr) : '') + '</span>'; }).join(""), r.src, r.stc, r.star, cat, "cols", r.fi);
-    return item(r.nombre, r.desc, r.pr, r.src, r.stc, r.star, cat, "", r.fi);
+    var s = r.celdas ? item(r.nombre, r.desc, r.celdas.map(function (c) { return '<span>' + (c.pr ? precio(c.pr) : '') + '</span>'; }).join(""), r.src, r.stc, r.star, cat, "cols", r.fi)
+      : item(r.nombre, r.desc, r.pr, r.src, r.stc, r.star, cat, "", r.fi);
+    return r.top ? s.replace('<div class="tx">', '<div class="tx">' + MP) : s;
   }
   // La misma fila, como baldosa del mosaico: foto, nombre y precio. El resto está en la ficha.
   function baldosa(f, cat, conf, cols) {
     var r = datosFila(f, cat, conf, cols);
     if (!r) return "";
     var pr = r.celdas ? r.celdas.filter(function (c) { return c.pr; }).map(function (c) { return '<span class="cp"><i>' + esc(c.n) + '</i>' + precio(c.pr) + '</span>'; }).join("") : r.pr;
-    return '<div class="e' + (r.star ? ' star' : '') + '" data-pd="' + r.fi + '" role="button" tabindex="0" data-b="' + esc(sinAcento((r.nombre + " " + r.desc + " " + cat).toLowerCase())) + '">' + (r.entera && r.src ? marcoEntera(r.src) : marcoFoto(r.src)) +
+    return '<div class="e' + (r.star ? ' star' : '') + (r.top ? ' top' : '') + '" data-pd="' + r.fi + '" role="button" tabindex="0" data-b="' + esc(sinAcento((r.nombre + " " + r.desc + " " + cat + (r.top ? " mas pedido" : "")).toLowerCase())) + '">' + (r.top ? MP : '') + (r.entera && r.src ? marcoEntera(r.src) : marcoFoto(r.src)) +
       '<div class="n"><span>' + esc(r.nombre) + (r.stc ? '<span class="stc">*</span>' : '') + (r.lista && r.n > 1 ? '<small>' + r.n + ' variedades</small>' : '') + '</span></div><div class="pe">' + pr + '</div></div>';
   }
   function item(nombre, desc, pr, src, stc, star, cat, clasePrecio, fi) {
@@ -852,6 +958,21 @@
   var hechas = {};
   // 2/12: una categoría de Fudo puede ir partida en dos (Principales y Risottos, Pizzas y Calzones): solo / excluir en carta.js.
   function entra(conf, k) { return (!conf.solo || new RegExp(conf.solo).test(k)) && (!conf.excluir || !new RegExp(conf.excluir).test(k)); }
+  // 4/12 (Marcos): tarjetitas de productos sugeridos ("Va bien con…", "¿Lugar para el postre?", "Ahora conviene").
+  // data-pk lleva el nombre de Fudo: al tocarla se abre la ficha de ese producto.
+  function nombreDe(k) {
+    var x = P[norm(k)]; if (!x) return "";
+    return cap(lindo(x.p.nombre).toLowerCase()).replace(/^Cochotorta/, "Chocotorta").replace(/ (\d+) ?ml$/i, " · $1 ml").replace(/^Coca-cola/, "Coca-Cola").replace(/heineken/, "Heineken").replace(/imperial/, "Imperial");
+  }
+  function sugerida(k) {
+    var x = P[norm(k)]; if (!x || !producto(x.cat, x.p) || !(x.p.precio > 0)) return "";
+    return '<button type="button" class="pk" data-pk="' + esc(norm(k)) + '">' + marcoFoto(x.p.foto) + '<b>' + esc(nombreDe(k)) + '</b><span>' + precio(x.p.precio) + '</span></button>';
+  }
+  function postreCard(nom) {
+    if (typeof POSTRE_EN === "undefined" || POSTRE_EN.indexOf(norm(nom)) < 0) return "";
+    var ps = POSTRES.map(sugerida).filter(Boolean).slice(0, 3);
+    return ps.length ? '<div class="postre noBusca"><div class="pt"><span aria-hidden="true">🍰</span> ¿Lugar para el postre?</div><div class="pg">' + ps.join("") + '</div></div>' : "";
+  }
   function renderCat(c, conf) {
     var nom = conf.titulo || nombreCategoria(c), id = slug(nom), h = "", cn = norm(c.nombre);
     hechas[cn] = 1;
@@ -872,8 +993,9 @@
         var k = norm(p.nombre), n = lindo(p.nombre).replace(/^Empanada (de )?/i, "").replace("Carne Cuchillo", "Carne a cuchillo");
         n = n.charAt(0).toUpperCase() + n.slice(1).toLowerCase();
         usados[k] = 1;
-        var st = (conf.estrellas || []).indexOf(k) >= 0, fi = ficha({ t: "Empanada de " + n.toLowerCase(), largo: descFudo(p.desc), cat: nom, conf: conf, star: st, foto: p.foto, pr: plata([p.precio]) });
-        h += '<div class="e' + (st ? ' star' : '') + '" data-pd="' + fi + '" role="button" tabindex="0" data-b="' + esc(sinAcento(("empanada " + n + " " + p.desc).toLowerCase())) + '">' + marcoFoto(p.foto) +
+        var st = (conf.estrellas || []).indexOf(k) >= 0, fi = ficha({ keys: [k], t: "Empanada de " + n.toLowerCase(), largo: descFudo(p.desc), cat: nom, conf: conf, star: st, foto: p.foto, pr: plata([p.precio]) });
+        var tp = pedidos(k) === conf._top;
+        h += '<div class="e' + (st ? ' star' : '') + (tp ? ' top' : '') + '" data-pd="' + fi + '" role="button" tabindex="0" data-b="' + esc(sinAcento(("empanada " + n + " " + p.desc).toLowerCase())) + '">' + (tp ? MP : '') + marcoFoto(p.foto) +
           '<span class="tp">' + (/canastita/i.test(p.desc) ? "Canastita" : "Cerrada") + '</span><div class="n"><span>' + esc(n) + (pr ? '' : '<small>' + precio(p.precio) + '</small>') + '</span></div></div>';
       });
       if (pr) h += '<div class="e prc"><b>' + precio(pr) + '</b><span>cada una</span></div>';
@@ -890,11 +1012,12 @@
         usados[k] = 1;
         var n = v.nombre.replace(/^Pizza (?!individual)/i, ""), nota = (conf.notas || {})[k] || "";
         n = (n.charAt(0).toUpperCase() + n.slice(1).toLowerCase()).replace(/^Rucula/, "Rúcula");
-        var st = (conf.estrellas || []).indexOf(k) >= 0, fi = ficha({ t: /^calzone|individual/i.test(v.nombre) ? n : "Pizza " + n.toLowerCase(), largo: nota || descFudo(p.desc), cat: nom, conf: conf, star: st, foto: p.foto, pr: plata([p.precio]) });
-        h += '<div class="e' + (st ? ' star' : '') + '" data-pd="' + fi + '" role="button" tabindex="0" data-b="' + esc(sinAcento(("pizza " + n + " " + nota).toLowerCase())) + '">' + marcoFoto(p.foto) +
+        var st = (conf.estrellas || []).indexOf(k) >= 0, fi = ficha({ keys: [k], t: /^calzone|individual/i.test(v.nombre) ? n : "Pizza " + n.toLowerCase(), largo: nota || descFudo(p.desc), cat: nom, conf: conf, star: st, foto: p.foto, pr: plata([p.precio]) });
+        var tp = pedidos(k) === conf._top;
+        h += '<div class="e' + (st ? ' star' : '') + (tp ? ' top' : '') + '" data-pd="' + fi + '" role="button" tabindex="0" data-b="' + esc(sinAcento(("pizza " + n + " " + nota).toLowerCase())) + '">' + (tp ? MP : '') + marcoFoto(p.foto) +
           '<div class="n"><span>' + esc(n) + (nota ? '<small>' + esc(nota) + '</small>' : '') + '</span></div><div class="pe">' + plata([p.precio]) + '</div></div>';
       });
-      h += '</div>';
+      h += '</div>' + postreCard(nom);
       seccion(id, nom, h, conf.nota);
       return;
     }
@@ -951,7 +1074,7 @@
       h += dibujar({ items: [[v.nombre, p.nombre]], d: corto(v.nota || descFudo(v.desc)), largo: v.nota || descFudo(v.desc) }, nom, conf, null);
     });
     if (conf.mosaico) h += '</div>';
-    if (h) seccion(id, nom, h, conf.nota);
+    if (h) seccion(id, nom, h + postreCard(nom), conf.nota);
   }
   CARTA.forEach(function (conf) {
     var c = FUDO.categorias.filter(function (x) { return norm(x.nombre) === norm(conf.fudo); })[0];
@@ -1269,6 +1392,16 @@
       }).join("") + '</div>' : '<div class="vl">' + vs.map(function (v) { return '<div><b>' + esc(v.n) + '</b><span>' + (v.pr ? precio(v.pr) : '') + '</span></div>'; }).join("") + '</div>';
     } else if (o.pr) h += '<div class="pr">' + o.pr + '</div>';
     if (datos.length) h += '<ul>' + datos.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>';
+    // 4/12 (Marcos): "Va bien con…" (VA_BIEN en datos/vende.js): primero por producto, si no por categoría.
+    // Si una sugerencia no está en Fudo, se completa con las de la categoría.
+    var vb = [];
+    if (typeof VA_BIEN !== "undefined") {
+      (o.keys || []).some(function (k) { return VA_BIEN[k] && (vb = VA_BIEN[k].slice()); });
+      vb = vb.concat(VA_BIEN[norm(o.cat)] || []);
+    }
+    var vistos = {}, sug = vb.map(norm).filter(function (k) { if (vistos[k] || (o.keys || []).indexOf(k) >= 0) return false; return (vistos[k] = 1); }).map(sugerida).filter(Boolean).slice(0, 2);
+    if (sug.length) h += '<div class="vabien"><div class="pt">Va bien con…</div><div class="pg">' + sug.join("") + '</div></div>';
+    MEDIR("ficha", o.t, o.cat);
     h += '<div class="acciones">' + (llevar ? '<a class="btn" href="' + wa("¡Hola! Quiero pedir para llevar: " + o.t + ".") + '">Pedilo para llevar</a>' : '<a class="btn" href="' + wa("¡Hola! Quiero reservar una mesa.") + '">Reservá tu mesa</a>') +
       '<button class="btn lin" type="button" id="compartir">Compartir</button>' + (llevar ? '<a class="btn lin" href="' + wa("¡Hola! Quiero reservar una mesa.") + '">Reservá tu mesa</a>' : '') + '</div></div>';
     mostrarHoja(h, o.id);
@@ -1544,10 +1677,90 @@
     a.addEventListener("click", function (e) { e.preventDefault(); history.replaceState(null, "", "#" + id); irASeccion(id); });
   });
   if (location.hash && !/^#(evento-|plato-|juego-|regla-|calendario$|pet-friendly$)/.test(location.hash)) irASeccion(location.hash.slice(1));
+
+  // ---------- 4/12 (Marcos): sugerencias que se tocan (Va bien con, postre, Ahora conviene) ----------
+  function fiDe(k) { for (var i = 0; i < FICHAS.length; i++) if ((FICHAS[i].keys || []).indexOf(k) >= 0) return i; return -1; }
+  document.addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-pk]"); if (!b) return;
+    var k = b.getAttribute("data-pk"), i = fiDe(k);
+    MEDIR(b.closest(".vabien") ? "va bien con" : b.closest(".postre") ? "postre" : "sugerencia", nombreDe(k));
+    if (i >= 0) abrirPlato(i);
+  });
+
+  // ---------- 4/12 (Marcos): "Ahora conviene" según la hora ----------
+  (function () {
+    var cont = document.getElementById("ahoraCont"); if (!cont || typeof AHORA === "undefined") return;
+    function iso(d) { return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
+    function abre(d) { var s = iso(d); return CERRAMOS.indexOf(s) < 0 && (d.getDay() !== 1 || ABRIMOS.indexOf(s) >= 0); }
+    function horas(d) { var e = typeof HORARIOS !== "undefined" && HORARIOS[iso(d)]; return e || [10, 25]; }
+    function hTxt(h) { h = h % 24; return (h === 1 ? "la 01" : h === 0 ? "las 00" : "las " + h) + " h"; }
+    var prueba = (location.search.match(/[?&]ahora=([^&]+)/) || [])[1]; // ?ahora=3-21 → miércoles a las 21 h (para probar)
+    function pintar() {
+      var d = new Date(), h = d.getHours() + d.getMinutes() / 60;
+      if (prueba && /T/.test(prueba)) { d = new Date(prueba.split("T")[0] + "T12:00:00"); h = +prueba.split("T")[1]; } // ?ahora=2026-12-15T13
+      else if (prueba) { var pp = prueba.split("-"); d.setDate(d.getDate() + ((+pp[0] - d.getDay() + 7) % 7)); h = +pp[1]; }
+      if (h < 4) { d.setDate(d.getDate() - 1); h += 24; } // después de medianoche sigue siendo la noche de ayer
+      var dia = iso(d), hs = horas(d), feriado = (typeof FERIADOS !== "undefined" && FERIADOS.indexOf(dia) >= 0) || ABRIMOS.indexOf(dia) >= 0;
+      var vale = abre(d) && h >= hs[0] && h < hs[1] ? AHORA.filter(function (a) {
+        if (a.dias.indexOf(d.getDay()) < 0 || h < a.desde || h >= Math.min(a.hasta, hs[1])) return false;
+        if (a.noFeriado && feriado) return false;
+        if (a.temporada && !(window.TEMPORADA && a.temporada.split(" ").indexOf(TEMPORADA.clave) >= 0)) return false;
+        var x = a.fudo && P[norm(a.fudo)];
+        return !a.fudo || (x && producto(x.cat, x.p)) || a.precio;
+      }) : [];
+      // primero lo propio del día (vermut, pizza libre, juegos), después lo de todos los días
+      // (la de la temporada va antes que la pizza + Heineken y el happy hour)
+      function peso(a) { return a.temporada ? 4.5 : a.dias.length; }
+      vale.sort(function (a, b) { return peso(a) - peso(b); });
+      vale = vale.slice(0, 2);
+      var viejo = document.getElementById("ahora");
+      if (!vale.length) { if (viejo) viejo.remove(); return; }
+      var hoyDia = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"][d.getDay()];
+      var html = '<div class="k"><i aria-hidden="true"></i>Ahora conviene</div>' + vale.map(function (a) {
+        var x = a.fudo && P[norm(a.fudo)], pr = a.precio || (x && x.p.precio ? precio(x.p.precio) : "");
+        var fo = (a.foto && (/\.(jpe?g|png|webp)$/i.test(a.foto) ? a.foto : foto(a.foto))) || (x && x.p.foto);
+        var s = a.s;
+        if (a.hoy && typeof MENU_DIA !== "undefined") { var m = MENU_DIA.filter(function (q) { return q.dia === hoyDia; })[0]; if (m) s = "Hoy: " + m.platos.join(" o ").toLowerCase() + ". Con bebida y café o postre"; }
+        return '<button type="button" class="ah" data-ir="' + a.ir + '" data-id="' + a.id + '">' + (fo ? '<img alt="" src="' + esc(fo) + '">' : '<span class="sf">' + a.ic + '</span>') +
+          '<span class="tx"><b>' + esc(a.t) + '</b><small>' + esc(s) + '</small><em>Hasta ' + hTxt(Math.min(a.hasta, hs[1])) + '</em></span>' +
+          (pr ? '<span class="p">' + pr + (a.pre ? '<small>' + esc(a.pre) + '</small>' : '') + '</span>' : '') + '</button>';
+      }).join("");
+      var el = viejo || document.createElement("section");
+      el.id = "ahora"; el.className = "ahora noBusca"; el.innerHTML = html;
+      if (!viejo) cont.appendChild(el);
+    }
+    cont.addEventListener("click", function (ev) {
+      var b = ev.target.closest(".ah"); if (!b) return;
+      MEDIR("ahora conviene", b.getAttribute("data-id"));
+      irASeccion(b.getAttribute("data-ir"));
+    });
+    window.pintarAhora = pintar;
+    pintar(); setInterval(pintar, 5 * 60 * 1000);
+  })();
+
+  // ---------- 4/12 (Marcos): qué se toca en la carta ----------
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    var hb = t.closest("[data-hub]"); if (hb) return MEDIR("boton", hb.getAttribute("data-hub"), hb.classList.contains("on") ? "cierra" : "abre"); // se mide antes de que se abra o se cierre
+    var h2 = t.closest("#carta section.pleg > h2"); if (h2) return MEDIR("categoria", h2.textContent.replace(/[^\wÁÉÍÓÚÑáéíóúñ ]/g, "").trim(), h2.parentNode.classList.contains("abierta") ? "cierra" : "abre");
+    var a = t.closest("a[href]");
+    if (a) {
+      var href = a.getAttribute("href"), que = /wa\.me/.test(href) ? "WhatsApp" : /channel/.test(href) ? "Canal" : /instagram/.test(href) ? "Instagram" : /g\.page|review/.test(href) ? "Reseña" : /forms|docs\.google/.test(href) ? "Formulario" : /^#/.test(href) ? href : "otro";
+      MEDIR("link", que, (a.textContent || "").trim().slice(0, 40));
+    }
+  }, true);
+  (function () {
+    var q = document.getElementById("q"), t = 0, ult = "";
+    q.addEventListener("input", function () {
+      clearTimeout(t);
+      t = setTimeout(function () { var v = q.value.trim().toLowerCase(); if (v.length >= 3 && v !== ult) { ult = v; MEDIR("busqueda", v); } }, 1500);
+    });
+  })();
+  MEDIR("visita", document.referrer ? (document.referrer.match(/\/\/([^/]+)/) || [])[1] : "directo", location.hash || "");
 </script>
 <!-- Temporada (1/12/2026): tarjeta y gotas los días que llueve en Tigre (Open-Meteo) y animaciones de Navidad del 1/12 al 6/1. -->
 <script src="datos/resenas.js?v=1"></script>
-<script src="temporada.js?v=5"></script>
+<script src="temporada.js?v=6"></script>
 <script src="juegos/historial.js?v=5" onload="HISTORIAL.montar(document.getElementById('jhist'))"></script>
 </body>
 </html>
