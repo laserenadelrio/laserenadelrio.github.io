@@ -396,6 +396,58 @@
     return { clave: t[1], nombre: t[2] };
   })();
 
+  // ---------- TEMPORADAS EN TODA LA CARTA (4/12, Marcos: "van a ser claves para tematizar la comunicación") ----------
+  // Cada temporada lleva su frase debajo del lema y algo que cae (o sube) suave por el encabezado.
+  // Navidad tiene lo suyo (Papá Noel, arbolito, trineo). "De la temporada" en Ahora conviene: AHORA en datos/vende.js (campo temporada).
+  // Las frases sirven también para las historias y el Canal: están en Temporadas-La-Serena.md.
+  var EN_CARTA = {
+    verano:    { frase: "☀️ Verano junto al río", cae: ["🍋", "🌿"], color: "#e9c25a" },
+    patricio:  { frase: "☘️ Mes de San Patricio · ¡Sláinte!", cae: ["☘️", "🍀"], color: "#7fbf7f" },
+    otono:     { frase: "🍂 Otoño de malbec y horno de barro", cae: ["🍂", "🍁"], color: "#d98c4a" },
+    invierno:  { frase: "🔥 Invierno al calor del horno de barro", sube: 1, color: "#f0a050" },
+    primavera: { frase: "🌸 Primavera en el deck", cae: ["🌸", "🌼"], color: "#f2b8c6" },
+    octubre:   { frase: "🍺 Octubre de cerveza… y algún susto 🎃", cae: ["🍂", "🦇"], color: "#e08a3a" },
+    deck:      { frase: "🌿 Días largos en el deck · despedidas de fin de año", luces: 1, color: "#ffe9a8" }
+  };
+  function temporadaCarta() {
+    var t = window.TEMPORADA && EN_CARTA[TEMPORADA.clave]; if (!t) return;
+    document.documentElement.setAttribute("data-temporada", TEMPORADA.clave);
+    var lema = header.querySelector(".lema");
+    if (lema && !header.querySelector(".fiestas")) lema.insertAdjacentHTML("afterend", '<div class="fiestas tem">' + t.frase + '</div>');
+    if (reducido) return;
+    var f = capa(), i, e;
+    if (t.cae) for (i = 0; i < 9; i++) {
+      e = document.createElement("i"); e.className = "cae"; e.textContent = t.cae[i % t.cae.length];
+      e.style.left = azar(2, 96) + "%"; e.style.fontSize = azar(13, 20).toFixed(0) + "px";
+      e.style.animationDuration = azar(11, 18).toFixed(1) + "s"; e.style.animationDelay = (-azar(0, 18)).toFixed(1) + "s";
+      f.appendChild(e);
+    }
+    if (t.sube) for (i = 0; i < 14; i++) {
+      e = document.createElement("i"); e.className = "chispa";
+      e.style.left = azar(20, 80) + "%"; e.style.animationDuration = azar(4, 8).toFixed(1) + "s"; e.style.animationDelay = (-azar(0, 8)).toFixed(1) + "s";
+      f.appendChild(e);
+    }
+    if (t.luces) {
+      var s = '<svg class="guirnalda" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 8 Q200 70 400 8" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/>';
+      for (i = 1; i < 16; i++) { var x = i * 25, y = 8 + 4 * 31 * (x / 400) * (1 - x / 400) * 1.6; s += '<circle cx="' + x + '" cy="' + (y + 3).toFixed(1) + '" r="3.2" fill="#ffe9a8" style="animation-delay:' + (i % 4 * .45) + 's"/>'; }
+      f.insertAdjacentHTML("afterbegin", s + '</svg>');
+    }
+  }
+  var cssT = document.createElement("style");
+  cssT.textContent = ".fx i.cae{position:absolute;top:-24px;opacity:.5;animation:cae linear infinite}" +
+    "@keyframes cae{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(18px,48vh) rotate(160deg)}100%{transform:translate(-10px,100vh) rotate(320deg)}}" +
+    ".fx i.chispa{position:absolute;bottom:-6px;width:3px;height:3px;border-radius:50%;background:#ffb25a;box-shadow:0 0 6px 2px rgba(255,160,70,.6);opacity:0;animation:chispa ease-out infinite}" +
+    "@keyframes chispa{0%{transform:translate(0,0);opacity:0}15%{opacity:.9}100%{transform:translate(-20px,-70vh);opacity:0}}" +
+    ".fx .guirnalda{position:absolute;left:0;top:0;width:100%;height:60px}" +
+    ".fx .guirnalda circle{animation:titila 1.8s ease-in-out infinite;filter:drop-shadow(0 0 4px #ffd98a)}" +
+    "@keyframes titila{50%{opacity:.35}}" +
+    "header .fiestas.tem{font-family:Georgia,serif;font-style:italic}";
+  document.head.appendChild(cssT);
+  var otraTemp = qs.get("temporada") && qs.get("temporada") !== "navidad"; // ?temporada=verano en diciembre: se prueba sin Navidad
+  if (!esNavidad || otraTemp) temporadaCarta();
+  // Ahora conviene (index.html) vuelve a mirar las promos de la temporada, que recién ahora se conoce.
+  if (typeof window.pintarAhora === "function") window.pintarAhora();
+
   // ---------- LUCKY EN LA CARTA (2/12, Marcos) ----------
   // En cada carga, Lucky se asoma desde abajo de la foto de UN plato al azar. Si lo tocás, se esconde y desaparece.
   // Sin explicación: que sea un misterio.
@@ -435,7 +487,7 @@
   if (window.DUENDE) luckyCarta();
   else { var sdu = document.createElement("script"); sdu.src = "juegos/duende-svg.js?v=3"; sdu.onload = luckyCarta; document.head.appendChild(sdu); }
 
-  if (esNavidad) navidad();
+  if (esNavidad && !otraTemp) navidad();
   pedirClima(aplicarClima);
   // Mientras la carta está abierta, el clima se actualiza cada 15 minutos.
   setInterval(function () { pedirClima(aplicarClima, true); }, 15 * 60 * 1000);
