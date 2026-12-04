@@ -51,19 +51,20 @@ var CARTA = [
     { items: [["Papas fritas", "PAPAS FRITAS PORCION"], ["con provenzal", "PAPAS FRITAS CON PROVENZAL"]] },
     { items: [["Panera extra", "PANERA EXTRA"]], d: "Con salsita del día", largo: "Por si te gustaron los pancitos de la recepción: hay más. Sale con la salsita del día." }
   ] },
+  // 4/12 (Marcos): g agrupa las variedades (carne / pollo) para que el orden por lo más pedido no las intercale.
   // 29/11 (Marcos): "Del horno de barro" y "Carnes y aves" van juntas; el sándwich de cuadril tiene TACC (va sin asterisco, ver sinTacc en ajustes.js).
   { fudo: "PRINCIPALES", excluir: "^RISOTTO", nota: "* Sin TACC en sus ingredientes, salvo el sándwich", mosaico: 3, filas: [
     { sub: "Carnes y aves", ic: "🥩" },
-    { items: [["Bondiola a la mostaza", "BONDIOLA A LA MOSTAZA"]], d: "Braseada a fuego lento, con batatas fritas", star: 1, largo: "Bondiola braseada a fuego lento en el horno de barro, con salsa de mostaza. Sale con batatas fritas." },
-    { items: [["Tapa de nalga", "TAPA DE NALGA"]], d: "A fuego lento, con papas fritas y coleslaw", largo: "Tapa de nalga cocinada a fuego lento en el horno de barro. Sale con papas fritas y coleslaw." },
-    { items: [["Barbecue ribs", "BARBECUE RIBS"]], d: "Con papas fritas y coleslaw", largo: "Salen con papas fritas y coleslaw." },
-    { items: [["Churrasquitos de cuadril", "CHURRASQUITOS DE CUADRIL"]], d: "Con papas fritas o ensalada mixta", largo: "Churrasquitos de cuadril. Guarnición a elección: papas fritas o ensalada mixta." },
-    { items: [["Bife de chorizo", "BIFE DE CHORIZO"]], d: "Papas rústicas, ensalada y criolla", star: 1, largo: "Bife de chorizo con papas rústicas, ensalada y salsa criolla." },
-    { items: [["Matambre a la pizza", "MATAMBRE A LA PIZZA"]], d: "Con papas fritas" },
-    { items: [["Pollo al champi", "POLLO AL CHAMPI CON PAPAS ESPANOLAS"]], d: "Con papas españolas", largo: "Pollo con salsa de champiñones. Sale con papas españolas." },
-    { items: [["Pollo al verdeo", "POLLO AL VERDEO CON PAPAS ESPANOLAS"]], d: "Con papas españolas", largo: "Pollo con salsa de cebolla de verdeo. Sale con papas españolas." },
-    { items: [["Chicken grill al limón", "CHICKEN GRILL AL LIMON"]], d: "Con calabazas asadas", largo: "Pechuga grillada al limón, con calabazas asadas." },
-    { items: [["Sándwich de cuadril completo", "SANDWICH DE CUADRIL COMPLETO"]], d: "Lechuga, tomate, jamón, queso y huevo", largo: "Sándwich de cuadril con lechuga, tomate, jamón, queso y huevo. Sale con papas fritas." },
+    { items: [["Bondiola a la mostaza", "BONDIOLA A LA MOSTAZA"]], g: "carne", d: "Braseada a fuego lento, con batatas fritas", star: 1, largo: "Bondiola braseada a fuego lento en el horno de barro, con salsa de mostaza. Sale con batatas fritas." },
+    { items: [["Tapa de nalga", "TAPA DE NALGA"]], g: "carne", d: "A fuego lento, con papas fritas y coleslaw", largo: "Tapa de nalga cocinada a fuego lento en el horno de barro. Sale con papas fritas y coleslaw." },
+    { items: [["Barbecue ribs", "BARBECUE RIBS"]], g: "carne", d: "Con papas fritas y coleslaw", largo: "Salen con papas fritas y coleslaw." },
+    { items: [["Churrasquitos de cuadril", "CHURRASQUITOS DE CUADRIL"]], g: "carne", d: "Con papas fritas o ensalada mixta", largo: "Churrasquitos de cuadril. Guarnición a elección: papas fritas o ensalada mixta." },
+    { items: [["Bife de chorizo", "BIFE DE CHORIZO"]], g: "carne", d: "Papas rústicas, ensalada y criolla", star: 1, largo: "Bife de chorizo con papas rústicas, ensalada y salsa criolla." },
+    { items: [["Matambre a la pizza", "MATAMBRE A LA PIZZA"]], g: "carne", d: "Con papas fritas" },
+    { items: [["Pollo al champi", "POLLO AL CHAMPI CON PAPAS ESPANOLAS"]], g: "pollo", d: "Con papas españolas", largo: "Pollo con salsa de champiñones. Sale con papas españolas." },
+    { items: [["Pollo al verdeo", "POLLO AL VERDEO CON PAPAS ESPANOLAS"]], g: "pollo", d: "Con papas españolas", largo: "Pollo con salsa de cebolla de verdeo. Sale con papas españolas." },
+    { items: [["Chicken grill al limón", "CHICKEN GRILL AL LIMON"]], g: "pollo", d: "Con calabazas asadas", largo: "Pechuga grillada al limón, con calabazas asadas." },
+    { items: [["Sándwich de cuadril completo", "SANDWICH DE CUADRIL COMPLETO"]], g: "carne", d: "Lechuga, tomate, jamón, queso y huevo", largo: "Sándwich de cuadril con lechuga, tomate, jamón, queso y huevo. Sale con papas fritas." },
     { items: [["Sugerencia del chef", "SUGERENCIA DEL CHEF"]], d: "Cada día algo distinto, consultá", largo: "Todos los días tenemos algo distinto. Preguntá qué hay hoy." }
   ] },
   // 2/12 (Marcos): los risottos, categoría aparte (en Fudo siguen en PRINCIPALES). solo/excluir: qué productos de la categoría de Fudo van en cada una.
