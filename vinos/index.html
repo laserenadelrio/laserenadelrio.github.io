@@ -24,13 +24,25 @@
   main { padding: 6px 16px 10px; }
   section { padding-top: 18px; scroll-margin-top: 56px; }
   h2 { font-family: Georgia, serif; font-weight: 400; font-size: 15px; letter-spacing: 0.24em; text-transform: uppercase; color: var(--verde); border-bottom: 2px solid var(--oro); padding-bottom: 5px; margin-bottom: 4px; }
-  .vino { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px dotted #cdbd9f; }
-  .vino:last-child { border-bottom: none; }
-  .vino .ft { width: 46px; height: 46px; border-radius: 8px; object-fit: cover; flex: none; background: #ece2cd; }
-  .vino .tx { flex: 1; min-width: 0; }
-  .vino .n { font-weight: 600; font-size: 16px; line-height: 1.25; }
-  .vino .d { font-family: Georgia, serif; font-style: italic; color: var(--gris); font-size: 13.5px; margin-top: 2px; }
-  .vino .p { font-family: Bahnschrift, "Segoe UI", sans-serif; font-weight: 700; font-size: 16px; color: var(--verde); white-space: nowrap; }
+  /* 5/12 (Marcos): mosaico de a tres; al tocar un vino se abre su ficha. */
+  .mos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 10px 0 4px; }
+  .vino { background: #fbf7ee; border: 1px solid var(--linea); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform .15s; }
+  .vino:active { transform: scale(.97); }
+  .vino .ft { width: 100%; aspect-ratio: 1 / 1.15; object-fit: cover; display: block; background: #ece2cd; }
+  .vino .ft.vacia { display: flex; align-items: center; justify-content: center; font-size: 30px; }
+  .vino .n { font-weight: 600; font-size: 13px; line-height: 1.2; padding: 7px 7px 2px; flex: 1; }
+  .vino .p { font-family: Bahnschrift, "Segoe UI", sans-serif; font-weight: 700; font-size: 14px; color: var(--verde); padding: 0 7px 8px; }
+  .fondo { position: fixed; inset: 0; background: rgba(20, 30, 22, .55); z-index: 10; display: none; align-items: flex-end; justify-content: center; }
+  .fondo.ve { display: flex; }
+  .hoja { background: var(--papel); width: 100%; max-width: 560px; max-height: 92vh; overflow-y: auto; border-radius: 18px 18px 0 0; position: relative; animation: sube .25s ease-out; }
+  @keyframes sube { from { transform: translateY(40px); opacity: .4; } to { transform: none; opacity: 1; } }
+  .hoja img { width: 100%; max-height: 58vh; object-fit: contain; background: #ece2cd; display: block; }
+  .hoja .cx { padding: 16px 18px 24px; }
+  .hoja h3 { font-family: Georgia, serif; font-weight: 400; font-size: 23px; color: var(--verde); }
+  .hoja .g { font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--oro); font-weight: 700; margin-bottom: 4px; }
+  .hoja .d { font-family: Georgia, serif; font-style: italic; color: var(--gris); font-size: 15px; margin-top: 6px; line-height: 1.4; }
+  .hoja .p { font-family: Bahnschrift, sans-serif; font-weight: 700; font-size: 22px; color: var(--verde); margin-top: 10px; }
+  .hoja .x { position: sticky; top: 8px; float: right; margin: 8px 8px -44px 0; width: 36px; height: 36px; border-radius: 50%; border: none; background: rgba(35, 64, 46, .85); color: var(--papel); font-size: 20px; cursor: pointer; z-index: 1; }
   .descorche { margin: 22px 0 8px; border: 1.5px dashed var(--oro); border-radius: 10px; background: #fbf7ee; padding: 12px 14px; display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
   .descorche b { font-family: Bahnschrift, sans-serif; color: var(--verde); }
   footer { text-align: center; padding: 22px 16px 30px; color: var(--gris); font-size: 13.5px; line-height: 1.7; border-top: 2px solid var(--oro); margin: 18px 16px 0; }
@@ -63,20 +75,37 @@
 <script src="vinos.js"></script>
 <script>
   function slug(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-"); }
-  var nav = "", html = "";
+  function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var nav = "", html = "", TODOS = [];
   VINOS.forEach(function (g) {
     var id = slug(g.grupo);
     nav += '<a href="#' + id + '">' + g.grupo + '</a>';
-    html += '<section id="' + id + '"><h2>' + g.grupo + '</h2>';
+    html += '<section id="' + id + '"><h2>' + g.grupo + '</h2><div class="mos">';
     g.items.forEach(function (v) {
-      html += '<div class="vino">' + (v.foto ? '<img class="ft" loading="lazy" alt="" src="' + v.foto + '">' : '') +
-        '<div class="tx"><div class="n">' + v.nombre + '</div>' + (v.nota ? '<div class="d">' + v.nota + '</div>' : '') + '</div><div class="p">' + precio(v.precio) + '</div></div>';
+      v.g = g.grupo; TODOS.push(v);
+      html += '<div class="vino" role="button" tabindex="0" data-i="' + (TODOS.length - 1) + '">' + (v.foto ? '<img class="ft" loading="lazy" alt="" src="' + esc(v.foto) + '">' : '<div class="ft vacia">🍷</div>') +
+        '<div class="n">' + esc(v.nombre) + '</div><div class="p">' + precio(v.precio) + '</div></div>';
     });
-    html += '</section>';
+    html += '</div></section>';
   });
   if (DESCORCHE) html += '<div class="descorche"><span>¿Traés tu vino? Descorche</span><b>' + precio(DESCORCHE) + '</b></div>';
   document.getElementById("nav").innerHTML = nav;
   document.getElementById("lista").innerHTML = html;
+  // Ficha del vino: foto grande, nombre, bodega o nota, descripción de Fudo y precio.
+  var fondo = document.createElement("div"); fondo.className = "fondo"; document.body.appendChild(fondo);
+  function abrir(i) {
+    var v = TODOS[i]; if (!v) return;
+    fondo.innerHTML = '<div class="hoja" role="dialog" aria-label="' + esc(v.nombre) + '"><button class="x" type="button" aria-label="Cerrar">×</button>' +
+      (v.foto ? '<img alt="" src="' + esc(v.foto) + '">' : '') + '<div class="cx"><div class="g">' + esc(v.g) + '</div><h3>' + esc(v.nombre) + '</h3>' +
+      (v.nota ? '<div class="d">' + esc(v.nota) + '</div>' : '') + (v.desc ? '<div class="d">' + esc(v.desc) + '</div>' : '') +
+      '<div class="p">' + precio(v.precio) + '</div></div></div>';
+    fondo.classList.add("ve"); document.body.style.overflow = "hidden";
+  }
+  function cerrar() { fondo.classList.remove("ve"); document.body.style.overflow = ""; }
+  fondo.addEventListener("click", function (e) { if (e.target === fondo || e.target.closest(".x")) cerrar(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") cerrar(); });
+  document.getElementById("lista").addEventListener("click", function (e) { var t = e.target.closest(".vino"); if (t) abrir(+t.dataset.i); });
+  document.getElementById("lista").addEventListener("keydown", function (e) { var t = e.target.closest(".vino"); if (t && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); abrir(+t.dataset.i); } });
   document.getElementById("act").textContent = "Precios actualizados al " + ACTUALIZADA.split(" ")[0] + ".";
 </script>
 </body>
