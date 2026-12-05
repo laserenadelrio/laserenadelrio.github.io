@@ -85,9 +85,10 @@
     /* Caipi-Rudolph tirando del trineo con comida (2/12, Marcos): cruza el pie del encabezado */
     "header.conTrineo{padding-bottom:72px}",
     "header.conTrineo::after{content:\"\";position:absolute;left:0;right:0;bottom:0;height:16px;z-index:1;background:radial-gradient(ellipse at 20% 100%,rgba(246,240,228,.22) 0 40%,transparent 41%),radial-gradient(ellipse at 65% 100%,rgba(246,240,228,.18) 0 45%,transparent 46%),linear-gradient(transparent,rgba(246,240,228,.12))}",
-    ".nav-tr{position:absolute;z-index:3;left:0;bottom:8px;width:150px;height:50px;cursor:pointer;-webkit-tap-highlight-color:transparent;background:none;border:0;padding:0;animation:trineo 24s linear infinite;animation-delay:-3s}",
+    ".nav-tr{position:absolute;z-index:3;left:0;bottom:8px;width:150px;height:50px;cursor:pointer;-webkit-tap-highlight-color:transparent;background:none;border:0;padding:0;animation:trineo 13s linear infinite;animation-delay:-2s}",
     ".nav-tr svg{width:100%;height:100%;display:block;overflow:visible}",
-    "@keyframes trineo{0%{transform:translateX(-160px)}58%,100%{transform:translateX(calc(min(100vw,640px) + 10px))}}",
+    "@keyframes trineo{0%{transform:translateX(-160px)}80%,100%{transform:translateX(calc(min(100vw,640px) + 10px))}}",
+    ".nav-tr.para,.nav-tr.para .sube,.nav-tr.para .pata{animation-play-state:paused}",
     ".nav-tr .sube{animation:bote .32s ease-in-out infinite alternate}",
     "@keyframes bote{to{transform:translateY(-1.6px)}}",
     ".nav-tr .pata{transform-box:fill-box;transform-origin:50% 0;animation:pata .32s ease-in-out infinite alternate}",
@@ -101,7 +102,7 @@
     ".nav-tr.ladra .cab{animation:ladra .3s ease-out 2}",
     "@keyframes ladra{50%{transform:translate(1px,-2px) rotate(-6deg)}}",
     ".nav-tr .cab{transform-box:fill-box;transform-origin:30% 80%}",
-    ".nav-tr .bub{position:absolute;bottom:100%;left:70px;margin-bottom:2px;background:#f6f0e4;color:#1f3a2b;font-size:11.5px;line-height:1.25;font-weight:600;padding:5px 8px;border-radius:10px 10px 10px 2px;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:0;transition:opacity .25s;pointer-events:none}",
+    ".nav-tr .bub{position:absolute;bottom:100%;left:70px;margin-bottom:2px;background:#f6f0e4;color:#1f3a2b;font-size:11.5px;line-height:1.25;font-weight:600;padding:5px 8px;border-radius:10px 10px 10px 2px;white-space:normal;width:max-content;max-width:min(210px,calc(100vw - 24px));box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:0;transition:opacity .25s;pointer-events:none}",
     ".nav-tr .bub.on{opacity:1}",
     "@media (prefers-reduced-motion:reduce){.nav-tr{animation:none;left:12px}.nav-tr .pata,.nav-tr .cola,.nav-tr .sube,.nav-tr .brillo{animation:none}}",
     "@media (max-width:360px){.nav-sn{width:62px;height:62px}.nav-ar{width:42px;height:58px}}",
@@ -192,11 +193,12 @@
     if (modo !== "normal") f.querySelectorAll(".copo").forEach(function (x) { if (x.style.animationIterationCount !== "1") x.remove(); });
   }
   function tarjeta(clase, html) {
-    // 2/12: la tarjeta va arriba de los paneles del hub (#avisos), así se ve aunque la carta esté cerrada.
-    var cont = document.getElementById("avisos") || document.getElementById("carta"); if (!cont) return null;
+    // 5/12 (Marcos): la tarjeta va adentro de Nuestra Carta (arriba de "Ahora conviene"), así la portada no cambia de tamaño.
+    var ref = document.getElementById("ahoraCont"), cont = ref ? ref.parentNode : (document.getElementById("avisos") || document.getElementById("carta"));
+    if (!cont) return null;
     var d = document.createElement("section");
     d.className = "tclima " + clase + " noBusca"; d.id = "tclima"; d.innerHTML = html;
-    cont.insertBefore(d, cont.firstChild); linkClub(d); return d;
+    cont.insertBefore(d, ref || cont.firstChild); linkClub(d); return d;
   }
   function mostrarLluvia() {
     var hora = new Date().getHours();
@@ -341,8 +343,13 @@
     tr.innerHTML = TRINEO + '<span class="bub"></span>'; header.appendChild(tr);
     var fraseC = 0;
     tr.addEventListener("click", function () {
+      // 5/12 (Marcos): el trineo se frena mientras Caipi habla y el globito se acomoda para que entre entero en la pantalla.
       var b = tr.querySelector(".bub"); b.textContent = FRASES_CAIPI[fraseC++ % FRASES_CAIPI.length];
-      b.classList.add("on"); clearTimeout(b._t); b._t = setTimeout(function () { b.classList.remove("on"); }, 2600);
+      tr.classList.add("para"); b.style.left = "70px";
+      var rb = b.getBoundingClientRect(), ancho = Math.min(window.innerWidth, 640);
+      if (rb.right > ancho - 8) b.style.left = (70 - (rb.right - ancho + 8)) + "px";
+      rb = b.getBoundingClientRect(); if (rb.left < 8) b.style.left = (parseFloat(b.style.left) + 8 - rb.left) + "px";
+      b.classList.add("on"); clearTimeout(b._t); b._t = setTimeout(function () { b.classList.remove("on"); tr.classList.remove("para"); }, 3800);
       tr.classList.remove("ladra"); void tr.offsetWidth; tr.classList.add("ladra");
     });
     var ci = 0, bocados = 0, fraseA = 0;
