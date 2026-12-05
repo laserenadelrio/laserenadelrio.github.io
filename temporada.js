@@ -454,6 +454,9 @@
   function luckyCarta() {
     if (qs.get("lucky") === "0") return;
     var fotos = [].slice.call(document.querySelectorAll("#carta .ft:not(.vacia)")).filter(function (f) { return f.querySelector("img") && !f.closest("#tclima"); });
+    // 5/12 (Marcos): solo en uno de los platos estrella (los preferidos de la casa, `star` en carta.js).
+    var estrella = fotos.filter(function (f) { return f.closest(".star"); });
+    if (estrella.length) fotos = estrella;
     if (!fotos.length || !window.DUENDE) return;
     var ft = fotos[Math.floor(Math.random() * fotos.length)];
     if (getComputedStyle(ft).position === "static") ft.style.position = "relative";
