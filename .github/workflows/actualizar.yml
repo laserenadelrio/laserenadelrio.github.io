@@ -1,8 +1,10 @@
-# Cada hora lee la carta QR de Fudo y, si cambió algún producto o precio, actualiza la página publicada.
+# Lee la carta QR de Fudo y, si cambió algún producto o precio, actualiza la página publicada.
+# 5/12: se pide cada 5 minutos porque GitHub corre las tareas programadas cuando puede y salteaba muchas
+# (con "cada hora" llegaba a correr 1 a 3 veces por día). El repo es público: no consume minutos pagos.
 name: Actualizar carta desde Fudo
 on:
   schedule:
-    - cron: "15 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
