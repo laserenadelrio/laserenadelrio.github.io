@@ -49,9 +49,9 @@ var EVENTOS = [
     info: ["Truco, chinchón, podrida, carioca, generala y desconfío.", "Se juega por la gloria, nunca por plata.", "Después del estreno, todos los jueves desde las 20 h."],
     boton: "Reservá tu mesa", wa: "¡Hola! Quiero reservar una mesa para el Jueves de Juegos del 3/12." },
   { mostrar: "2026-11-20", dia: "2026-12-05", hasta: "2026-12-08", fecha: "Del sábado 5 al martes 8/12", tag: "Aniversario", ic: "🎉",
-    t: "¡La Serena cumple 3 años!", s: "Brindis ¡Sláinte! a las 21 h, torta por mesa y empanadas de carne a $2.000, como en 2023, de 20 a 21 h. El lunes 7 abrimos.",
+    t: "¡La Serena cumple 3 años!", s: "Brindis ¡Sláinte! a las 21 h, torta por mesa y empanada de carne a $2.000, como en 2023, desde las 20 h (una por persona). El lunes 7 abrimos.",
     foto: ["fotos/eventos/aniversario-cabana.jpg"], credito: "Foto: @sebastian_penna",
-    info: ["Festejamos del sábado 5 al martes 8/12.", "Empanadas de carne a 2.000, como en 2023, de 20 a 21 h.", "Brindis ¡Sláinte! a las 21 h y torta por mesa.", "El lunes 7 y el martes 8 son feriado y abrimos. El miércoles 9 cerramos.", "Arranca el Club La Serena: hacete socio."],
+    info: ["Festejamos del sábado 5 al martes 8/12.", "Empanada de carne a 2.000, como en 2023, desde las 20 h hasta el cierre: una por persona.", "Brindis ¡Sláinte! a las 21 h y torta por mesa.", "El lunes 7 y el martes 8 son feriado y abrimos. El miércoles 9 cerramos.", "Arranca el Club La Serena: hacete socio."],
     boton: "Reservá tu mesa", wa: "¡Hola! Quiero reservar una mesa para el aniversario de La Serena." }
 ];
 
