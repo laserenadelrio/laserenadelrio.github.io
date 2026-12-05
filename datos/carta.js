@@ -100,6 +100,8 @@ var CARTA = [
     { t: "A caballo", tf: "Milanesa a caballo", items: [["", "MILANESA A CABALLO"], ["", "MILANESA DE POLLO A CABALLO"]], cols: 1 },
     { t: "Olivia", tf: "Milanesa Olivia", items: [["", "MILANESA OLIVIA"], ["", "MILANESA DE POLLO OLIVIA"]], d: "Acelga a la crema y muzzarella", largo: "Milanesa con acelga a la crema y muzzarella.", cols: 1 },
     { t: "Milanga del Viejo", items: [["", "MILANGA DEL VIEJO"], ["", "MILANGA DEL VIEJO (DE POLLO)"]], d: "Cuatro quesos, con puré", cols: 1 },
+    // 5/12 (Marcos): nueva, de ternera y de pollo, con las demás (no "Al pan").
+    { t: "Cheddar y bacon", tf: "Milanesa con cheddar y bacon", items: [["", "MILANESA CON CHEDDAR Y BACON"], ["", "MILANESA DE POLLO CON CHEDDAR Y BACON"]], d: "Cheddar fundido y bacon crocante", cols: 1 },
     { sub: "Al pan", ic: "🥖" },
     { items: [["Sándwich de milanesa completo", "SANDWICH DE MILANESA COMPLETO"]], d: "Lechuga, tomate, jamón, queso y huevo", largo: "En pan ciabattiggia, con lechuga, tomate, jamón, queso y huevo frito." }
   ] },
@@ -129,7 +131,7 @@ var CARTA = [
     { items: [["Caesar", "ENSALADA CAESAR"], ["con pollo", "ENSALADA CAESAR CON POLLO"]] },
     { items: [["Mixta", "ENSALADA MIXTA"]], d: "Lechuga, tomate y cebolla" }
   ] },
-  { fudo: "MENU INFANTIL", nota: "Con Cepita de 200 ml", filas: [
+  { fudo: "MENU INFANTIL", nota: "Con Cepita de 200 ml", mosaico: 3, filas: [
     { items: [["Cheeseburger kids", "CHEESEBURGER KIDS"]], d: "Con papas fritas", largo: "Con papas fritas. Incluye una Cepita de 200 ml de manzana, naranja o multifruta." },
     { items: [["Nuggets kids", "NUGGETS KIDS"]], d: "6 nuggets con papas fritas", largo: "6 nuggets con papas fritas. Incluye una Cepita de 200 ml de manzana, naranja o multifruta." },
     { items: [["Fideos con tuco", "FIDEOS CON TUCO KIDS"]], largo: "Incluye una Cepita de 200 ml de manzana, naranja o multifruta." }
@@ -165,7 +167,6 @@ var CARTA = [
     { t: "Licuado especial", items: [["frutilla con naranja", "LICUADO DE FRUTILLA CON JUGO DE NARANJA"], ["maracuyá con naranja", "LICUADO DE MARACUYA Y NARANJA"], ["frutos rojos", "LICUADO DE FRUTOS ROJOS"]], lista: 1, d: "Elegí un sabor: son tres licuados distintos" }
   ] },
   // 29/11 (Marcos): mismo formato que las pizzas y las empanadas (mosaico: 3, de a tres por renglón).
-  // Los tostados XL se discontinúan (ocultos en ajustes.js): quedan los árabes. El "Tostado XL completo" pasa a ser el Sándwich XL.
   { fudo: "COSAS SALADAS", mosaico: 3, filas: [
     { items: [["Medialuna", "MEDIALUNA"]], foto: "fotos/promo-cafe/medialunas.jpg" },
     { items: [["Medialuna con jamón y queso", "MEDIALUNA CON JAMON Y QUESO"]] },
@@ -173,11 +174,12 @@ var CARTA = [
     { items: [["Huevos revueltos", "HUEVOS REVUELTOS"]], d: "Con tostadas y queso crema", largo: "4 huevos revueltos, con tostadas y queso crema." },
     { items: [["Avocado toast", "AVOCADO TOAST"]], d: "Huevos revueltos, tostadas, queso crema y palta", star: 1, largo: "4 huevos revueltos, con tostadas, queso crema y palta." },
     { t: "Sándwich XL de jamón, queso, tomate y huevo", items: [["", "SANDWICH XL DE JAMON, QUESO, TOMATE Y HUEVO"], ["", "TOSTADO XL DE JAMON, QUESO, TOMATE Y HUEVO"]], solo1: 1, d: "En pan ciabattiggia XL", largo: "Sándwich de jamón, queso, tomate y huevo, en pan ciabattiggia XL." },
-    // Desplegable con los tres tostados (29/11). El caprese en Fudo todavía figura como TOSTADO XL CAPRESSE (no hay árabe caprese).
-    { sub: "Tostados en pan árabe", desp: 1, abierta: 1, ic: "🥪" },
-    { t: "Queso y tomate", tf: "Tostado árabe de queso y tomate", items: [["", "TOSTADO ARABE DE QUESO Y TOMATE"]] },
-    { t: "Jamón y queso", tf: "Tostado árabe de jamón y queso", items: [["", "TOSTADO ARABE DE JAMON Y QUESO"]] },
-    { t: "Caprese", tf: "Tostado árabe caprese", items: [["", "TOSTADO ARABE CAPRESSE"], ["", "TOSTADO ARABE CAPRESE"], ["", "TOSTADO XL CAPRESSE"]], solo1: 1 }
+    // 5/12 (Marcos): vuelven los tostados XL. Van unificados como las milanesas: cada tostado con su precio en pan XL y en pan árabe.
+    { sub: "Tostados", ic: "🥪" },
+    { cols: ["Pan XL", "Pan árabe"] },
+    { t: "Queso y tomate", tf: "Tostado de queso y tomate", items: [["", "TOSTADO XL DE QUESO Y TOMATE"], ["", "TOSTADO ARABE DE QUESO Y TOMATE"]], cols: 1 },
+    { t: "Jamón y queso", tf: "Tostado de jamón y queso", items: [["", "TOSTADO XL DE JAMON Y QUESO"], ["", "TOSTADO ARABE DE JAMON Y QUESO"]], cols: 1 },
+    { t: "Caprese", tf: "Tostado caprese", items: [["", "TOSTADO XL CAPRESSE"], ["", "TOSTADO ARABE CAPRESSE"]], cols: 1 }
   ] },
   { fudo: "COSAS DULCES Y POSTRES", mosaico: 3, filas: [
     { items: [["Pastelito", "PASTELITOS"]], d: "Membrillo o batata", largo: "Pastelitos caseros de membrillo o de batata." },
@@ -210,18 +212,20 @@ var CARTA = [
     { items: [["Heineken", "CERVEZA HEINEKEN DE LITRO"]] },
     { items: [["Grolsch", "CERVEZA GROLSCH DE LITRO"], ["Miller", "CERVEZA MILLER DE LITRO"], ["Imperial Golden", "CERVEZA IMPERIAL GOLDEN DE LITRO"], ["Imperial Lager", "CERVEZA IMPERIAL LAGER DE LITRO"]], sep: ", ", foto: "CERVEZA IMPERIAL LAGER DE LITRO" },
     { sub: "Latas de 473 ml", ic: "🍻" },
-    { t: "Antares", items: [["Session IPA", "CERVEZA ANTARES SESSION IPA 473CC"], ["IPA lupulada", "CERVEZA ANTARES IPA LUPULADA 473CC"], ["Honey", "CERVEZA ANTARES HONEY 473CC"], ["XPA", "CERVEZA ANTARES XPA 473CC"]], lista: 1 },
+    // 5/12 (Marcos): "Línea Antares" con todas (en Fudo algunas dicen 473ML y otras 473cc: van las dos formas) y las sin alcohol dentro de su línea, marcadas.
+    { t: "Línea Antares", items: [["Session IPA", "CERVEZA ANTARES SESSION IPA 473ML"], ["Session IPA", "CERVEZA ANTARES SESSION IPA 473CC"], ["IPA lupulada", "CERVEZA ANTARES IPA LUPULADA 473CC"], ["IPA lupulada", "CERVEZA ANTARES IPA LUPULADA 473ML"],
+      ["Honey", "CERVEZA ANTARES HONEY 473CC"], ["Honey", "CERVEZA ANTARES HONEY 473ML"], ["XPA", "CERVEZA ANTARES XPA 473CC"], ["XPA", "CERVEZA ANTARES XPA 473ML"], ["IPA 0% sin alcohol", "CERVEZA ANTARES IPA 0%"]], lista: 1, d: "Con opción sin alcohol", marca: "0% sin alcohol" },
     { items: [["Heineken", "CERVEZA HEINEKEN 473ML"], ["Grolsch", "CERVEZA GROLSCH 473ML"]] },
-    { t: "Línea Imperial", items: [["Lager", "CERVEZA IMPERIAL LAGER 473ML"], ["Golden", "CERVEZA IMPERIAL GOLDEN 473ML"], ["Roja", "CERVEZA IMPERIAL ROJA 473ML"], ["IPA", "CERVEZA IMPERIAL IPA 473ML"], ["APA", "CERVEZA IMPERIAL APA 473ML"], ["Stout", "CERVEZA IMPERIAL STOUT 473ML"]], lista: 1 },
+    { t: "Línea Imperial", items: [["Lager", "CERVEZA IMPERIAL LAGER 473ML"], ["Golden", "CERVEZA IMPERIAL GOLDEN 473ML"], ["Roja", "CERVEZA IMPERIAL ROJA 473ML"], ["IPA", "CERVEZA IMPERIAL IPA 473ML"], ["APA", "CERVEZA IMPERIAL APA 473ML"], ["Stout", "CERVEZA IMPERIAL STOUT 473ML"], ["Golden 0% sin alcohol", "CERVEZA IMPERIAL GOLDEN 0% 473ML"]], lista: 1, d: "Con opción sin alcohol", marca: "0% sin alcohol" },
     { items: [["Miller", "CERVEZA MILLER 473ML"], ["Warsteiner", "CERVEZA WARSTEINER 473ML"]] }
   ] },
-  { fudo: "TRAGOS", vermut: 1, filas: [
+  { fudo: "TRAGOS", vermut: 1, mosaico: 3, filas: [
     { items: [["Fernet", "FERNET CON COCA"], ["Campari", "CAMPARI CON NARANJA"], ["Aperol", "APEROL SPRITZ"], ["Gin Tonic", "GIN TONIC"], ["Gancia", "GANCIA"]], sep: ", " },
     { items: [["Caipiroska", "CAIPIROSKA"], ["Caipirinha", "CAIPIRINHA"]] },
     { items: [["Daiquiri de frutilla", "DAIQUIRI DE FRUTILLA"], ["Negroni", "NEGRONI"], ["Jungle juice con vodka", "JUNGLE JUICE CON VODKA"]], sep: ", " },
     { items: [["Whiskey Johnnie Walker Red Label", "WHISKEY JOHNNIE WALKER RED LABEL"]], d: "Medida" }
   ], usa: ["VERMUT ROSSO CON SODA", "VERMUT BIANCO CON SODA"] },
-  { fudo: "VINOS Y ESPUMANTES", soloFilas: 1, vinos: 1, filas: [
+  { fudo: "VINOS Y ESPUMANTES", soloFilas: 1, vinos: 1, mosaico: 3, filas: [
     { t: "Copa de vino tinto o blanco", items: [["Tinto", "COPA DE VINO TINTO"], ["Blanco", "COPA DE VINO BLANCO"]] },
     { items: [["Sidra 1888", "SIDRA 1888 473ML"]], d: "Lata de 473 ml" },
     { items: [["Descorche", "DESCORCHE"]], d: "¿Traés tu vino?" }
