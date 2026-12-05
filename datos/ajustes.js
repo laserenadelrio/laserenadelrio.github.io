@@ -25,10 +25,11 @@ var AJUSTES = {
   "DON DAVID MALBEC": { nota: "El Esteco · Cafayate, Salta" },
   "TRAPICHE MEDALLA MALBEC 2023": { nota: "Mendoza" },
   "ALARIS DULCE COSECHA": { nota: "Trapiche · Mendoza" },
-  // Tostados XL: discontinuados (Marcos, 29/11). Quedan los árabes; el XL completo es ahora el Sándwich XL (en carta.js).
-  "TOSTADO XL DE QUESO Y TOMATE": { ocultar: true },
-  "TOSTADO XL DE JAMON Y QUESO": { ocultar: true }
-  // TOSTADO XL CAPRESSE no se oculta: es el "Tostado árabe caprese" de la carta (29/11) hasta que se renombre en Fudo.
+  // 5/12 (Marcos): vuelven los tostados XL; en la carta van juntos con los árabes (columnas Pan XL · Pan árabe, en carta.js).
+  // Grupo fijo en la carta de vinos (5/12, Marcos): el blend de blancas no es tinto y el Gambei es espumante.
+  "FINCA LAS MORAS YES BLEND DE BLANCAS": { nombre: "Finca Las Moras Yes · Blend de blancas", grupo: "Blancos, rosados y dulces" },
+  "FINCA LAS MORAS YES BLEND DE ROSÉ": { nombre: "Finca Las Moras Yes · Blend de rosé", grupo: "Blancos, rosados y dulces" },
+  "NORTON GAMBEI": { grupo: "Espumantes" }
   // Ejemplos: "ALGO": { ocultar: true }   ·   "UN VINO": { grupo: "Tintos" }
 };
 
