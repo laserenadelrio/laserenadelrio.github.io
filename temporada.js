@@ -3,7 +3,7 @@
      · Cartelito en el encabezado: temperatura ahora, cómo está el cielo y el pronóstico del día (mínima, máxima y chance de lluvia).
      · DÍA DE LLUVIA (solo si está lloviendo en este momento): tarjeta "Llueve en La Serena" con las promos del protocolo de lluvia
        y el cartón Sudestada para socios (link al Club), y gotas suaves en el encabezado.
-     · DÍA DE SOL Y CALORCITO (día despejado con máxima de 27 °C o más, y sol en este momento): sol con rayos que giran detrás
+     · DÍA DE SOL Y CALORCITO (día despejado con máxima de 30 °C o más; protocolo de calor desde 30 °C, Marcos 6/12, y sol en este momento): sol con rayos que giran detrás
        del logo y tarjeta "Sol y calorcito en la cabaña" (protocolo de calor: jarra de agua fresca de cortesía, limonada; socios:
        la limonada de cortesía al llegar).
    NAVIDAD (1/12 al 6/1): gorrito en el logo, Papá Noel que come (se toca y muerde; cada tres bocados cambia de comida: pizza,
@@ -167,7 +167,7 @@
     var ll = window.LLUEVE === true || esLluvia(cu.weather_code) || (cu.precipitation || 0) >= 0.1 || (cu.rain || 0) >= 0.1 || (cu.showers || 0) >= 0.1;
     var max = dy.temperature_2m_max && dy.temperature_2m_max[0], min = dy.temperature_2m_min && dy.temperature_2m_min[0];
     var prob = dy.precipitation_probability_max && dy.precipitation_probability_max[0];
-    var sol = !ll && cu.is_day && cu.weather_code <= 1 && (dy.weather_code ? dy.weather_code[0] <= 2 : true) && max >= 27;
+    var sol = !ll && cu.is_day && cu.weather_code <= 1 && (dy.weather_code ? dy.weather_code[0] <= 2 : true) && max >= 30;
     // cartelito
     var e = estado(cu.weather_code, cu.is_day);
     var c = header.querySelector(".clima");
