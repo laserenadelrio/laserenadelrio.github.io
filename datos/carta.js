@@ -174,12 +174,12 @@ var CARTA = [
     { items: [["Huevos revueltos", "HUEVOS REVUELTOS"]], d: "Con tostadas y queso crema", largo: "4 huevos revueltos, con tostadas y queso crema." },
     { items: [["Avocado toast", "AVOCADO TOAST"]], d: "Huevos revueltos, tostadas, queso crema y palta", star: 1, largo: "4 huevos revueltos, con tostadas, queso crema y palta." },
     { t: "Sándwich XL de jamón, queso, tomate y huevo", items: [["", "SANDWICH XL DE JAMON, QUESO, TOMATE Y HUEVO"], ["", "TOSTADO XL DE JAMON, QUESO, TOMATE Y HUEVO"]], solo1: 1, d: "En pan ciabattiggia XL", largo: "Sándwich de jamón, queso, tomate y huevo, en pan ciabattiggia XL." },
-    // 5/12 (Marcos): vuelven los tostados XL. Van unificados como las milanesas: cada tostado con su precio en pan XL y en pan árabe.
+    // 5/12 (Marcos): vuelven los tostados XL, unificados con los árabes. Valen lo mismo: un solo precio y "Pan XL o árabe";
+    // en la ficha, las dos variedades con lugar para su foto (chico: texto chico de la baldosa · conFotos: marcos de foto en la ficha).
     { sub: "Tostados", ic: "🥪" },
-    { cols: ["Pan XL", "Pan árabe"] },
-    { t: "Queso y tomate", tf: "Tostado de queso y tomate", items: [["", "TOSTADO XL DE QUESO Y TOMATE"], ["", "TOSTADO ARABE DE QUESO Y TOMATE"]], cols: 1 },
-    { t: "Jamón y queso", tf: "Tostado de jamón y queso", items: [["", "TOSTADO XL DE JAMON Y QUESO"], ["", "TOSTADO ARABE DE JAMON Y QUESO"]], cols: 1 },
-    { t: "Caprese", tf: "Tostado caprese", items: [["", "TOSTADO XL CAPRESSE"], ["", "TOSTADO ARABE CAPRESSE"]], cols: 1 }
+    { t: "Queso y tomate", tf: "Tostado de queso y tomate", items: [["Pan XL", "TOSTADO XL DE QUESO Y TOMATE"], ["Pan árabe", "TOSTADO ARABE DE QUESO Y TOMATE"]], chico: "Pan XL o árabe", d: "En pan XL o árabe", conFotos: 1 },
+    { t: "Jamón y queso", tf: "Tostado de jamón y queso", items: [["Pan XL", "TOSTADO XL DE JAMON Y QUESO"], ["Pan árabe", "TOSTADO ARABE DE JAMON Y QUESO"]], chico: "Pan XL o árabe", d: "En pan XL o árabe", conFotos: 1 },
+    { t: "Caprese", tf: "Tostado caprese", items: [["Pan XL", "TOSTADO XL CAPRESSE"], ["Pan árabe", "TOSTADO ARABE CAPRESSE"]], chico: "Pan XL o árabe", d: "En pan XL o árabe", conFotos: 1 }
   ] },
   { fudo: "COSAS DULCES Y POSTRES", mosaico: 3, filas: [
     { items: [["Pastelito", "PASTELITOS"]], d: "Membrillo o batata", largo: "Pastelitos caseros de membrillo o de batata." },
@@ -220,9 +220,17 @@ var CARTA = [
     { items: [["Miller", "CERVEZA MILLER 473ML"], ["Warsteiner", "CERVEZA WARSTEINER 473ML"]] }
   ] },
   { fudo: "TRAGOS", vermut: 1, mosaico: 3, filas: [
-    { items: [["Fernet", "FERNET CON COCA"], ["Campari", "CAMPARI CON NARANJA"], ["Aperol", "APEROL SPRITZ"], ["Gin Tonic", "GIN TONIC"], ["Gancia", "GANCIA"]], sep: ", " },
-    { items: [["Caipiroska", "CAIPIROSKA"], ["Caipirinha", "CAIPIRINHA"]] },
-    { items: [["Daiquiri de frutilla", "DAIQUIRI DE FRUTILLA"], ["Negroni", "NEGRONI"], ["Jungle juice con vodka", "JUNGLE JUICE CON VODKA"]], sep: ", " },
+    // 5/12 (Marcos): cada trago en su cuadro (antes iban juntos por precio); las tres caipis juntas como "Caipis".
+    { items: [["Fernet con Coca", "FERNET CON COCA"]] },
+    { items: [["Gin Tonic", "GIN TONIC"]] },
+    { items: [["Campari con naranja", "CAMPARI CON NARANJA"]] },
+    { items: [["Aperol Spritz", "APEROL SPRITZ"]] },
+    { items: [["Gancia", "GANCIA"]] },
+    { t: "Caipis", items: [["Caipirinha", "CAIPIRINHA"], ["Caipiroska", "CAIPIROSKA"], ["Caipirissima", "CAIPIRISSIMA"]], lista: 1, d: "Con cachaça, vodka o ron", largo: "Caipirinha (cachaça), caipiroska (vodka) o caipirissima (ron), con lima y azúcar." },
+    { items: [["Daiquiri de frutilla", "DAIQUIRI DE FRUTILLA"]] },
+    { items: [["Negroni", "NEGRONI"]] },
+    { items: [["Jungle juice con vodka", "JUNGLE JUICE CON VODKA"]] },
+    { items: [["Cuba Libre", "CUBA LIBRE"]] },
     { items: [["Whiskey Johnnie Walker Red Label", "WHISKEY JOHNNIE WALKER RED LABEL"]], d: "Medida" }
   ], usa: ["VERMUT ROSSO CON SODA", "VERMUT BIANCO CON SODA"] },
   { fudo: "VINOS Y ESPUMANTES", soloFilas: 1, vinos: 1, mosaico: 3, filas: [
