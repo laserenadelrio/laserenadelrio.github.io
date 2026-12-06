@@ -49,7 +49,17 @@
     background: linear-gradient(110deg, transparent 38%, rgba(255, 248, 225, .55) 50%, transparent 62%); background-size: 260% 100%; animation: barridoNC 3.6s ease-in-out infinite; }
   @keyframes latidoNC { 0%, 100% { box-shadow: 0 3px 0 #8a6420, 0 0 0 0 rgba(240, 200, 110, 0); } 50% { box-shadow: 0 3px 0 #8a6420, 0 0 22px 5px rgba(240, 200, 110, .6); } }
   @keyframes barridoNC { 0%, 30% { background-position: 160% 0; } 75%, 100% { background-position: -60% 0; } }
-  @media (prefers-reduced-motion: reduce) { header .nuestra:not(.on), header .nuestra:not(.on)::before { animation: none; } }
+  /* 5/12, noche (Marcos: "un detalle más"): fondo dorado con degradé, borde que brilla, chispitas que titilan y la flechita que invita a tocar. */
+  header .nuestra:not(.on) { background: linear-gradient(135deg, #d9a843 0%, #b8862b 45%, #e6c06a 100%); outline: 1.5px solid rgba(255, 236, 190, .7); outline-offset: -5px; }
+  header .nuestra .ch { position: absolute; color: #fff6dc; font-size: 13px; line-height: 1; pointer-events: none; opacity: 0; animation: chispaNC 2.4s ease-in-out infinite; text-shadow: 0 0 6px rgba(255, 240, 200, .9); }
+  header .nuestra .ch.c1 { top: 7px; left: 12%; }
+  header .nuestra .ch.c2 { bottom: 7px; right: 14%; font-size: 10px; animation-delay: .8s; }
+  header .nuestra .ch.c3 { top: 9px; right: 30%; font-size: 9px; animation-delay: 1.6s; }
+  header .nuestra.on .ch { display: none; }
+  @keyframes chispaNC { 0%, 100% { opacity: 0; transform: scale(.4) rotate(0); } 45% { opacity: 1; transform: scale(1.15) rotate(45deg); } 70% { opacity: 0; } }
+  header .nuestra:not(.on) .fl { animation: flechaNC 1.4s ease-in-out infinite; }
+  @keyframes flechaNC { 0%, 100% { transform: translateY(-1px); } 50% { transform: translateY(3px); } }
+  @media (prefers-reduced-motion: reduce) { header .nuestra:not(.on), header .nuestra:not(.on)::before, header .nuestra .ch, header .nuestra .fl { animation: none; } }
   header .nuestra svg { width: 28px; height: 28px; flex: none; margin: 0; }
   header .nuestra .fl { font-family: "Segoe UI", sans-serif; font-size: 15px; transition: transform .25s; }
   header .nuestra.on { background: var(--papel); color: var(--verde); border-radius: 16px 16px 0 0; box-shadow: none; }
@@ -647,7 +657,7 @@
     <a href="https://instagram.com/laserenadelrio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>Instagram</a>
     <a href="https://g.page/r/CQ9DtrWkzZs1EAE/review" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8l2.8 5.7 6.3.9-4.55 4.45 1.07 6.25L12 17.15 6.38 20.1l1.07-6.25L2.9 9.4l6.3-.9z"/></svg>Dejanos tu reseña</a>
   </div>
-  <button type="button" class="nuestra" data-hub="nuestra-carta" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="6.5"/><circle cx="12" cy="13" r="3.6"/><path d="M2.5 4v5.5a2 2 0 0 0 2 2M4.5 4v16M21 4c-1.6 1.2-2.4 3-2.4 5.5v2.5h2.4V20"/></svg>Nuestra Carta<span class="fl">▾</span></button>
+  <button type="button" class="nuestra" data-hub="nuestra-carta" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="6.5"/><circle cx="12" cy="13" r="3.6"/><path d="M2.5 4v5.5a2 2 0 0 0 2 2M4.5 4v16M21 4c-1.6 1.2-2.4 3-2.4 5.5v2.5h2.4V20"/></svg>Nuestra Carta<span class="fl">▾</span><span class="ch c1" aria-hidden="true">✦</span><span class="ch c2" aria-hidden="true">✦</span><span class="ch c3" aria-hidden="true">✦</span></button>
   <div id="nuestra-carta" class="hubp">
     <div class="barra"><div class="buscar"><input id="q" type="search" placeholder="Buscar en la carta…" aria-label="Buscar en la carta"></div></div>
     <div id="ahoraCont"></div><!-- 4/12 (Marcos): Ahora conviene va adentro de Nuestra Carta, no en la portada -->
