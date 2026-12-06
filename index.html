@@ -814,7 +814,7 @@
       stc: pres.some(function (i) { return sinTacc(norm(i.x.cat), i.k); }), pr: plata(pres.map(function (i) { return i.x.p.precio; })) };
     if (f.cols && cols) r.celdas = cols.map(function (c, j) { var i = pres.filter(function (q) { return q.col === j; })[0]; return { n: c, pr: i && i.x.p.precio > 0 ? i.x.p.precio : 0 }; });
     r.top = (conf || {})._top && pedidosFila(f) === conf._top;
-    r.fi = ficha({ keys: pres.map(function (i) { return i.k; }), sinGuarn: !!f.sinGuarnicion, t: f.tf || nombre, d: desc, largo: f.largo || (pres.length === 1 && !f.d ? descFudo(pres[0].v.desc) : ""), cat: cat, conf: conf, stc: r.stc, star: f.star, foto: fotos[0], pr: r.pr,
+    r.fi = ficha({ vf: !!f.conFotos, keys: pres.map(function (i) { return i.k; }), sinGuarn: !!f.sinGuarnicion, t: f.tf || nombre, d: desc, largo: f.largo || (pres.length === 1 && !f.d ? descFudo(pres[0].v.desc) : ""), cat: cat, conf: conf, stc: r.stc, star: f.star, foto: fotos[0], pr: r.pr,
       vars: pres.length > 1 ? pres.map(function (i) { return { n: i.lab ? cap(i.lab) : cols ? cols[i.col] : i.v.nombre, pr: i.x.p.precio, foto: i.x.p.foto }; }) : [] });
     return r;
   }
@@ -836,7 +836,7 @@
     return '<div class="e' + (r.star ? ' star' : '') + (r.top ? ' top' : '') + '" data-pd="' + r.fi + '" role="button" tabindex="0" data-b="' + esc(sinAcento((r.nombre + " " + r.desc + " " + cat + (r.top ? " mas pedido" : "")).toLowerCase())) + '">' + (r.top ? MP : '') + (r.entera && r.src ? marcoEntera(r.src) : marcoFoto(r.src)) +
       // marca (5/12): etiqueta sobre la foto, ej. "0% sin alcohol" en las líneas de cerveza que la tienen.
       (f.marca && f.items.some(function (it) { return /0%/.test(it[1]) && P[norm(it[1])] && producto(P[norm(it[1])].cat, P[norm(it[1])].p); }) ? '<span class="tp sa">' + esc(f.marca) + '</span>' : '') +
-      '<div class="n"><span>' + esc(r.nombre) + (r.stc ? '<span class="stc">*</span>' : '') + (r.lista && r.n > 1 ? '<small>' + r.n + ' variedades</small>' : '') + '</span></div><div class="pe">' + pr + '</div></div>';
+      '<div class="n"><span>' + esc(r.nombre) + (r.stc ? '<span class="stc">*</span>' : '') + (f.chico ? '<small>' + esc(f.chico) + '</small>' : r.lista && r.n > 1 ? '<small>' + r.n + ' variedades</small>' : '') + '</span></div><div class="pe">' + pr + '</div></div>';
   }
   function item(nombre, desc, pr, src, stc, star, cat, clasePrecio, fi) {
     var b = esc(sinAcento((nombre + " " + desc + " " + cat).toLowerCase()));
@@ -1388,7 +1388,8 @@
   // Ficha de un producto: foto grande, descripción completa, variedades con su precio y datos útiles de la categoría.
   function abrirPlato(i) {
     var o = FICHAS[i]; if (!o) return;
-    var c = o.conf || {}, vs = o.vars || [], conFoto = vs.some(function (v) { return v.foto; });
+    // conFotos (5/12): la fila pide lugar para la foto de cada variedad aunque Fudo todavía no tenga fotos (los tostados).
+    var c = o.conf || {}, vs = o.vars || [], conFoto = o.vf || vs.some(function (v) { return v.foto; });
     var datos = [];
     if (c.nota && !/sin tacc/i.test(c.nota) && !c.guarnicion) datos.push(c.nota + ".");
     var llevar = !/BEBIDAS|CERVEZA|TRAGOS|VINOS|CAFETERIA/.test(norm(c.fudo || ""));
