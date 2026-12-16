@@ -418,6 +418,7 @@
 
   /* Promos, como en la carta física */
   .promos { display: grid; gap: 10px; margin-top: 12px; }
+  .promos.encat { margin: 4px 0 14px; } /* 16/12: la promo arriba de su categoría */
   .promo { display: flex; border: 2px solid var(--barro); border-radius: 14px; background: #fffaf0; overflow: hidden; min-height: 104px; }
   .promo .pf { width: 104px; flex: none; display: flex; background: #ece2cd; position: relative; }
   .promo .pf img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -689,7 +690,7 @@
 <div class="aviso" id="aviso"></div>
 <script src="datos/fudo.js"></script>
 <script src="datos/ajustes.js"></script>
-<script src="datos/carta.js"></script>
+<script src="datos/carta.js?v=20261216"></script>
 <script src="datos/eventos.js"></script>
 <script src="datos/pedidos.js?v=1"></script>
 <script src="datos/vende.js?v=1"></script>
@@ -922,6 +923,7 @@
   seccion("se-viene", "Calendario", h, "", 1);
 
   // 2. Promos
+  var promosCat = {};
   var promoCat = FUDO.categorias.filter(function (c) { return /PROMO/i.test(c.nombre); })[0];
   if (promoCat) {
     // Lo que en Fudo está en Promos pero en la carta va en "Se viene" (la pizza libre de los miércoles).
@@ -935,7 +937,7 @@
       var fs = (c.fotos || []).map(foto).filter(Boolean);
       if (!fs.length && p.foto) fs = [p.foto];
       // Happy hour: las dos promos van juntas, una al lado de la otra, bajo un mismo título.
-      if (/^HAPPY HOUR/.test(k)) {
+      if (/^HAPPY HOUR/.test(k) && !c.estilo) {
         if (!hh.length) h += "%%HH%%";
         hh.push('<div class="hhi"><div class="pf">' + (fs.length ? '<img loading="lazy" alt="" src="' + esc(fs[0]) + '">' : CABANA) + '</div><div class="t">' + (c.t || esc(v.nombre)) + '</div>' +
           (c.s ? '<div class="s">' + esc(c.s) + '</div>' : '') + (p.precio ? '<div class="p">' + precio(p.precio) + '</div>' : '') + '</div>');
@@ -967,6 +969,8 @@
           '<div class="mdn">Con bebida y café o postre. Hasta las 17 h.</div></div></details>';
       }
       h += tarjeta;
+      // 16/12 (Marcos): la promo también va arriba de las categorías que dice "en" (la pizza en Pizzas, el café en Cafetería...).
+      (c.en || []).forEach(function (x) { (promosCat[norm(x)] = promosCat[norm(x)] || []).push(tarjeta); });
     });
     h += '</div>';
     if (hh.length) h = h.replace("%%HH%%", '<div class="hh" data-b="' + esc(hh.b) + '"><div class="hht">Happy hour · 17 a 20 h</div><div class="hhs">Todos los días</div><div class="hhg">' + hh.join("") + '</div></div>');
@@ -997,6 +1001,10 @@
   function renderCat(c, conf) {
     var nom = conf.titulo || nombreCategoria(c), id = slug(nom), h = "", cn = norm(c.nombre);
     hechas[cn] = 1;
+    // 16/12 (Marcos): las promos que corresponden a esta categoría, arriba de todo (mismas tarjetas que en Promos).
+    var pcs = [], nn = norm(nom);
+    Object.keys(promosCat).forEach(function (x) { if (nn.indexOf(x) === 0) pcs = pcs.concat(promosCat[x]); });
+    if (pcs.length) h += '<div class="promos encat noBusca">' + pcs.join("") + '</div>';
     if (conf.vinos) h += '<a class="avisovinos" href="vinos/"><span><b>Carta de vinos</b><span>Tintos, blancos, rosados, dulces y espumantes, con fotos</span></span><span class="fl">→</span></a>';
     if (conf.vermut) {
       var vf = P[norm(VERMUT.vasoFudo)], otros = vf ? vf.p.precio : 0;
