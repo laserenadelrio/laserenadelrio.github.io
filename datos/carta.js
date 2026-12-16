@@ -13,20 +13,25 @@
 // Si un producto se saca de Fudo, desaparece solo de su fila. Si se agrega uno nuevo, aparece al final de su categoría.
 
 // Tarjetas de promos (la clave es el nombre en Fudo). Una promo nueva en Fudo aparece sola con su texto de Fudo.
+// 16/12 (Marcos): todas las promos con el mismo formato (tarjeta verde), salvo el recuadro punteado del 10% en efectivo.
+// en: categorías de la carta donde la promo también aparece, arriba de todo (por el comienzo del título, sin tildes: "PIZZAS", "CAFETERIA"...).
 var PROMOS = {
-  "PROMO PIZZA + HEINEKEN": { estilo: "destacada", tag: "Todas las noches · de 20 a 00 h", t: "Pizza + <b>Heineken de litro de regalo</b>",
-    s: "Pizza muzzarella o napolitana al horno de barro, para compartir.", fotos: ["PIZZA MUZZARELLA", "CERVEZA HEINEKEN DE LITRO"] },
-  "MENU DEL DIA": { estilo: "verde", tag: "Martes a viernes · hasta las 17 h", t: "Menú del día", s: "Un plato distinto cada día, con bebida y café o postre." },
+  // 16/12 (Marcos): la pizza ya no trae solo Heineken: cualquier cerveza de litro o la jarra de limonada (conviene vender limonada).
+  "PROMO PIZZA + HEINEKEN": { estilo: "verde", tag: "Todas las noches · de 20 a 00 h", t: "Pizza + <b>birra de litro o jarra de limonada</b>",
+    s: "Pizza muzzarella o napolitana al horno de barro, con la cerveza de litro que elijas o una jarra de limonada.", fotos: ["PIZZA MUZZARELLA", "JARRA DE LIMONADA"],
+    en: ["PIZZAS"] },
+  "MENU DEL DIA": { estilo: "verde", tag: "Martes a viernes · hasta las 17 h", t: "Menú del día", s: "Un plato distinto cada día, con bebida y café o postre.", en: ["PRINCIPALES"] },
   // opciones: se despliega al tocar la tarjeta, con una foto por opción (de Fudo por nombre de producto, o propia en fotos/...).
   "PROMO CAFE": { estilo: "verde", tag: "Promo café", t: "Café + 2 medialunas, budín, pastelito o tostaditas", s: "", ver: "Ver las cuatro opciones",
     opciones: [["2 medialunas", "fotos/promo-cafe/medialunas.jpg"], ["Porción de budín", "BUDIN DEL DIA"], ["Pastelito casero", "PASTELITOS"], ["Tostaditas con queso crema y mermelada", "TOSTADITAS"]],
-    nota: "Tu café sale con una de las cuatro opciones." },
-  // Las dos de happy hour (las que empiezan con "HAPPY HOUR") van juntas, una al lado de la otra.
-  "HAPPY HOUR TRAGOS": { t: "2 tragos", s: "Fernet, Gin Tonic o Campari" },
-  "HAPPY HOUR CERVEZA": { t: "2 latas de Imperial", s: "De 473 ml" },
-  "PROMO CERVEZA + FRITAS": { tag: "Para picar", t: "Papas fritas + 2 latas de Imperial", s: "Latas de 473 ml.", fotos: ["CERVEZA IMPERIAL LAGER 473ML"] },
-  "PROMO CERVEZA + FRITAS CHEDDAR Y BACON": { tag: "Para picar", t: "Papas con cheddar y bacon + 2 latas de Imperial", s: "Latas de 473 ml.", fotos: ["PAPAS FRITAS CON CHEDDAR Y BACON", "CERVEZA IMPERIAL LAGER 473ML"] },
-  "PROMO RABAS + PAPAS + CERVEZA": { tag: "Pican 3", t: "Rabas + papas fritas + Imperial de litro", s: "" },
+    nota: "Tu café sale con una de las cuatro opciones.", en: ["CAFETERIA", "COSAS SALADAS"] },
+  // Happy hour: desde el 16/12 cada una en su tarjeta, como las demás promos.
+  "HAPPY HOUR TRAGOS": { estilo: "verde", tag: "Happy hour · 17 a 20 h", t: "2 tragos", s: "Fernet, Gin Tonic o Campari", en: ["TRAGOS"] },
+  "HAPPY HOUR CERVEZA": { estilo: "verde", tag: "Happy hour · 17 a 20 h", t: "2 latas de Imperial", s: "De 473 ml", en: ["CERVEZA"] },
+  "PROMO CERVEZA + FRITAS": { estilo: "verde", tag: "Para picar", t: "Papas fritas + 2 latas de Imperial", s: "Latas de 473 ml.", fotos: ["CERVEZA IMPERIAL LAGER 473ML"], en: ["ENTRADAS", "CERVEZA"] },
+  "PROMO CERVEZA + FRITAS CHEDDAR Y BACON": { estilo: "verde", tag: "Para picar", t: "Papas con cheddar y bacon + 2 latas de Imperial", s: "Latas de 473 ml.", fotos: ["PAPAS FRITAS CON CHEDDAR Y BACON", "CERVEZA IMPERIAL LAGER 473ML"], en: ["ENTRADAS", "CERVEZA"] },
+  // 16/12 (Marcos): misma bebida que la promo pizza: cualquier cerveza de litro o la jarra de limonada.
+  "PROMO RABAS + PAPAS + CERVEZA": { estilo: "verde", tag: "Pican 3", t: "Rabas + papas fritas + <b>birra de litro o jarra de limonada</b>", s: "La cerveza de litro que elijas o una jarra de limonada.", fotos: ["RABAS", "PAPAS FRITAS PORCION"], en: ["ENTRADAS"] },
   "10% EN EFECTIVO": { estilo: "cash", t: "<b>10% off</b> pagando en efectivo", s: "En consumos desde $20.000. No acumulable con otras promos.", img: "fotos/promos/efectivo.svg" }
 };
 // Productos de la categoría Promos de Fudo que no van en Promos (la pizza libre está en "Se viene", con las noches fijas).
@@ -194,7 +199,10 @@ var CARTA = [
   { fudo: "BEBIDAS", mosaico: 3, filas: [
     // 29/11: foto propia recortada de la de Fudo, con el zoom justo para que se vea la jarra entera (Marcos no quiso el fondo difuminado).
     { items: [["Jarra de limonada", "JARRA DE LIMONADA"]], d: "Con menta y jengibre", star: 1, foto: "fotos/bebidas/jarra-limonada.jpg" },
+    // 16/12 (Marcos): limonadas especiales a $3.000 más, con las pulpas de Sabor a Monte. Aparecen solas cuando se cargan en Fudo con estos nombres.
+    { t: "Jarra de limonada especial", items: [["con frutos rojos", "JARRA DE LIMONADA CON FRUTOS ROJOS"], ["con maracuyá", "JARRA DE LIMONADA CON MARACUYA"]], lista: 1, d: "Con frutos rojos o con maracuyá", largo: "Nuestra jarra de limonada con menta y jengibre, con pulpa de frutos rojos o de maracuyá." },
     { items: [["Vaso de limonada", "VASO DE LIMONADA"]], d: "Con menta y jengibre" },
+    { t: "Vaso de limonada especial", items: [["con frutos rojos", "VASO DE LIMONADA CON FRUTOS ROJOS"], ["con maracuyá", "VASO DE LIMONADA CON MARACUYA"]], lista: 1, d: "Con frutos rojos o con maracuyá" },
     { items: [["Vaso de naranjada", "VASO DE NARANJADA"]] },
     { items: [["Jungle juice", "JUNGLE JUICE"]], d: "Naranja, maracuyá, menta y almíbar", largo: "Jugo de naranja, pulpa de maracuyá, menta y almíbar." },
     { t: "Línea Coca-Cola · 600 ml", largo: "Botellita de 600 ml. Tocá cada una para verla.", items: [["Coca-Cola", "COCA-COLA ORIGINAL 600ML"], ["Zero", "COCA-COLA ZERO 600ML"], ["Light", "COCA-COLA LIGHT 600ML"], ["Sprite", "SPRITE 600ML"], ["Sprite Zero", "SPRITE ZERO 600ML"], ["Fanta", "FANTA 600ML"]], lista: 1 },
@@ -221,6 +229,8 @@ var CARTA = [
   ] },
   { fudo: "TRAGOS", vermut: 1, mosaico: 3, filas: [
     // 5/12 (Marcos): cada trago en su cuadro (antes iban juntos por precio); las tres caipis juntas como "Caipis".
+    // 16/12 (Marcos): la Jarra Loca, limonada con frutos rojos, vodka y gin. Aparece sola cuando se carga en Fudo como JARRA LOCA.
+    { items: [["Jarra Loca", "JARRA LOCA"]], d: "Limonada, frutos rojos, vodka y gin", star: 1, largo: "Nuestra jarra de limonada con pulpa de frutos rojos, vodka, gin, rodajas de naranja y un chorrito de soda. Para compartir." },
     { items: [["Fernet con Coca", "FERNET CON COCA"]] },
     { items: [["Gin Tonic", "GIN TONIC"]] },
     { items: [["Campari con naranja", "CAMPARI CON NARANJA"]] },
