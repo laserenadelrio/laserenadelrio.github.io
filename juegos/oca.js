@@ -13,8 +13,9 @@
   var U = JUEGOS.util;
   // 2/12 (Marcos: se avanzaba mucho más de lo que se retrocedía): mitad buenas y mitad malas, y casi ninguna da trébol.
   var HISTORIAS = [
-    ["Pasó Vitico a saludar y se quedó a tocar un tema en el deck. Todos aplauden.", "tira"],
-    ["Vitico pasó a saludar y te dedicó una canción.", 2],
+    // 17/12 (Marcos): Vitico falleció; sale del juego. Si Marcos elige hacerle un homenaje, va acá y en la casilla 49.
+    ["Pasó un músico del barrio y se quedó a tocar un tema en el deck. Todos aplauden.", "tira"],
+    ["Un vecino pasó a saludar y te trajo limones de su quinta.", 2],
     ["Alguien pidió 10 kg de rúcula para un martes de lluvia. ¡Casaló!", -3],
     ["Cargaste el pedido de muzzarella dos veces. ¡Casaló!", -2],
     ["Llegó el chacal de la cabaña, otra vez con una acompañante nueva. Te distraés mirando.", -2],
@@ -85,7 +86,7 @@
     "Foto grupal con la mesa. Si la subís y etiquetás a @laserenadelrio, ¡mejor!",
     "Imitá a Caipi, la Jefa, inspeccionando la cocina. La mesa decide si vale.",
     "Decí tres platos de la carta en menos de cinco segundos.",
-    "Cantá el estribillo de un tema de Vitico (o de cualquiera, total no está).",
+    "Cantá el estribillo de un tema que todos en la mesa conozcan.",
     "Elegí quién de la mesa invita el próximo café. 😉",
     "Hacé el saludo de la tetera: una mano en la cintura y la otra de pico."
   ];
@@ -166,7 +167,7 @@
     { ic: "❓", t: "Trivia o reto", ef: "reto" },
     { ic: "🌧️", t: "Sudestada", d: "Se largó la sudestada y te volaron las servilletas: volvés a la vuelta de afuera.", ef: { a: 32, pu: 1 }, malo: 1 },
     { ic: "☕", t: "Cafecito", pl: "CAFE DOBLE", d: "Un café doble para el último tramo.", ef: 1 },
-    { ic: "🎸", t: "Vitico", ef: "tira", v: ["Pasó Vitico a saludar y armó una zapada en el deck.", "Vitico trajo la guitarra y el deck entero terminó cantando.", "Vitico pidió lo de siempre y te dedicó un tema."] },
+    { ic: "🎸", t: "Zapada en el deck", ef: "tira", v: ["Un músico del barrio armó una zapada en el deck.", "Alguien trajo una guitarra y el deck entero terminó cantando.", "Sonó un tema que te gusta y la mesa entera lo cantó."] },
     { ic: "💥", t: "¡Rompé con cuidado!", d: "Se cayó una bandeja entera. Desde la caja: «¡Rompé con cuidado!»", ef: -3, malo: 1 },   // 50
     { ic: "🍀", t: "Trébol", d: "Lucky te dejó un trébol al lado del horno.", ef: "trebol" },
     { ic: "🤦", t: "¡Casaló!", ef: { a: 41, pu: 1 }, malo: 1, v: ["Pediste 40 kg de rúcula para un lunes cerrado. ¡Casaló!", "Prendiste el horno a las 8 de la mañana para la pizza de la noche. ¡Casaló!", "Le pusiste sal al café en vez de azúcar. ¡Casaló!"] },
