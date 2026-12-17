@@ -25,6 +25,10 @@ var PROMOS = {
   "PROMO CAFE": { estilo: "verde", tag: "Promo café", t: "Café + 2 medialunas, budín, pastelito o tostaditas", s: "", ver: "Ver las cuatro opciones",
     opciones: [["2 medialunas", "fotos/promo-cafe/medialunas.jpg"], ["Porción de budín", "BUDIN DEL DIA"], ["Pastelito casero", "PASTELITOS"], ["Tostaditas con queso crema y mermelada", "TOSTADITAS"]],
     nota: "Tu café sale con una de las cuatro opciones.", en: ["CAFETERIA", "COSAS SALADAS"] },
+  // 17/12 (Marcos): Desayuno de Ciclistas, sábados y domingos de 10 a 12 h. También en Cosas saladas.
+  "PROMO DESAYUNO DE CICLISTAS": { estilo: "verde", tag: "Sábados y domingos · 10 a 12 h", t: "Desayuno de Ciclistas: huevos revueltos + Powerade",
+    s: "4 huevos revueltos con sésamo y tostaditas, con un Powerade de 500 ml. La parada frente al río.", fotos: ["HUEVOS REVUELTOS", "POWERADE MANZANA 500mL"],
+    en: ["COSAS SALADAS"] },
   // Happy hour: desde el 16/12 cada una en su tarjeta, como las demás promos.
   "HAPPY HOUR TRAGOS": { estilo: "verde", tag: "Happy hour · 17 a 20 h", t: "2 tragos", s: "Fernet, Gin Tonic o Campari", en: ["TRAGOS"] },
   "HAPPY HOUR CERVEZA": { estilo: "verde", tag: "Happy hour · 17 a 20 h", t: "2 latas de Imperial", s: "De 473 ml", en: ["CERVEZA"] },
