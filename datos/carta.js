@@ -26,7 +26,7 @@ var PROMOS = {
     opciones: [["2 medialunas", "fotos/promo-cafe/medialunas.jpg"], ["Porción de budín", "BUDIN DEL DIA"], ["Pastelito casero", "PASTELITOS"], ["Tostaditas con queso crema y mermelada", "TOSTADITAS"]],
     nota: "Tu café sale con una de las cuatro opciones.", en: ["CAFETERIA", "COSAS SALADAS"] },
   // 17/12 (Marcos): Desayuno de Ciclistas, sábados y domingos de 10 a 12 h. También en Cosas saladas.
-  "PROMO DESAYUNO DE CICLISTAS": { estilo: "verde", tag: "Sábados y domingos · 10 a 12 h", t: "Desayuno de Ciclistas: huevos revueltos + Powerade",
+  "PROMO DESAYUNO DE CICLISTAS": { estilo: "verde", tag: "Sábados, domingos y feriados · 10 a 12 h", t: "Desayuno de Ciclistas: huevos revueltos + Powerade",
     s: "4 huevos revueltos con sésamo y tostaditas, con un Powerade de 500 ml. La parada frente al río.", fotos: ["HUEVOS REVUELTOS", "POWERADE MANZANA 500mL"],
     en: ["COSAS SALADAS"] },
   // Happy hour: desde el 16/12 cada una en su tarjeta, como las demás promos.
