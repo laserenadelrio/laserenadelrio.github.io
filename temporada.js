@@ -10,7 +10,7 @@
      hamburguesa, empanada, medialuna y té) y arbolito con luces (se toca y nieva). Nieve suave si no llueve ni hace calor.
    Para probar: ?clima=lluvia | sol | nublado (o ?lluvia=1 / ?lluvia=0) y ?navidad=1 | 0. Se puede forzar la lluvia con
    var LLUEVE = true; en datos/eventos.js.
-   Precios (CLAUDE.md): submarino + pastelito $8.000; pizza + dos copas de vino $35.000. */
+   Precios (CLAUDE.md): submarino + pastelito $9.000 (28/12); pizza + dos copas de vino $35.000. */
 (function () {
   var qs = new URLSearchParams(location.search);
   var header = document.querySelector("header");
@@ -202,7 +202,7 @@
   }
   function mostrarLluvia() {
     var hora = new Date().getHours();
-    var merienda = '<div class="pr">' + img("SUBMARINO", "☕") + '<div><b>Submarino + pastelito casero</b><small>De membrillo o batata · para el desayuno y la merienda</small></div><span class="p">8.000</span></div>';
+    var merienda = '<div class="pr">' + img("SUBMARINO", "☕") + '<div><b>Submarino + pastelito casero</b><small>De membrillo o batata · para el desayuno y la merienda</small></div><span class="p">9.000</span></div>';
     var noche = '<div class="pr">' + img("PIZZA MUZZARELLA", "🍕") + '<div><b>Pizza + dos copas de vino</b><small>Muzzarella, napolitana, fugazzeta o caprese · a la noche</small></div><span class="p">35.000</span></div>';
     var gotas = '';
     for (var i = 0; i < 6; i++) gotas += '<i style="left:' + (14 + i * 7) + 'px;animation-delay:' + (i * 0.17).toFixed(2) + 's"></i>';
