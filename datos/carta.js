@@ -42,7 +42,7 @@ var PROMOS = {
 var PROMOS_FUERA = ["PIZZA LIBRE"];
 
 // Martes de vermut: recuadro al principio de Tragos. El precio de "otros días" del vaso sale de Fudo.
-var VERMUT = { desde: "2026-11-17", vasoMartes: 7000, vasoFudo: "VERMUT ROSSO CON SODA", bandejaMartes: 25000, bandeja: 30000 };
+var VERMUT = { pausa: 1, desde: "2026-11-17", vasoMartes: 7000, vasoFudo: "VERMUT ROSSO CON SODA", bandejaMartes: 25000, bandeja: 30000 };
 
 // Guarniciones a elección (recuadro al principio de Milanesas y Wraps). Por defecto salen con papas fritas.
 var GUARNICIONES = "Papas fritas, puré de papas, calabazas asadas, ensalada mixta o coleslaw";
