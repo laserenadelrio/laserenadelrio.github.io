@@ -65,8 +65,9 @@ var CERRAMOS = ["2026-11-10", "2026-11-24", "2026-12-09", "2026-12-24", "2026-12
 // La semana fija: va en "Se viene", una columna por día. "desde": si todavía no arrancó, se muestra la fecha de estreno.
 // precios: [texto chico, precio] (sin "$").
 var SEMANA = [
-  { id: "vermut", ic: "🍷", dia: "Martes", hora: "de 17 h al cierre", t: "Vermut", s: "Vaso o Kit Vermutero", precios: [["Vaso con soda", "7.000"], ["Kit Vermutero", "25.000"]], desde: "2026-11-17", estilo: "barro" },
-  { id: "pizza", ic: "🍕", dia: "Miércoles", hora: "de 20 a 00 h", t: "PIZZA LIBRE", s: "Porciones al horno de barro. Bebida aparte.", precios: [["Por persona", "20.000"]], desde: "2026-11-04", estilo: "oro" },
+  // 22/12 (Marcos): vermut y PIZZA LIBRE en pausa por el trabajo de diciembre. Para volver en enero, sacar las dos barras de cada renglón.
+  // { id: "vermut", ic: "🍷", dia: "Martes", hora: "de 17 h al cierre", t: "Vermut", s: "Vaso o Kit Vermutero", precios: [["Vaso con soda", "7.000"], ["Kit Vermutero", "25.000"]], desde: "2026-11-17", estilo: "barro" },
+  // { id: "pizza", ic: "🍕", dia: "Miércoles", hora: "de 20 a 00 h", t: "PIZZA LIBRE", s: "Porciones al horno de barro. Bebida aparte.", precios: [["Por persona", "20.000"]], desde: "2026-11-04", estilo: "oro" },
   { id: "truco", ic: "🃏", dia: "Jueves", hora: "desde las 20 h", t: "Truco", s: "Mazo y anotador en la mesa. Happy hour de latas toda la noche.", precios: [["2 latas de Imperial", "9.000"]], desde: "2026-11-05", hasta: "2026-12-02", ocultar: "2026-11-26" },
   // Desde el 3/12 los jueves pasan a ser "Jueves de Juegos" (aprobado por Marcos el 17/11). Aparece en la grilla desde el 26/11, con "Arranca el 3/12".
   { id: "juegos", ic: "🎲", dia: "Jueves", hora: "desde las 20 h", t: "Jueves de Juegos", s: "Cartas, dados y reglamentos en la mesa.", precios: [["2 latas de Imperial", "9.000"]], desde: "2026-12-03", mostrar: "2026-11-26" }
