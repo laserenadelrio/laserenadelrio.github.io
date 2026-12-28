@@ -446,6 +446,7 @@
 
   /* Las noches fijas de la semana, una columna por día (dentro de "Se viene") */
   .semana { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .semana .dia:only-child { grid-column: 1 / -1; }
   .dia { display: flex; flex-direction: column; border: 2px solid var(--verde); border-radius: 12px; background: #fffaf0; overflow: hidden; min-width: 0; }
   .dia .cu { background: var(--verde); color: var(--papel); text-align: center; padding: 6px 4px; font-family: Bahnschrift, sans-serif; font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
   .dia .tx { padding: 8px 8px 10px; flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; }
@@ -690,10 +691,10 @@
 <div class="aviso" id="aviso"></div>
 <script src="datos/fudo.js"></script>
 <script src="datos/ajustes.js"></script>
-<script src="datos/carta.js?v=20261216"></script>
-<script src="datos/eventos.js"></script>
+<script src="datos/carta.js?v=20261228"></script>
+<script src="datos/eventos.js?v=20261228"></script>
 <script src="datos/pedidos.js?v=1"></script>
-<script src="datos/vende.js?v=1"></script>
+<script src="datos/vende.js?v=2"></script>
 <script>
   function sinAcento(s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, ""); }
   function norm(s) { return sinAcento(s).toUpperCase().replace(/\s+/g, " ").trim(); }
@@ -1009,7 +1010,11 @@
     if (conf.vermut) {
       var vf = P[norm(VERMUT.vasoFudo)], otros = vf ? vf.p.precio : 0;
       (conf.usa || []).forEach(function (k) { usados[norm(k)] = 1; });
-      h += '<div class="vermut" data-b="vermut martes bandeja vermutera picadita carpano"><div class="vt"><span class="tag">Martes de vermut · de 17 h al cierre</span>' + (HOY < VERMUT.desde ? '<span class="desde">Arranca el martes ' + ddmm(VERMUT.desde) + '</span>' : '') + '</div><table>' +
+      // 22/12 (Marcos): con VERMUT.pausa (datos/carta.js) el recuadro queda sin el precio de los martes.
+      if (VERMUT.pausa) h += '<div class="vermut" data-b="vermut bandeja vermutera"><div class="vt"><span class="tag">Vermut</span></div><table>' +
+        '<tr><td><b>Vaso de vermut</b><i>con soda</i></td><td>' + (otros ? precio(otros) : '') + '</td></tr>' +
+        '<tr><td><b>Kit Vermutero</b><i>Botella, sifones, hielo y cítricos</i></td><td>' + precio(VERMUT.bandeja) + '</td></tr></table></div>';
+      else h += '<div class="vermut" data-b="vermut martes bandeja vermutera picadita carpano"><div class="vt"><span class="tag">Martes de vermut · de 17 h al cierre</span>' + (HOY < VERMUT.desde ? '<span class="desde">Arranca el martes ' + ddmm(VERMUT.desde) + '</span>' : '') + '</div><table>' +
         '<tr><th></th><th class="mar">Martes</th><th>Otros días</th></tr>' +
         '<tr><td><b>Vaso de vermut</b><i>con soda</i></td><td class="mar">' + precio(VERMUT.vasoMartes) + '</td><td>' + (otros ? precio(otros) : '') + '</td></tr>' +
         '<tr><td><b>Kit Vermutero</b><i>Botella, sifones, hielo y cítricos</i></td><td class="mar">' + precio(VERMUT.bandejaMartes) + '</td><td>' + precio(VERMUT.bandeja) + '</td></tr></table></div>';
