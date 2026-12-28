@@ -50,8 +50,9 @@ var AHORA = [
   { id: "desayuno", dias: [0, 2, 3, 4, 5, 6], desde: 10, hasta: 12, ic: "☕", t: "Café + 2 medialunas", s: "O budín, pastelito o tostaditas", fudo: "PROMO CAFE", foto: "fotos/promo-cafe/medialunas.jpg", ir: "promos" },
   { id: "merienda", dias: [0, 2, 3, 4, 5, 6], desde: 16, hasta: 17, ic: "☕", t: "Merienda: café + 2 medialunas", s: "O budín, pastelito o tostaditas", fudo: "PROMO CAFE", foto: "fotos/promo-cafe/medialunas.jpg", ir: "promos" },
   { id: "happy", dias: [0, 2, 3, 4, 5, 6], desde: 17, hasta: 20, ic: "🍻", t: "Happy hour", s: "2 tragos o 2 latas de Imperial", fudo: "HAPPY HOUR CERVEZA", foto: "CERVEZA IMPERIAL LAGER 473ML", pre: "2 latas", ir: "promos" },
-  { id: "vermut", dias: [2], desde: 17, hasta: 25, ic: "🍷", t: "Martes de vermut", s: "Vaso con soda o Kit Vermutero", precio: "7.000", pre: "vaso", ir: "tragos" },
-  { id: "pizzalibre", dias: [3], desde: 20, hasta: 24, ic: "🍕", t: "PIZZA LIBRE", s: "Porciones al horno de barro, sin parar", fudo: "PIZZA LIBRE", foto: "PIZZA NAPOLITANA", precio: "20.000", pre: "por persona", ir: "se-viene" },
+  // 22/12 (Marcos): vermut y PIZZA LIBRE en pausa. Al volver, sacar las dos barras y el 3 (miércoles) de la promo pizza.
+  // { id: "vermut", dias: [2], desde: 17, hasta: 25, ic: "🍷", t: "Martes de vermut", s: "Vaso con soda o Kit Vermutero", precio: "7.000", pre: "vaso", ir: "tragos" },
+  // { id: "pizzalibre", dias: [3], desde: 20, hasta: 24, ic: "🍕", t: "PIZZA LIBRE", s: "Porciones al horno de barro, sin parar", fudo: "PIZZA LIBRE", foto: "PIZZA NAPOLITANA", precio: "20.000", pre: "por persona", ir: "se-viene" },
   { id: "juegos", dias: [4], desde: 20, hasta: 25, ic: "🎲", t: "Jueves de Juegos", s: "Cartas y dados en la mesa · 2 latas de Imperial toda la noche", fudo: "HAPPY HOUR CERVEZA", pre: "2 latas", ir: "juegos" },
   // De la temporada (temporada: una o más claves de temporada.js, separadas por espacio). Van detrás de las de la semana.
   { id: "t-verano", temporada: "verano deck", dias: [0, 2, 3, 4, 5, 6], desde: 12, hasta: 20, ic: "🍋", t: "De la temporada: jarra de limonada", s: "Con menta y jengibre, bien fría, en el deck", fudo: "JARRA DE LIMONADA", ir: "bebidas" },
@@ -60,5 +61,5 @@ var AHORA = [
   { id: "t-invierno", temporada: "invierno", dias: [0, 2, 3, 4, 5, 6], desde: 15, hasta: 20, ic: "☕", t: "De la temporada: submarino", s: "Para entrar en calor junto al horno", fudo: "SUBMARINO", ir: "cafeteria" },
   { id: "t-primavera", temporada: "primavera", dias: [0, 2, 3, 4, 5, 6], desde: 12, hasta: 20, ic: "🌸", t: "De la temporada: licuado", s: "Frutilla, banana o especiales, en el deck", fudo: "LICUADO DE FRUTILLA", ir: "cafeteria" },
   { id: "t-octubre", temporada: "octubre", dias: [0, 2, 3, 4, 5, 6], desde: 18, hasta: 25, ic: "🍺", t: "De la temporada: cerveza de litro", s: "Para compartir, como en Múnich", fudo: "CERVEZA IMPERIAL GOLDEN DE LITRO", ir: "cervezas" },
-  { id: "pizza", dias: [0, 2, 4, 5, 6], desde: 20, hasta: 24, ic: "🍕", t: "Pizza + Heineken de litro de regalo", s: "Muzzarella o napolitana, al horno de barro", fudo: "PROMO PIZZA + HEINEKEN", foto: "PIZZA MUZZARELLA", ir: "promos" }
+  { id: "pizza", dias: [0, 2, 3, 4, 5, 6], desde: 20, hasta: 24, ic: "🍕", t: "Pizza + birra de litro o jarra de limonada", s: "Muzzarella o napolitana, al horno de barro", fudo: "PROMO PIZZA + HEINEKEN", foto: "PIZZA MUZZARELLA", ir: "promos" }
 ];
