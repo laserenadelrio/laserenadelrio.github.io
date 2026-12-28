@@ -61,5 +61,5 @@ var AHORA = [
   { id: "t-invierno", temporada: "invierno", dias: [0, 2, 3, 4, 5, 6], desde: 15, hasta: 20, ic: "☕", t: "De la temporada: submarino", s: "Para entrar en calor junto al horno", fudo: "SUBMARINO", ir: "cafeteria" },
   { id: "t-primavera", temporada: "primavera", dias: [0, 2, 3, 4, 5, 6], desde: 12, hasta: 20, ic: "🌸", t: "De la temporada: licuado", s: "Frutilla, banana o especiales, en el deck", fudo: "LICUADO DE FRUTILLA", ir: "cafeteria" },
   { id: "t-octubre", temporada: "octubre", dias: [0, 2, 3, 4, 5, 6], desde: 18, hasta: 25, ic: "🍺", t: "De la temporada: cerveza de litro", s: "Para compartir, como en Múnich", fudo: "CERVEZA IMPERIAL GOLDEN DE LITRO", ir: "cervezas" },
-  { id: "pizza", dias: [0, 2, 3, 4, 5, 6], desde: 20, hasta: 24, ic: "🍕", t: "Pizza + birra de litro a elección", s: "Muzzarella o napolitana, al horno de barro", fudo: "PROMO PIZZA + BIRRA", foto: "PIZZA MUZZARELLA", ir: "promos" }
+  { id: "pizza", dias: [0, 2, 3, 4, 5, 6], desde: 20, hasta: 24, ic: "🍕", t: "Pizza + birra de litro o jarra de limonada", s: "Muzzarella o napolitana, al horno de barro", fudo: "PROMO PIZZA + BIRRA", foto: "PIZZA MUZZARELLA", ir: "promos" }
 ];
