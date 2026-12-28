@@ -16,9 +16,9 @@
 // 16/12 (Marcos): todas las promos con el mismo formato (tarjeta verde), salvo el recuadro punteado del 10% en efectivo.
 // en: categorías de la carta donde la promo también aparece, arriba de todo (por el comienzo del título, sin tildes: "PIZZAS", "CAFETERIA"...).
 var PROMOS = {
-  // 28/12 (Marcos): en Fudo pasó a llamarse "PROMO PIZZA + BIRRA" y va con la cerveza de litro a elección (antes, Heineken de regalo o jarra de limonada).
-  "PROMO PIZZA + BIRRA": { estilo: "verde", tag: "Todas las noches · de 20 a 00 h", t: "Pizza + <b>birra de litro a elección</b>",
-    s: "Pizza muzzarella o napolitana al horno de barro, con la cerveza de litro que elijas.", fotos: ["PIZZA MUZZARELLA", "CERVEZA HEINEKEN DE LITRO"],
+  // 28/12 (Marcos): en Fudo pasó a llamarse "PROMO PIZZA + BIRRA" y va con la cerveza de litro que elijan o la jarra de limonada (bien destacado, igual que la promo de rabas).
+  "PROMO PIZZA + BIRRA": { estilo: "verde", tag: "Todas las noches · de 20 a 00 h", t: "Pizza + <b>birra de litro o jarra de limonada</b>",
+    s: "Pizza muzzarella o napolitana al horno de barro, con la cerveza de litro que elijas o una jarra de limonada.", fotos: ["PIZZA MUZZARELLA", "CERVEZA HEINEKEN DE LITRO"],
     en: ["PIZZAS"] },
   "MENU DEL DIA": { estilo: "verde", tag: "Martes a viernes · hasta las 17 h", t: "Menú del día", s: "Un plato distinto cada día, con bebida y café o postre.", en: ["PRINCIPALES"] },
   // opciones: se despliega al tocar la tarjeta, con una foto por opción (de Fudo por nombre de producto, o propia en fotos/...).
